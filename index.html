@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>DentFlow Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1d4ed8;--primary-dark:#1e3a8a;--primary-light:#dbeafe;
+  --ready:#16a34a;--ready-bg:#dcfce7;--ready-text:#14532d;
+  --procedure:#dc2626;--procedure-bg:#fee2e2;--procedure-text:#7f1d1d;
+  --cleaning:#d97706;--cleaning-bg:#fef3c7;--cleaning-text:#78350f;
+  --consult:#7c3aed;--consult-bg:#ede9fe;--consult-text:#3b0764;
+  --empty:#6b7280;--empty-bg:#f3f4f6;--empty-text:#374151;
+  --bg:#f0f5ff;--card:#fff;--text:#0f172a;--text-muted:#64748b;
+  --border:#e2e8f0;--radius:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.05);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
+
+/* LOGIN */
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#3b82f6 100%);padding:16px}
+.login-card{background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.login-logo{text-align:center;font-size:48px;margin-bottom:8px}
+.login-title{text-align:center;font-size:24px;font-weight:800;color:var(--text);margin-bottom:4px}
+.login-sub{text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:24px}
+.login-input{width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;margin-bottom:12px;outline:none;transition:.2s}
+.login-input:focus{border-color:var(--primary)}
+.login-btn{width:100%;padding:13px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;margin-bottom:12px}
+.login-btn:hover{background:var(--primary-dark)}
+.login-error{color:var(--procedure);font-size:13px;text-align:center;min-height:18px;font-weight:600}
+.demo-creds{background:var(--bg);border-radius:10px;padding:14px;margin-top:16px}
+.demo-creds-title{font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.cred-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px}
+.cred-row:last-child{border-bottom:none}
+.cred-user{font-weight:700;color:var(--primary);font-family:monospace}
+.cred-role{background:var(--primary-light);color:var(--primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.quick-login-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.quick-login-btn{padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:11px;cursor:pointer;font-weight:600;color:var(--text-muted)}
+.quick-login-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.app-name{font-size:17px;font-weight:700}
+.header-right{display:flex;align-items:center;gap:8px}
+#liveClock{font-size:13px;font-weight:600;opacity:.9;font-variant-numeric:tabular-nums;display:none}
+@media(min-width:480px){#liveClock{display:block}}
+.lang-toggle{display:flex;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden}
+.lang-btn{padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.7)}
+.lang-btn.active{background:#fff;color:var(--primary);border-radius:20px}
+.user-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:600}
+.user-chip:hover{background:rgba(255,255,255,.25)}
+.user-avatar-sm{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+
+/* TABS */
+.tabs{background:var(--card);border-bottom:2px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:60px;z-index:90}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:72px;padding:12px 6px 10px;text-align:center;font-size:11px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab .ti{font-size:17px;display:block;margin-bottom:2px}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab.hidden{display:none}
+
+/* MAIN */
+main{padding:14px;max-width:1200px;margin:0 auto}
+.page{display:none}.page.active{display:block}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:640px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
+.stat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.stat-value{font-size:26px;font-weight:800;line-height:1}
+.stat-label{font-size:11px;color:var(--text-muted);margin-top:2px;font-weight:500}
+
+/* SECTION TITLE */
+.section-title{font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.section-title .badge{background:var(--primary);color:#fff;font-size:11px;padding:2px 7px;border-radius:20px;font-weight:700}
+.section-title .sec-btn{font-size:12px;color:var(--primary);font-weight:700;cursor:pointer;padding:4px 10px;border:1px solid var(--primary);border-radius:8px;background:transparent;text-transform:none;letter-spacing:0}
+
+/* OP GRID */
+.op-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+@media(min-width:600px){.op-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.op-grid{grid-template-columns:repeat(4,1fr)}}
+.op-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;border:2px solid transparent}
+.op-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.op-card.status-ready{border-color:var(--ready)}.op-card.status-procedure{border-color:var(--procedure)}
+.op-card.status-cleaning{border-color:var(--cleaning)}.op-card.status-consult{border-color:var(--consult)}
+.op-card.status-empty{border-color:var(--border)}
+.op-header{padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+.op-name{font-size:12px;font-weight:700;color:var(--text-muted)}
+.status-dot{width:9px;height:9px;border-radius:50%;animation:pulse 2s infinite}
+.status-dot.ready{background:var(--ready)}.status-dot.procedure{background:var(--procedure)}
+.status-dot.cleaning{background:var(--cleaning)}.status-dot.consult{background:var(--consult)}
+.status-dot.empty{background:var(--empty);animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.op-body{padding:2px 12px 12px}
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:6px}
+.status-badge.ready{background:var(--ready-bg);color:var(--ready-text)}
+.status-badge.procedure{background:var(--procedure-bg);color:var(--procedure-text)}
+.status-badge.cleaning{background:var(--cleaning-bg);color:var(--cleaning-text)}
+.status-badge.consult{background:var(--consult-bg);color:var(--consult-text)}
+.status-badge.empty{background:var(--empty-bg);color:var(--empty-text)}
+.op-patient{font-size:13px;font-weight:700;line-height:1.2;margin-bottom:2px}
+.op-procedure{font-size:11px;color:var(--text-muted);margin-bottom:5px}
+.op-staff{font-size:11px;color:var(--text-muted);display:flex;flex-direction:column;gap:2px}
+.op-timer{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px;padding:4px 8px;border-radius:6px;text-align:center}
+.op-timer.normal{color:var(--primary);background:var(--primary-light)}
+.op-timer.urgent{color:var(--procedure);background:var(--procedure-bg)}
+.op-timer.cleaning-t{color:var(--cleaning);background:var(--cleaning-bg)}
+
+/* WAITING */
+.wait-list{display:flex;flex-direction:column;gap:10px}
+.wait-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--primary)}
+.wait-card.urgent-wait{border-left-color:var(--procedure)}.wait-card.moderate-wait{border-left-color:var(--cleaning)}
+.wait-avatar{width:40px;height:40px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--primary);flex-shrink:0}
+.wait-info{flex:1;min-width:0}
+.wait-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.lang-chip{font-size:10px;padding:1px 6px;border-radius:10px;background:var(--primary-light);color:var(--primary);font-weight:700}
+.lang-chip.es{background:#fef3c7;color:#92400e}
+.wait-details{font-size:12px;color:var(--text-muted);margin-top:2px}
+.wait-time-col{text-align:right;flex-shrink:0;min-width:60px}
+.wait-mins{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.wait-mins.urgent{color:var(--procedure)}.wait-mins.moderate{color:var(--cleaning)}.wait-mins.ok{color:var(--ready)}
+.wait-mins-label{font-size:10px;color:var(--text-muted)}
+.call-btn{margin-top:6px;padding:5px 10px;border:none;border-radius:7px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;cursor:pointer;width:100%}
+.call-btn:hover{background:var(--primary-dark)}
+.dismiss-btn{margin-top:4px;padding:4px 10px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text-muted);font-size:11px;cursor:pointer;width:100%}
+
+/* SCHEDULE */
+.schedule-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px;background:var(--card);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.date-nav-btn{width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.date-nav-btn:hover{background:var(--primary-light)}
+#schedDate{flex:1;text-align:center;font-size:15px;font-weight:700}
+.today-btn{padding:5px 12px;border:1px solid var(--primary);border-radius:8px;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:700;cursor:pointer}
+.dr-filter{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;padding-bottom:4px}
+.dr-filter::-webkit-scrollbar{display:none}
+.dr-filter-btn{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text-muted)}
+.dr-filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.apt-list{display:flex;flex-direction:column;gap:8px}
+.apt-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;display:flex;gap:12px;cursor:pointer;transition:.15s;border-left:4px solid var(--border)}
+.apt-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.apt-card.scheduled{border-left-color:var(--primary)}
+.apt-card.arrived{border-left-color:var(--cleaning)}
+.apt-card.in-progress{border-left-color:var(--procedure)}
+.apt-card.completed{border-left-color:var(--ready)}
+.apt-card.cancelled{border-left-color:var(--empty);opacity:.6}
+.apt-time{font-size:13px;font-weight:700;color:var(--primary);min-width:64px;padding-top:2px;font-variant-numeric:tabular-nums}
+.apt-info{flex:1}
+.apt-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.apt-detail{font-size:12px;color:var(--text-muted)}
+.apt-status-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
+.apt-status-badge.scheduled{background:var(--primary-light);color:var(--primary)}
+.apt-status-badge.arrived{background:var(--cleaning-bg);color:var(--cleaning-text)}
+.apt-status-badge.in-progress{background:var(--procedure-bg);color:var(--procedure-text)}
+.apt-status-badge.completed{background:var(--ready-bg);color:var(--ready-text)}
+.apt-status-badge.cancelled{background:var(--empty-bg);color:var(--empty-text)}
+.no-apts{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.no-apts .na-icon{font-size:40px;margin-bottom:8px}
+
+/* PATIENTS */
+.patient-search{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;margin-bottom:12px}
+.patient-search:focus{border-color:var(--primary)}
+.patient-list{display:flex;flex-direction:column;gap:8px}
+.patient-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s}
+.patient-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.pt-avatar{width:44px;height:44px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--primary);flex-shrink:0}
+.pt-info{flex:1;min-width:0}
+.pt-name{font-size:14px;font-weight:700}
+.pt-meta{font-size:12px;color:var(--text-muted);margin-top:2px}
+.pt-tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.pt-tag{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600}
+.pt-tag.lang{background:#fef3c7;color:#92400e}
+.pt-tag.insurance{background:var(--primary-light);color:var(--primary)}
+
+/* PATIENT DETAIL (sub-view) */
+.detail-back{display:flex;align-items:center;gap:8px;margin-bottom:14px;cursor:pointer;color:var(--primary);font-weight:700;font-size:14px}
+.detail-header{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:12px;display:flex;gap:16px;align-items:flex-start}
+.detail-avatar{width:56px;height:56px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--primary);flex-shrink:0}
+.detail-name{font-size:18px;font-weight:800;margin-bottom:4px}
+.detail-meta{font-size:13px;color:var(--text-muted);line-height:1.7}
+.history-list{display:flex;flex-direction:column;gap:10px}
+.history-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;border-left:4px solid var(--primary)}
+.history-date{font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px}
+.history-proc{font-size:14px;font-weight:700;margin-bottom:4px}
+.history-note{font-size:13px;color:var(--text);line-height:1.5;white-space:pre-wrap}
+.history-dr{font-size:11px;color:var(--text-muted);margin-top:6px}
+.add-note-btn{width:100%;padding:11px;border:2px dashed var(--border);border-radius:10px;background:transparent;color:var(--text-muted);font-size:13px;font-weight:600;cursor:pointer;margin-top:10px;transition:.2s}
+.add-note-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* REPORTS */
+.report-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px;background:var(--card);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+#reportDate{flex:1;text-align:center;font-size:15px;font-weight:700}
+.report-section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.report-section h3{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:8px}
+.report-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.report-row:last-child{border-bottom:none}
+.report-val{font-weight:700;font-size:14px}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(min-width:640px){.report-grid{grid-template-columns:repeat(4,1fr)}}
+.report-stat{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.report-stat-val{font-size:24px;font-weight:800;color:var(--primary)}
+.report-stat-label{font-size:11px;color:var(--text-muted);margin-top:2px}
+.print-btn{padding:10px 20px;border:none;border-radius:10px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+
+/* STAFF */
+.staff-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.staff-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.staff-grid{grid-template-columns:repeat(3,1fr)}}
+.staff-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;display:flex;align-items:center;gap:12px}
+.staff-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;position:relative}
+.staff-avatar.doctor{background:var(--primary-light);color:var(--primary)}
+.staff-avatar.assistant{background:#fce7f3;color:#be185d}
+.type-dot{position:absolute;bottom:0;right:0;width:13px;height:13px;border-radius:50%;border:2px solid #fff}
+.type-dot.general{background:var(--ready)}.type-dot.specialist{background:var(--consult)}.type-dot.asst{background:#f59e0b}
+.staff-name{font-size:14px;font-weight:700}
+.staff-role{font-size:12px;color:var(--text-muted);margin-bottom:4px}
+.tag-row{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600}
+.tag.general{background:#dcfce7;color:#166534}.tag.specialist{background:var(--consult-bg);color:var(--consult-text)}
+.tag.lang{background:#fef3c7;color:#92400e}.tag.in-op{background:var(--procedure-bg);color:var(--procedure-text)}
+.tag.free{background:var(--ready-bg);color:var(--ready-text)}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+@media(min-width:600px){.modal-backdrop{align-items:center}}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:500px;padding:22px;max-height:92vh;overflow-y:auto}
+@media(min-width:600px){.modal{border-radius:var(--radius);max-height:85vh}}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 18px;display:block}
+@media(min-width:600px){.modal-handle{display:none}}
+.modal-title{font-size:17px;font-weight:800;margin-bottom:3px}
+.modal-sub{font-size:13px;color:var(--text-muted);margin-bottom:18px}
+.modal-label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;margin-top:12px}
+.modal-input{width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:.2s}
+.modal-input:focus{border-color:var(--primary)}
+.modal-textarea{width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;resize:vertical;min-height:90px;transition:.2s}
+.modal-textarea:focus{border-color:var(--primary)}
+.status-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.status-opt{padding:10px;border:2px solid var(--border);border-radius:10px;cursor:pointer;text-align:center;transition:.15s}
+.status-opt:hover,.status-opt.selected{border-color:var(--primary);background:var(--primary-light)}
+.status-opt .so-icon{font-size:20px;margin-bottom:3px}
+.status-opt .so-label{font-size:12px;font-weight:700}
+.modal-actions{display:flex;gap:10px;margin-top:18px}
+.btn-primary{flex:1;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-ghost{padding:12px 16px;background:transparent;border:2px solid var(--border);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;color:var(--text-muted)}
+.btn-danger{padding:12px 16px;background:var(--procedure-bg);border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;color:var(--procedure-text)}
+
+/* ALERT */
+.alert-bar{background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;display:none;align-items:center;gap:8px}
+.alert-bar.show{display:flex}
+
+/* MISC */
+.fab{position:fixed;bottom:22px;right:18px;background:var(--primary);color:#fff;border:none;border-radius:50%;width:54px;height:54px;font-size:24px;box-shadow:0 4px 14px rgba(29,78,216,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:150}
+.fab:hover{background:var(--primary-dark)}
+#toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:300;white-space:nowrap}
+#toast.show{opacity:1}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+.flex-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+@media print{header,.tabs,.fab,#toast,.modal-backdrop{display:none!important}.page{display:block!important}}
+
+/* ═══════════════════════════════════════
+   PATIENT OVERVIEW DASHBOARD
+═══════════════════════════════════════ */
+#ptdOverlay{position:fixed;inset:0;background:#f0f5ff;z-index:500;display:none;flex-direction:column;overflow:hidden}
+#ptdOverlay.open{display:flex}
+.ptd-header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 100%);color:#fff;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ptd-title{font-size:17px;font-weight:700;flex:1}
+.ptd-close-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:20px;width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ptd-close-btn:hover{background:rgba(255,255,255,.35)}
+.ptd-toolbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:8px;align-items:center;flex-shrink:0;flex-wrap:wrap}
+.ptd-search{flex:1;min-width:180px;padding:8px 12px;border:2px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;outline:none}
+.ptd-search:focus{border-color:var(--primary)}
+.ptd-filter{padding:8px 12px;border:2px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;outline:none;cursor:pointer}
+.ptd-filter:focus{border-color:var(--primary)}
+.ptd-stats-bar{display:flex;gap:10px;padding:10px 16px;flex-shrink:0;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--border)}
+.ptd-stat{background:var(--bg);border-radius:10px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;min-width:90px;flex:1}
+.ptd-stat-val{font-size:22px;font-weight:800;color:var(--primary)}
+.ptd-stat-lbl{font-size:11px;color:var(--text-muted);font-weight:600;text-align:center;margin-top:2px}
+.ptd-body{flex:1;overflow:auto;padding:12px 16px}
+.ptd-table-wrap{background:#fff;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+table.ptd{width:100%;border-collapse:collapse;font-size:13px}
+table.ptd th{background:var(--primary);color:#fff;padding:10px 10px;text-align:left;white-space:nowrap;font-weight:600;cursor:pointer;user-select:none}
+table.ptd th:hover{background:var(--primary-dark)}
+table.ptd th .sort-arrow{margin-left:4px;opacity:.6}
+table.ptd td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+table.ptd tr:last-child td{border-bottom:none}
+table.ptd tr:hover td{background:#f8faff}
+table.ptd tr.expanded td{background:#f0f5ff}
+.ptd-expand-row td{padding:0;background:#f0f5ff!important}
+.ptd-expand-inner{padding:12px 16px;display:flex;gap:16px;flex-wrap:wrap}
+.ptd-expand-box{flex:1;min-width:260px;background:#fff;border-radius:10px;padding:12px;box-shadow:var(--shadow)}
+.ptd-expand-box h4{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+table.ptd-sub{width:100%;border-collapse:collapse;font-size:12px}
+table.ptd-sub th{background:var(--bg);color:var(--text-muted);padding:5px 8px;text-align:left;font-weight:600;font-size:11px}
+table.ptd-sub td{padding:5px 8px;border-top:1px solid var(--border)}
+.lang-flag{font-size:14px}
+.ptd-consent-list{display:flex;flex-direction:column;gap:6px}
+.consent-item{display:flex;align-items:center;gap:8px;font-size:12px}
+.consent-item .ci-icon{font-size:15px;flex-shrink:0}
+.consent-item .ci-type{flex:1;color:var(--text)}
+.consent-item .ci-date{color:var(--text-muted);font-size:11px}
+.consent-item button.ci-btn{padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid;transition:.15s}
+.consent-item button.ci-btn.sign{background:#fff;border-color:var(--ready);color:var(--ready)}
+.consent-item button.ci-btn.sign:hover{background:var(--ready-bg)}
+/* vital classes */
+.vit-ok{color:var(--ready)}
+.vit-warn{color:#d97706;font-weight:700}
+.vit-bad{color:var(--procedure);font-weight:700}
+/* consent chips */
+.chip-all{background:#dcfce7;color:#166534;font-weight:700;padding:2px 8px;border-radius:10px;font-size:11px}
+.chip-partial{background:#fef3c7;color:#92400e;font-weight:700;padding:2px 8px;border-radius:10px;font-size:11px}
+.chip-none{background:#fee2e2;color:#991b1b;font-weight:700;padding:2px 8px;border-radius:10px;font-size:11px}
+/* PTD action buttons */
+.ptd-act-btn{padding:4px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--primary);transition:.15s}
+.ptd-act-btn:hover{background:var(--primary-light);border-color:var(--primary)}
+/* Dashboard launch button */
+.ptd-launch-btn{display:block;width:100%;margin:14px 0 2px;padding:13px 16px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 2px 8px rgba(29,78,216,.25);transition:.2s;display:flex;align-items:center;gap:10px}
+.ptd-launch-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(29,78,216,.35)}
+.ptd-launch-btn .btn-arrow{margin-left:auto;font-size:18px;opacity:.8}
+/* Vitals modal */
+#vitalsModal .modal-content{max-width:480px}
+.vitals-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vitals-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--text-muted)}
+.vitals-grid input{padding:9px 10px;border:2px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;outline:none}
+.vitals-grid input:focus{border-color:var(--primary)}
+.bp-row{display:flex;gap:6px;align-items:center}
+.bp-row input{flex:1}
+.bp-slash{font-size:18px;font-weight:700;color:var(--text-muted)}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN SCREEN ═══ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">🦷</div>
+    <div class="login-title">DentFlow Pro</div>
+    <div class="login-sub" id="loginSubTitle">Dental Office Management System</div>
+    <input class="login-input" id="loginUser" type="text" placeholder="Username" autocomplete="username">
+    <input class="login-input" id="loginPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">Sign In / Iniciar Sesión</button>
+    <div class="login-error" id="loginError"></div>
+    <div class="demo-creds">
+      <div class="demo-creds-title">Demo Accounts</div>
+      <div class="cred-row"><span class="cred-user">admin / admin123</span><span class="cred-role">Admin</span></div>
+      <div class="cred-row"><span class="cred-user">dr.martinez / pass1</span><span class="cred-role">Doctor</span></div>
+      <div class="cred-row"><span class="cred-user">dr.rivera / pass3</span><span class="cred-role">Specialist</span></div>
+      <div class="cred-row"><span class="cred-user">receptionist / recep1</span><span class="cred-role">Reception</span></div>
+      <div class="cred-row"><span class="cred-user">assistant1 / asst1</span><span class="cred-role">Assistant</span></div>
+    </div>
+    <div class="quick-login-row">
+      <button class="quick-login-btn" onclick="quickLogin('admin','admin123')">Admin</button>
+      <button class="quick-login-btn" onclick="quickLogin('dr.martinez','pass1')">Dr. Martinez</button>
+      <button class="quick-login-btn" onclick="quickLogin('receptionist','recep1')">Reception</button>
+      <button class="quick-login-btn" onclick="quickLogin('assistant1','asst1')">Assistant</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="appScreen" style="display:none">
+<header>
+  <div class="header-left">
+    <div class="logo">🦷</div>
+    <div class="app-name">DentFlow Pro</div>
+  </div>
+  <div class="header-right">
+    <div id="liveClock"></div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+    <div id="syncBadge" title="Local storage" style="font-size:16px;cursor:default">💾</div>
+    <div class="user-chip" onclick="doLogout()">
+      <div class="user-avatar-sm" id="headerAvatar">?</div>
+      <span id="headerName">User</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs" id="tabBar">
+  <div class="tab active" id="tab-dashboard" onclick="showPage('dashboard',this)"><span class="ti">📊</span><span data-t="tDash">Dashboard</span></div>
+  <div class="tab" id="tab-schedule" onclick="showPage('schedule',this)"><span class="ti">🗓</span><span data-t="tSched">Schedule</span></div>
+  <div class="tab" id="tab-operatories" onclick="showPage('operatories',this)"><span class="ti">🪑</span><span data-t="tOp">Operatories</span></div>
+  <div class="tab" id="tab-waiting" onclick="showPage('waiting',this)"><span class="ti">⏳</span><span data-t="tWait">Waiting</span></div>
+  <div class="tab" id="tab-patients" onclick="showPage('patients',this)"><span class="ti">👤</span><span data-t="tPt">Patients</span></div>
+  <div class="tab" id="tab-reports" onclick="showPage('reports',this)"><span class="ti">📈</span><span data-t="tRep">Reports</span></div>
+</div>
+
+<main>
+
+<!-- ── DASHBOARD ── -->
+<div class="page active" id="page-dashboard">
+  <button class="ptd-launch-btn" onclick="openPatientDashboard()">
+    <span style="font-size:22px">📋</span>
+    <span>
+      <span style="display:block;font-size:16px">Patient Overview Dashboard</span>
+      <span style="font-size:12px;font-weight:400;opacity:.85">Records · Vitals · Insurance · Consent · Appointments</span>
+    </span>
+    <span class="btn-arrow">→</span>
+  </button>
+  <div class="stats-grid" style="margin-top:14px">
+    <div class="stat-card"><div class="stat-icon" style="background:#dbeafe">📋</div><div><div class="stat-value" id="dStatTotal">0</div><div class="stat-label" data-t="sToday">Patients Today</div></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#fee2e2">⏳</div><div><div class="stat-value" id="dStatWait">0</div><div class="stat-label" data-t="sWait">Waiting</div></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#dcfce7">🪑</div><div><div class="stat-value" id="dStatChair">0</div><div class="stat-label" data-t="sChair">In Chair</div></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#ede9fe">✅</div><div><div class="stat-value" id="dStatDone">0</div><div class="stat-label" data-t="sDone">Completed</div></div></div>
+  </div>
+  <div class="flex-row"><div class="section-title" data-t="opStatus">Operatory Status</div></div>
+  <div class="op-grid" id="dashOpGrid"></div>
+  <div class="flex-row">
+    <div class="section-title" data-t="waitQ">Waiting Queue</div>
+    <button class="sec-btn section-title" onclick="showPage('waiting',document.getElementById('tab-waiting'))">View All →</button>
+  </div>
+  <div id="dashWaitList"></div>
+</div>
+
+<!-- ── SCHEDULE ── -->
+<div class="page" id="page-schedule">
+  <div class="schedule-nav">
+    <button class="date-nav-btn" onclick="changeSchedDate(-1)">‹</button>
+    <div id="schedDate">Today</div>
+    <button class="date-nav-btn" onclick="changeSchedDate(1)">›</button>
+    <button class="today-btn" onclick="goSchedToday()" data-t="today">Today</button>
+  </div>
+  <div class="alert-bar" id="schedAlert"><span>⚠️</span><span id="schedAlertMsg"></span></div>
+  <div class="dr-filter" id="drFilter"></div>
+  <div class="flex-row">
+    <div class="section-title" id="schedTitle">Appointments</div>
+    <button class="sec-btn section-title" onclick="openAptModal(null)" data-t="bookApt">+ Book</button>
+  </div>
+  <div id="aptList"></div>
+</div>
+
+<!-- ── OPERATORIES ── -->
+<div class="page" id="page-operatories">
+  <div class="flex-row"><div class="section-title" data-t="allOp">All Operatories</div></div>
+  <div class="op-grid" id="fullOpGrid"></div>
+</div>
+
+<!-- ── WAITING ROOM ── -->
+<div class="page" id="page-waiting">
+  <div class="alert-bar" id="waitAlert"><span>⚠️</span><span id="waitAlertMsg"></span></div>
+  <div class="flex-row">
+    <div class="section-title"><span data-t="waitRoom">Waiting Room</span> <span class="badge" id="waitBadge">0</span></div>
+    <button class="sec-btn section-title" onclick="openCheckin()" data-t="checkIn">+ Check In</button>
+  </div>
+  <div id="fullWaitList" class="wait-list"></div>
+</div>
+
+<!-- ── PATIENTS ── -->
+<div class="page" id="page-patients">
+  <div id="patientListView">
+    <input class="patient-search" id="ptSearch" type="search" placeholder="🔍 Search patients…" oninput="renderPatients()">
+    <div class="flex-row">
+      <div class="section-title" data-t="allPts">All Patients</div>
+      <button class="sec-btn section-title" onclick="openNewPatient()" data-t="addPt">+ Add</button>
+    </div>
+    <div id="patientList" class="patient-list"></div>
+  </div>
+  <div id="patientDetailView" style="display:none"></div>
+</div>
+
+<!-- ── REPORTS ── -->
+<div class="page" id="page-reports">
+  <div class="report-nav">
+    <button class="date-nav-btn" onclick="changeReportDate(-1)">‹</button>
+    <div id="reportDate">Today</div>
+    <button class="date-nav-btn" onclick="changeReportDate(1)">›</button>
+    <button class="today-btn" onclick="goReportToday()" data-t="today">Today</button>
+    <button class="print-btn" onclick="window.print()" data-t="print">🖨 Print</button>
+  </div>
+  <div id="reportContent"></div>
+</div>
+
+</main>
+<button class="fab" onclick="fabAction()">＋</button>
+</div><!-- end appScreen -->
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Operatory Modal -->
+<div class="modal-backdrop" id="opModal" onclick="closeModal('opModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title" id="opModalTitle">Operatory 1</div>
+  <div class="modal-sub" id="opModalSub">Update status</div>
+  <label class="modal-label" data-t="setStatus">SET STATUS</label>
+  <div class="status-opts" id="opStatusOpts">
+    <div class="status-opt selected" onclick="selOpStatus('ready')"><div class="so-icon">🟢</div><div class="so-label" data-t="sReady">Ready</div></div>
+    <div class="status-opt" onclick="selOpStatus('procedure')"><div class="so-icon">🔴</div><div class="so-label" data-t="sProcedure">Procedure</div></div>
+    <div class="status-opt" onclick="selOpStatus('consult')"><div class="so-icon">🟣</div><div class="so-label" data-t="sConsult">Consult</div></div>
+    <div class="status-opt" onclick="selOpStatus('cleaning')"><div class="so-icon">🟡</div><div class="so-label" data-t="sCleaning">Cleaning</div></div>
+  </div>
+  <div id="opPatientFields">
+    <label class="modal-label" data-t="ptName">PATIENT NAME</label>
+    <input class="modal-input" id="opPtName" type="text">
+    <label class="modal-label" data-t="procType">PROCEDURE TYPE</label>
+    <input class="modal-input" id="opProc" type="text">
+  </div>
+  <label class="modal-label" data-t="assignDr">ASSIGN DOCTOR</label>
+  <select class="modal-input" id="opDoctor"></select>
+  <label class="modal-label" data-t="assignAsst">ASSIGN ASSISTANT</label>
+  <select class="modal-input" id="opAssistant"></select>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('opModal')" data-t="cancel">Cancel</button>
+    <button class="btn-primary" onclick="saveOpModal()" data-t="save">Save</button>
+  </div>
+</div>
+</div>
+
+<!-- Check-In Modal -->
+<div class="modal-backdrop" id="checkinModal" onclick="closeModal('checkinModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title" data-t="checkInPt">Check In Patient</div>
+  <div class="modal-sub" data-t="checkInSub">Add to waiting room</div>
+  <label class="modal-label" data-t="ptName">PATIENT NAME</label>
+  <select class="modal-input" id="ciPatient"><option value="">-- Select or type --</option></select>
+  <label class="modal-label" data-t="orNewPt">OR NEW WALK-IN NAME</label>
+  <input class="modal-input" id="ciNewName" type="text" placeholder="New patient name (walk-in)">
+  <label class="modal-label" data-t="apptType">APPOINTMENT TYPE</label>
+  <select class="modal-input" id="ciAppt">
+    <option>Cleaning / Prophy</option><option>New Patient Exam</option><option>Crown Prep</option>
+    <option>Root Canal</option><option>Extraction</option><option>Braces / Ortho</option>
+    <option>Filling</option><option>Follow-up</option><option>Emergency</option>
+  </select>
+  <label class="modal-label" data-t="assignDr">DOCTOR</label>
+  <select class="modal-input" id="ciDoctor"></select>
+  <label class="modal-label" data-t="langLabel">LANGUAGE / IDIOMA</label>
+  <select class="modal-input" id="ciLang"><option value="en">English</option><option value="es">Español</option></select>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('checkinModal')" data-t="cancel">Cancel</button>
+    <button class="btn-primary" onclick="saveCheckin()" data-t="checkIn">Check In</button>
+  </div>
+</div>
+</div>
+
+<!-- Appointment Modal -->
+<div class="modal-backdrop" id="aptModal" onclick="closeModal('aptModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title" id="aptModalTitle">Book Appointment</div>
+  <div class="modal-sub" id="aptModalSub"></div>
+  <label class="modal-label" data-t="ptName">PATIENT</label>
+  <select class="modal-input" id="aptPatient"></select>
+  <label class="modal-label" data-t="apptType">APPOINTMENT TYPE</label>
+  <select class="modal-input" id="aptType">
+    <option>Cleaning / Prophy</option><option>New Patient Exam</option><option>Crown Prep</option>
+    <option>Root Canal</option><option>Extraction</option><option>Braces / Ortho</option>
+    <option>Filling</option><option>Follow-up</option><option>Emergency</option>
+  </select>
+  <label class="modal-label" data-t="assignDr">DOCTOR</label>
+  <select class="modal-input" id="aptDoctor"></select>
+  <label class="modal-label" data-t="date">DATE</label>
+  <input class="modal-input" id="aptDate" type="date">
+  <label class="modal-label" data-t="time">TIME</label>
+  <select class="modal-input" id="aptTime"></select>
+  <label class="modal-label" data-t="duration">DURATION (min)</label>
+  <select class="modal-input" id="aptDuration">
+    <option value="30">30 min</option><option value="45">45 min</option>
+    <option value="60" selected>60 min</option><option value="90">90 min</option><option value="120">120 min</option>
+  </select>
+  <label class="modal-label" data-t="langLabel">LANGUAGE</label>
+  <select class="modal-input" id="aptLang"><option value="en">English</option><option value="es">Español</option></select>
+  <div id="aptExistingActions" style="display:none">
+    <div class="divider"></div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px" data-t="actions">ACTIONS</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-primary" style="flex:0;padding:8px 14px;font-size:12px" onclick="aptArrive()" data-t="markArrived">✅ Arrived</button>
+      <button class="btn-primary" style="flex:0;padding:8px 14px;font-size:12px;background:#16a34a" onclick="aptComplete()" data-t="markComplete">🏁 Complete</button>
+      <button class="btn-danger" style="flex:0;padding:8px 14px;font-size:12px" onclick="aptCancel()" data-t="cancel">❌ Cancel</button>
+    </div>
+  </div>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('aptModal')" data-t="cancel">Cancel</button>
+    <button class="btn-primary" id="aptSaveBtn" onclick="saveApt()" data-t="save">Save Appointment</button>
+  </div>
+</div>
+</div>
+
+<!-- Note Modal -->
+<div class="modal-backdrop" id="noteModal" onclick="closeModal('noteModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title" data-t="addNote">Add Clinical Note</div>
+  <div class="modal-sub" id="noteModalSub"></div>
+  <label class="modal-label" data-t="procType">PROCEDURE / REASON</label>
+  <input class="modal-input" id="noteProcedure" type="text" placeholder="e.g. Crown Prep, Cleaning…">
+  <label class="modal-label" data-t="clinicalNote">CLINICAL NOTES</label>
+  <textarea class="modal-textarea" id="noteText" placeholder="Treatment notes, observations, follow-up…"></textarea>
+  <label class="modal-label" data-t="date">DATE</label>
+  <input class="modal-input" id="noteDate" type="date">
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('noteModal')" data-t="cancel">Cancel</button>
+    <button class="btn-primary" onclick="saveNote()" data-t="save">Save Note</button>
+  </div>
+</div>
+</div>
+
+<!-- New Patient Modal -->
+<div class="modal-backdrop" id="newPtModal" onclick="closeModal('newPtModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title" data-t="addPt">Add Patient</div>
+  <label class="modal-label" data-t="fullName">FULL NAME</label>
+  <input class="modal-input" id="npName" type="text" placeholder="Full name">
+  <label class="modal-label" data-t="dob">DATE OF BIRTH</label>
+  <input class="modal-input" id="npDob" type="date">
+  <label class="modal-label" data-t="phone">PHONE</label>
+  <input class="modal-input" id="npPhone" type="tel" placeholder="555-000-0000">
+  <label class="modal-label" data-t="insurance">INSURANCE</label>
+  <input class="modal-input" id="npInsurance" type="text" placeholder="Insurance provider">
+  <label class="modal-label" data-t="langLabel">LANGUAGE</label>
+  <select class="modal-input" id="npLang"><option value="en">English</option><option value="es">Español</option></select>
+  <label class="modal-label" data-t="assignDr">PRIMARY DOCTOR</label>
+  <select class="modal-input" id="npDoctor"></select>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('newPtModal')" data-t="cancel">Cancel</button>
+    <button class="btn-primary" onclick="saveNewPatient()" data-t="save">Add Patient</button>
+  </div>
+</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════
+//  TRANSLATIONS
+// ════════════════════════════════════════════════
+const T={
+en:{
+  tDash:'Dashboard',tSched:'Schedule',tOp:'Operatories',tWait:'Waiting',tPt:'Patients',tRep:'Reports',
+  sToday:'Patients Today',sWait:'Waiting',sChair:'In Chair',sDone:'Completed',
+  opStatus:'Operatory Status',waitQ:'Waiting Queue',allOp:'All Operatories',
+  waitRoom:'Waiting Room',checkIn:'Check In',allPts:'All Patients',addPt:'+ Add Patient',
+  setStatus:'SET STATUS',sReady:'Ready',sProcedure:'Procedure',sConsult:'Consult',sCleaning:'Cleaning',
+  ptName:'PATIENT NAME',procType:'PROCEDURE TYPE',assignDr:'ASSIGN DOCTOR',assignAsst:'ASSIGN ASSISTANT',
+  cancel:'Cancel',save:'Save',checkInPt:'Check In Patient',checkInSub:'Add to waiting room',
+  apptType:'APPOINTMENT TYPE',orNewPt:'OR NEW WALK-IN',langLabel:'LANGUAGE / IDIOMA',
+  bookApt:'+ Book Apt',today:'Today',date:'DATE',time:'TIME',duration:'DURATION',
+  markArrived:'✅ Arrived',markComplete:'🏁 Complete',actions:'QUICK ACTIONS',
+  addNote:'Add Clinical Note',clinicalNote:'CLINICAL NOTES',
+  fullName:'FULL NAME',dob:'DATE OF BIRTH',phone:'PHONE',insurance:'INSURANCE',
+  print:'Print',
+  ready:'Ready',procedure:'Under Procedure',cleaning:'Cleaning',consult:'Consultation',empty:'Empty',
+  waitMin:'min wait',callBtn:'Call to Chair',
+  general:'General',specialist:'Specialist',inOp:'In Op',available:'Available',
+  noApts:'No appointments for this day',noWait:'No patients waiting',noPts:'No patients found',
+  longWaitAlert:'patients waiting over 30 min',
+  reportTitle:'End-of-Day Report',ptsSeen:'Patients Seen',avgWait:'Avg Wait Time',avgChair:'Avg Chair Time',
+  opUtil:'Operatory Utilization',drBreakdown:'Doctor Breakdown',procBreakdown:'Procedures',
+  mins:'min',completed:'Completed',cancelled:'Cancelled',scheduled:'Scheduled',arrived:'Arrived',
+  inProgress:'In Progress',logout:'Logout',
+},
+es:{
+  tDash:'Panel',tSched:'Agenda',tOp:'Consultorios',tWait:'Espera',tPt:'Pacientes',tRep:'Reportes',
+  sToday:'Pacientes Hoy',sWait:'En Espera',sChair:'En Silla',sDone:'Completados',
+  opStatus:'Estado de Consultorios',waitQ:'Cola de Espera',allOp:'Todos los Consultorios',
+  waitRoom:'Sala de Espera',checkIn:'Registrar',allPts:'Todos los Pacientes',addPt:'+ Agregar',
+  setStatus:'ESTABLECER ESTADO',sReady:'Listo',sProcedure:'Procedimiento',sConsult:'Consulta',sCleaning:'Limpieza',
+  ptName:'NOMBRE DEL PACIENTE',procType:'TIPO DE PROCEDIMIENTO',assignDr:'ASIGNAR DOCTOR',assignAsst:'ASIGNAR ASISTENTE',
+  cancel:'Cancelar',save:'Guardar',checkInPt:'Registrar Paciente',checkInSub:'Agregar a sala de espera',
+  apptType:'TIPO DE CITA',orNewPt:'O NUEVO PACIENTE',langLabel:'IDIOMA',
+  bookApt:'+ Nueva Cita',today:'Hoy',date:'FECHA',time:'HORA',duration:'DURACIÓN',
+  markArrived:'✅ Llegó',markComplete:'🏁 Completar',actions:'ACCIONES',
+  addNote:'Agregar Nota Clínica',clinicalNote:'NOTAS CLÍNICAS',
+  fullName:'NOMBRE COMPLETO',dob:'FECHA DE NACIMIENTO',phone:'TELÉFONO',insurance:'SEGURO',
+  print:'Imprimir',
+  ready:'Listo',procedure:'En Procedimiento',cleaning:'Limpieza',consult:'Consulta',empty:'Vacío',
+  waitMin:'min de espera',callBtn:'Llamar al Sillón',
+  general:'General',specialist:'Especialista',inOp:'En Cons.',available:'Disponible',
+  noApts:'Sin citas para este día',noWait:'Sin pacientes en espera',noPts:'No se encontraron pacientes',
+  longWaitAlert:'pacientes esperan más de 30 min',
+  reportTitle:'Reporte del Día',ptsSeen:'Pacientes Atendidos',avgWait:'Espera Promedio',avgChair:'Tiempo en Silla',
+  opUtil:'Uso de Consultorios',drBreakdown:'Por Doctor',procBreakdown:'Procedimientos',
+  mins:'min',completed:'Completado',cancelled:'Cancelado',scheduled:'Programado',arrived:'Llegó',
+  inProgress:'En Progreso',logout:'Cerrar Sesión',
+}};
+let lang='en';
+function t(k){return T[lang][k]||T.en[k]||k;}
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===l.toUpperCase()));
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(T[lang][k])el.textContent=T[lang][k];});
+  renderAll();
+}
+
+// ════════════════════════════════════════════════
+//  CONSTANTS & DEMO DATA
+// ════════════════════════════════════════════════
+const TODAY_STR = new Date().toISOString().slice(0,10);
+const now0 = Date.now();
+const ago = m => now0 - m*60000;
+
+const DEMO_USERS=[
+  {username:'admin',      password:'admin123',name:'Office Manager',    role:'admin',       doctorId:null,avatar:'OM'},
+  {username:'dr.martinez',password:'pass1',   name:'Dr. S. Martinez',  role:'doctor',      doctorId:1,   avatar:'SM'},
+  {username:'dr.chen',    password:'pass2',   name:'Dr. J. Chen',      role:'doctor',      doctorId:2,   avatar:'JC'},
+  {username:'dr.rivera',  password:'pass3',   name:'Dr. C. Rivera',    role:'doctor',      doctorId:3,   avatar:'CR'},
+  {username:'dr.patel',   password:'pass4',   name:'Dr. A. Patel',     role:'doctor',      doctorId:4,   avatar:'AP'},
+  {username:'receptionist',password:'recep1', name:'Front Desk',       role:'receptionist',doctorId:null,avatar:'FD'},
+  {username:'assistant1', password:'asst1',   name:'Maria Lopez',      role:'assistant',   doctorId:null,avatar:'ML'},
+  {username:'assistant2', password:'asst2',   name:'Jake Williams',    role:'assistant',   doctorId:null,avatar:'JW'},
+];
+
+const DOCTORS=[
+  {id:1,name:'Dr. Sarah Martinez',type:'general',  specialty:'General Dentist',langs:['en','es'],avatar:'SM'},
+  {id:2,name:'Dr. James Chen',    type:'general',  specialty:'General Dentist',langs:['en'],      avatar:'JC'},
+  {id:3,name:'Dr. Carlos Rivera', type:'specialist',specialty:'Oral Surgeon',  langs:['en','es'],avatar:'CR'},
+  {id:4,name:'Dr. Aisha Patel',   type:'specialist',specialty:'Orthodontist', langs:['en'],      avatar:'AP'},
+];
+const ASSISTANTS=[
+  {id:1,name:'Maria Lopez',  langs:['en','es'],avatar:'ML'},
+  {id:2,name:'Jake Williams',langs:['en'],     avatar:'JW'},
+  {id:3,name:'Ana Gonzalez', langs:['en','es'],avatar:'AG'},
+  {id:4,name:'Tom Park',     langs:['en'],     avatar:'TP'},
+];
+
+// TIME SLOTS 8am-6pm every 30 min
+const TIME_SLOTS=[];
+for(let h=8;h<18;h++){TIME_SLOTS.push(`${h<10?'0':''}${h}:00`);TIME_SLOTS.push(`${h<10?'0':''}${h}:30`);}
+
+// ════════════════════════════════════════════════
+//  STORAGE
+// ════════════════════════════════════════════════
+function load(key,def){try{const v=localStorage.getItem('df_'+key);return v?JSON.parse(v):def;}catch{return def;}}
+function save(key,val){
+  try{localStorage.setItem('df_'+key,JSON.stringify(val));}catch{}
+  _pushToAPI(key,val);
+}
+
+function initData(){
+  // Only seed if no data exists
+  if(!localStorage.getItem('df_seeded_v2')){
+    // Clear old seed so new schema applies
+    localStorage.removeItem('df_seeded');
+    save('operatories',[
+      {id:1,name:'Op 1', status:'procedure',doctorId:1,assistantId:1,patient:'John Smith',   procedure:'Crown Prep',         startTime:ago(47),lang:'en'},
+      {id:2,name:'Op 2', status:'cleaning', doctorId:null,assistantId:2,patient:null,        procedure:null,                 startTime:ago(9), lang:null},
+      {id:3,name:'Op 3', status:'consult',  doctorId:3,assistantId:null,patient:'Elena V.',  procedure:'Extraction Consult', startTime:ago(19),lang:'es'},
+      {id:4,name:'Op 4', status:'ready',    doctorId:null,assistantId:null,patient:null,     procedure:null,                 startTime:ago(26),lang:null},
+      {id:5,name:'Op 5', status:'procedure',doctorId:2,assistantId:3,patient:'Michael Brown',procedure:'Root Canal',         startTime:ago(83),lang:'en'},
+      {id:6,name:'Op 6', status:'cleaning', doctorId:null,assistantId:4,patient:null,        procedure:null,                 startTime:ago(12),lang:null},
+      {id:7,name:'Op 7', status:'ready',    doctorId:null,assistantId:null,patient:null,     procedure:null,                 startTime:ago(35),lang:null},
+      {id:8,name:'Op 8', status:'procedure',doctorId:4,assistantId:3,patient:'Sofia Reyes',  procedure:'Braces Adjustment',  startTime:ago(34),lang:'es'},
+    ]);
+    save('waiting',[
+      {id:1,name:'Maria Rodriguez',checkIn:ago(44),appt:'Cleaning / Prophy',doctorId:1,lang:'es',patientId:'pt_3'},
+      {id:2,name:'David Kim',      checkIn:ago(29),appt:'Extraction',       doctorId:3,lang:'en',patientId:'pt_4'},
+      {id:3,name:'Isabella Torres',checkIn:ago(16),appt:'New Patient Exam', doctorId:2,lang:'es',patientId:'pt_5'},
+      {id:4,name:'Robert Johnson', checkIn:ago(7), appt:'Follow-up',        doctorId:4,lang:'en',patientId:'pt_6'},
+      {id:5,name:'Carmen Delgado', checkIn:ago(2), appt:'Filling',          doctorId:1,lang:'es',patientId:'pt_7'},
+    ]);
+    const C5=types=>[
+      {type:'General Treatment Consent',signed:types[0],date:types[0]?'2025-09-10':null},
+      {type:'HIPAA Privacy Notice',     signed:types[1],date:types[1]?'2025-09-10':null},
+      {type:'Financial Agreement',      signed:types[2],date:types[2]?'2025-09-10':null},
+      {type:'X-Ray Authorization',      signed:types[3],date:types[3]?'2026-01-15':null},
+      {type:'Anesthesia Consent',       signed:types[4],date:types[4]?'2026-01-15':null},
+    ];
+    save('patients',[
+      {id:'pt_1',name:'John Smith',   dob:'1985-03-15',phone:'555-1234',insurance:'Blue Cross',lang:'en',doctorId:1,
+       height:"5'11\"",weight:183,
+       vitals:[{date:TODAY_STR,bp:'122/80',pulse:74,temp:98.4,o2:99,weight:183},{date:'2025-12-01',bp:'128/84',pulse:78,temp:98.6,o2:98,weight:186}],
+       consent:C5([true,true,true,true,true]),
+       notes:[{date:TODAY_STR,procedure:'Crown Prep',note:'Patient tolerates well. Temp crown placed. Return in 2 weeks.',doctorId:1}]},
+      {id:'pt_2',name:'Michael Brown',dob:'1972-08-22',phone:'555-5678',insurance:'Aetna',    lang:'en',doctorId:2,
+       height:"5'9\"",weight:210,
+       vitals:[{date:TODAY_STR,bp:'148/94',pulse:88,temp:98.9,o2:96,weight:210},{date:'2026-02-10',bp:'142/90',pulse:84,temp:98.7,o2:97,weight:214}],
+       consent:C5([true,true,true,false,false]),
+       notes:[{date:TODAY_STR,procedure:'Root Canal – Tooth #14',note:'Multi-visit RCT. File sizes 15-60. Irrigated with NaOCl. Obturate next visit.',doctorId:2}]},
+      {id:'pt_3',name:'Maria Rodriguez',dob:'1990-11-30',phone:'555-9012',insurance:'Medicaid',lang:'es',doctorId:1,
+       height:"5'4\"",weight:138,
+       vitals:[{date:TODAY_STR,bp:'118/76',pulse:70,temp:98.2,o2:99,weight:138},{date:'2025-10-05',bp:'115/74',pulse:68,temp:98.0,o2:99,weight:140}],
+       consent:C5([true,true,true,true,false]),
+       notes:[{date:'2026-01-15',procedure:'Cleaning / Prophy',note:'Full prophy completed. Mild gingivitis, OHI given in Spanish.',doctorId:1}]},
+      {id:'pt_4',name:'David Kim',    dob:'1995-06-10',phone:'555-3456',insurance:'United HC',lang:'en',doctorId:3,
+       height:"5'8\"",weight:155,
+       vitals:[{date:'2026-05-20',bp:'110/70',pulse:62,temp:97.8,o2:100,weight:155}],
+       consent:C5([true,true,false,false,false]),
+       notes:[]},
+      {id:'pt_5',name:'Isabella Torres',dob:'2002-04-05',phone:'555-7890',insurance:'None',   lang:'es',doctorId:2,
+       height:"5'3\"",weight:122,
+       vitals:[{date:'2026-04-18',bp:'108/68',pulse:76,temp:98.4,o2:99,weight:122}],
+       consent:C5([true,true,true,true,true]),
+       notes:[]},
+      {id:'pt_6',name:'Robert Johnson',dob:'1968-12-01',phone:'555-2345',insurance:'Medicare',lang:'en',doctorId:4,
+       height:"6'0\"",weight:198,
+       vitals:[{date:TODAY_STR,bp:'152/98',pulse:92,temp:99.1,o2:95,weight:198},{date:'2026-03-20',bp:'146/92',pulse:88,temp:98.8,o2:96,weight:202},{date:'2025-11-12',bp:'138/88',pulse:80,temp:98.6,o2:97,weight:206}],
+       consent:C5([true,true,true,false,false]),
+       notes:[{date:'2026-03-20',procedure:'Braces Adjustment',note:'Wire change. Good progress. Next adjustment in 6 weeks.',doctorId:4}]},
+      {id:'pt_7',name:'Carmen Delgado',dob:'1988-07-19',phone:'555-6789',insurance:'Blue Cross',lang:'es',doctorId:1,
+       height:"5'5\"",weight:145,
+       vitals:[{date:'2026-06-01',bp:'120/78',pulse:72,temp:98.3,o2:99,weight:145}],
+       consent:C5([true,true,true,true,true]),
+       notes:[]},
+      {id:'pt_8',name:'Sofia Reyes',  dob:'2005-02-14',phone:'555-0123',insurance:'Cigna',    lang:'es',doctorId:4,
+       height:"5'2\"",weight:108,
+       vitals:[{date:TODAY_STR,bp:'106/66',pulse:80,temp:98.1,o2:99,weight:108},{date:'2025-12-15',bp:'104/64',pulse:78,temp:97.9,o2:100,weight:106}],
+       consent:C5([true,true,true,false,false]),
+       notes:[{date:'2026-05-10',procedure:'Braces Adjustment',note:'Phase 2 started. Elastics added upper R. Patient cooperative.',doctorId:4}]},
+    ]);
+    save('appointments',[
+      {id:'a1', patientId:'pt_3',patientName:'Maria Rodriguez',doctorId:1,date:TODAY_STR,time:'08:00',duration:45,type:'Cleaning / Prophy',status:'arrived',  lang:'es'},
+      {id:'a2', patientId:'pt_6',patientName:'Robert Johnson', doctorId:4,date:TODAY_STR,time:'08:30',duration:30,type:'Follow-up',         status:'arrived',  lang:'en'},
+      {id:'a3', patientId:'pt_1',patientName:'John Smith',     doctorId:1,date:TODAY_STR,time:'09:00',duration:60,type:'Crown Prep',         status:'in-progress',lang:'en'},
+      {id:'a4', patientId:'pt_5',patientName:'Isabella Torres',doctorId:2,date:TODAY_STR,time:'09:00',duration:45,type:'New Patient Exam',   status:'arrived',  lang:'es'},
+      {id:'a5', patientId:'pt_4',patientName:'David Kim',      doctorId:3,date:TODAY_STR,time:'09:30',duration:60,type:'Extraction',         status:'scheduled',lang:'en'},
+      {id:'a6', patientId:'pt_8',patientName:'Sofia Reyes',    doctorId:4,date:TODAY_STR,time:'10:00',duration:45,type:'Braces Adjustment',  status:'in-progress',lang:'es'},
+      {id:'a7', patientId:'pt_7',patientName:'Carmen Delgado', doctorId:1,date:TODAY_STR,time:'10:30',duration:45,type:'Filling',            status:'arrived',  lang:'es'},
+      {id:'a8', patientId:'pt_2',patientName:'Michael Brown',  doctorId:2,date:TODAY_STR,time:'11:30',duration:90,type:'Root Canal',         status:'in-progress',lang:'en'},
+      {id:'a9', patientId:'pt_1',patientName:'John Smith',     doctorId:1,date:addDays(TODAY_STR,1),time:'09:00',duration:60,type:'Crown Seat',status:'scheduled',lang:'en'},
+      {id:'a10',patientId:'pt_3',patientName:'Maria Rodriguez',doctorId:1,date:addDays(TODAY_STR,7),time:'10:00',duration:45,type:'Cleaning / Prophy',status:'scheduled',lang:'es'},
+      // Historical — completed
+      {id:'h1', patientId:'pt_1',patientName:'John Smith',     doctorId:1,date:'2026-06-01',time:'09:00',duration:60,type:'Exam',              status:'completed',lang:'en'},
+      {id:'h2', patientId:'pt_1',patientName:'John Smith',     doctorId:1,date:'2026-05-15',time:'10:00',duration:45,type:'X-Ray',             status:'completed',lang:'en'},
+      {id:'h3', patientId:'pt_2',patientName:'Michael Brown',  doctorId:2,date:'2026-06-10',time:'11:00',duration:90,type:'Root Canal',        status:'completed',lang:'en'},
+      {id:'h4', patientId:'pt_2',patientName:'Michael Brown',  doctorId:2,date:'2026-05-20',time:'09:30',duration:60,type:'Consultation',      status:'completed',lang:'en'},
+      {id:'h5', patientId:'pt_2',patientName:'Michael Brown',  doctorId:2,date:'2026-04-10',time:'14:00',duration:45,type:'X-Ray',             status:'cancelled',lang:'en'},
+      {id:'h6', patientId:'pt_3',patientName:'Maria Rodriguez',doctorId:1,date:'2026-01-15',time:'08:00',duration:45,type:'Cleaning',          status:'completed',lang:'es'},
+      {id:'h7', patientId:'pt_3',patientName:'Maria Rodriguez',doctorId:1,date:'2025-07-20',time:'08:30',duration:45,type:'Cleaning',          status:'completed',lang:'es'},
+      {id:'h8', patientId:'pt_3',patientName:'Maria Rodriguez',doctorId:1,date:'2025-04-05',time:'09:00',duration:45,type:'Filling',           status:'cancelled',lang:'es'},
+      {id:'h9', patientId:'pt_4',patientName:'David Kim',      doctorId:3,date:'2026-03-12',time:'10:00',duration:60,type:'Extraction Consult',status:'completed',lang:'en'},
+      {id:'h10',patientId:'pt_4',patientName:'David Kim',      doctorId:3,date:'2025-12-08',time:'11:00',duration:60,type:'Exam',              status:'cancelled',lang:'en'},
+      {id:'h11',patientId:'pt_5',patientName:'Isabella Torres',doctorId:2,date:'2026-04-18',time:'09:00',duration:45,type:'New Patient Exam',  status:'completed',lang:'es'},
+      {id:'h12',patientId:'pt_6',patientName:'Robert Johnson', doctorId:4,date:'2026-05-15',time:'08:30',duration:30,type:'Braces Adjustment', status:'completed',lang:'en'},
+      {id:'h13',patientId:'pt_6',patientName:'Robert Johnson', doctorId:4,date:'2026-04-03',time:'08:30',duration:30,type:'Braces Adjustment', status:'completed',lang:'en'},
+      {id:'h14',patientId:'pt_6',patientName:'Robert Johnson', doctorId:4,date:'2026-02-20',time:'09:00',duration:30,type:'Braces Check',      status:'cancelled',lang:'en'},
+      {id:'h15',patientId:'pt_7',patientName:'Carmen Delgado', doctorId:1,date:'2026-05-28',time:'10:30',duration:45,type:'Filling',           status:'completed',lang:'es'},
+      {id:'h16',patientId:'pt_7',patientName:'Carmen Delgado', doctorId:1,date:'2025-11-14',time:'11:00',duration:45,type:'Cleaning',          status:'completed',lang:'es'},
+      {id:'h17',patientId:'pt_8',patientName:'Sofia Reyes',    doctorId:4,date:'2026-05-10',time:'10:00',duration:45,type:'Braces Adjustment', status:'completed',lang:'es'},
+      {id:'h18',patientId:'pt_8',patientName:'Sofia Reyes',    doctorId:4,date:'2026-03-29',time:'10:00',duration:45,type:'Braces Adjustment', status:'completed',lang:'es'},
+      {id:'h19',patientId:'pt_8',patientName:'Sofia Reyes',    doctorId:4,date:'2026-02-14',time:'11:00',duration:45,type:'Braces Check',      status:'cancelled',lang:'es'},
+    ]);
+    save('sessions',[
+      {id:'s1',date:TODAY_STR,patientName:'Maria Rodriguez',doctorId:1,procedure:'Cleaning',      startTime:ago(110),endTime:ago(75), waitTime:8},
+      {id:'s2',date:TODAY_STR,patientName:'Robert Johnson', doctorId:4,procedure:'Follow-up',     startTime:ago(95), endTime:ago(80), waitTime:5},
+      {id:'s3',date:TODAY_STR,patientName:'Jake Doe',       doctorId:2,procedure:'Filling',       startTime:ago(80), endTime:ago(50), waitTime:12},
+      {id:'s4',date:TODAY_STR,patientName:'Ana Torres',     doctorId:3,procedure:'Consultation',  startTime:ago(70), endTime:ago(55), waitTime:10},
+      {id:'s5',date:TODAY_STR,patientName:'Lucia Reyes',    doctorId:1,procedure:'Cleaning',      startTime:ago(60), endTime:ago(30), waitTime:7},
+      {id:'s6',date:TODAY_STR,patientName:'Tom Gray',       doctorId:2,procedure:'Crown Prep',    startTime:ago(55), endTime:ago(15), waitTime:15},
+      {id:'s7',date:TODAY_STR,patientName:'Eva Morales',    doctorId:4,procedure:'Braces Check',  startTime:ago(45), endTime:ago(20), waitTime:6},
+    ]);
+    localStorage.setItem('df_seeded_v2','1');
+  }
+}
+
+// ════════════════════════════════════════════════
+//  LIVE STATE
+// ════════════════════════════════════════════════
+let OPERATORIES, WAITING, PATIENTS, APPOINTMENTS, SESSIONS;
+function loadAll(){
+  OPERATORIES=load('operatories',[]);
+  WAITING=load('waiting',[]);
+  PATIENTS=load('patients',[]);
+  APPOINTMENTS=load('appointments',[]);
+  SESSIONS=load('sessions',[]);
+}
+function saveAll(){
+  save('operatories',OPERATORIES);
+  save('waiting',WAITING);
+  save('patients',PATIENTS);
+  save('appointments',APPOINTMENTS);
+  save('sessions',SESSIONS);
+}
+
+// ════════════════════════════════════════════════
+//  AUTH
+// ════════════════════════════════════════════════
+let currentUser=null;
+const ROLE_TABS={
+  admin:      ['dashboard','schedule','operatories','waiting','patients','reports'],
+  doctor:     ['dashboard','schedule','operatories','patients'],
+  receptionist:['dashboard','schedule','waiting','patients'],
+  assistant:  ['dashboard','operatories','waiting'],
+};
+
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  const user=DEMO_USERS.find(x=>x.username===u&&x.password===p);
+  if(!user){document.getElementById('loginError').textContent='Invalid credentials. Try again.';return;}
+  currentUser=user;
+  save('currentUser',user);
+  showApp();
+}
+function quickLogin(u,p){document.getElementById('loginUser').value=u;document.getElementById('loginPass').value=p;doLogin();}
+function doLogout(){currentUser=null;save('currentUser',null);document.getElementById('appScreen').style.display='none';document.getElementById('loginScreen').style.display='flex';document.getElementById('loginError').textContent='';}
+function showApp(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appScreen').style.display='block';
+  document.getElementById('headerAvatar').textContent=currentUser.avatar;
+  document.getElementById('headerName').textContent=currentUser.name.split(' ')[0];
+  // show/hide tabs
+  const allowed=ROLE_TABS[currentUser.role]||[];
+  ['dashboard','schedule','operatories','waiting','patients','reports'].forEach(tab=>{
+    document.getElementById('tab-'+tab).classList.toggle('hidden',!allowed.includes(tab));
+  });
+  const firstAllowed=allowed[0]||'dashboard';
+  showPage(firstAllowed,document.getElementById('tab-'+firstAllowed));
+  renderAll();
+}
+
+// ════════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════════
+let activePage='dashboard';
+function showPage(pageId,tabEl){
+  activePage=pageId;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+pageId).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(tabEl) tabEl.classList.add('active');
+  if(pageId==='schedule') renderSchedule();
+  else if(pageId==='reports') renderReport();
+  else if(pageId==='patients') renderPatients();
+  else renderAll();
+}
+function fabAction(){
+  if(activePage==='schedule') openAptModal(null);
+  else if(activePage==='patients') openNewPatient();
+  else openCheckin();
+}
+
+// ════════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════════
+function elapsed(ts){const s=Math.floor((Date.now()-ts)/1000);const m=Math.floor(s/60);const h=Math.floor(m/60);if(h>0)return h+'h '+(m%60)+'m';return m+'m '+(s%60)+'s';}
+function elMin(ts){return Math.floor((Date.now()-ts)/60000);}
+function initials(n){return(n||'?').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();}
+function doctorById(id){return DOCTORS.find(d=>d.id===id)||null;}
+function assistantById(id){return ASSISTANTS.find(a=>a.id===id)||null;}
+function statusLabel(s){return t(s)||s;}
+function wc(mins){return mins>30?'urgent':mins>15?'moderate':'ok';}
+function addDays(dateStr,d){const dt=new Date(dateStr+'T12:00:00');dt.setDate(dt.getDate()+d);return dt.toISOString().slice(0,10);}
+function fmtDate(dateStr){const dt=new Date(dateStr+'T12:00:00');return dt.toLocaleDateString(lang==='es'?'es-US':'en-US',{weekday:'short',month:'short',day:'numeric'});}
+function fmtTime(t24){const[h,m]=t24.split(':').map(Number);const ampm=h>=12?'PM':'AM';return`${h%12||12}:${m<10?'0':''}${m} ${ampm}`;}
+function fmtDuration(min){return min<60?`${min}m`:`${Math.floor(min/60)}h${min%60?` ${min%60}m`:'`'}`;}
+function newId(prefix){return prefix+Date.now()+Math.floor(Math.random()*1000);}
+const SI={'ready':'🟢','procedure':'🔴','cleaning':'🟡','consult':'🟣','empty':'⚪'};
+
+// ════════════════════════════════════════════════
+//  RENDER ALL
+// ════════════════════════════════════════════════
+function renderAll(){
+  loadAll();
+  renderStats();
+  renderOpGrid('dashOpGrid');
+  renderOpGrid('fullOpGrid');
+  renderWaitMini();
+  renderWaitFull();
+  renderStaff();
+  if(activePage==='schedule') renderSchedule();
+  if(activePage==='reports') renderReport();
+  if(activePage==='patients') renderPatients();
+}
+
+// ════════════════════════════════════════════════
+//  STATS
+// ════════════════════════════════════════════════
+function renderStats(){
+  const inChair=OPERATORIES.filter(o=>o.status==='procedure'||o.status==='consult').length;
+  const todaySessions=SESSIONS.filter(s=>s.date===TODAY_STR).length;
+  document.getElementById('dStatTotal').textContent=inChair+WAITING.length+todaySessions;
+  document.getElementById('dStatWait').textContent=WAITING.length;
+  document.getElementById('dStatChair').textContent=inChair;
+  document.getElementById('dStatDone').textContent=todaySessions;
+  document.getElementById('waitBadge').textContent=WAITING.length;
+  // long wait alert
+  const lw=WAITING.filter(p=>elMin(p.checkIn)>30).length;
+  ['waitAlert','schedAlert'].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    if(lw>0){el.classList.add('show');el.querySelector('span:last-child').textContent=`${lw} ${t('longWaitAlert')}`;}
+    else el.classList.remove('show');
+  });
+}
+
+// ════════════════════════════════════════════════
+//  OPERATORIES
+// ════════════════════════════════════════════════
+function opCardHTML(op){
+  const dr=doctorById(op.doctorId);
+  const asst=assistantById(op.assistantId);
+  const mins=elMin(op.startTime);
+  let timerClass='normal',timerLabel='';
+  if(op.status==='procedure'){timerClass=mins>60?'urgent':'normal';timerLabel='⏱ '+elapsed(op.startTime);}
+  else if(op.status==='consult'){timerClass=mins>30?'urgent':'normal';timerLabel='⏱ '+elapsed(op.startTime);}
+  else if(op.status==='cleaning'){timerClass='cleaning-t';timerLabel='🧹 '+elapsed(op.startTime);}
+  else if(op.status==='ready'){timerLabel='✅ '+t('ready')+' · '+mins+'m';}
+  const lf=op.lang==='es'?'🇪🇸':op.lang==='en'?'🇺🇸':'';
+  return `<div class="op-card status-${op.status}" onclick="openOpModal(${op.id})">
+    <div class="op-header"><span class="op-name">${op.name}</span><span class="status-dot ${op.status}"></span></div>
+    <div class="op-body">
+      <div class="status-badge ${op.status}">${SI[op.status]||'⚪'} ${statusLabel(op.status)}</div>
+      <div class="op-patient">${op.patient?op.patient+' '+lf:'<span style="color:var(--text-muted);font-weight:400">'+statusLabel(op.status)+'</span>'}</div>
+      ${op.procedure?`<div class="op-procedure">📋 ${op.procedure}</div>`:''}
+      <div class="op-staff">${dr?`<span>👨‍⚕️ ${dr.name}</span>`:''} ${asst?`<span>🦷 ${asst.name}</span>`:''}</div>
+      <div class="op-timer ${timerClass}">${timerLabel}</div>
+    </div>
+  </div>`;
+}
+function renderOpGrid(id){const el=document.getElementById(id);if(el)el.innerHTML=OPERATORIES.map(opCardHTML).join('');}
+
+// Op Modal
+let selOpId=null, selOpStatus='ready';
+function openOpModal(opId){
+  selOpId=opId;
+  const op=OPERATORIES.find(o=>o.id===opId);
+  document.getElementById('opModalTitle').textContent=op.name;
+  document.getElementById('opModalSub').textContent=statusLabel(op.status)+(op.patient?' · '+op.patient:'');
+  document.getElementById('opPtName').value=op.patient||'';
+  document.getElementById('opProc').value=op.procedure||'';
+  selOpStatus=op.status==='empty'?'ready':op.status;
+  refreshOpStatusOpts();
+  const drSel=document.getElementById('opDoctor');
+  drSel.innerHTML=`<option value="">—</option>`+DOCTORS.map(d=>`<option value="${d.id}"${op.doctorId===d.id?' selected':''}>${d.name}</option>`).join('');
+  const aSel=document.getElementById('opAssistant');
+  aSel.innerHTML=`<option value="">—</option>`+ASSISTANTS.map(a=>`<option value="${a.id}"${op.assistantId===a.id?' selected':''}>${a.name}</option>`).join('');
+  toggleOpPtFields(selOpStatus);
+  document.getElementById('opModal').classList.add('open');
+}
+function refreshOpStatusOpts(){
+  document.querySelectorAll('#opStatusOpts .status-opt').forEach(el=>{
+    const s=el.getAttribute('onclick').match(/'(\w+)'/)[1];
+    el.classList.toggle('selected',s===selOpStatus);
+  });
+}
+function selOpStatus2(s){selOpStatus=s;refreshOpStatusOpts();toggleOpPtFields(s);}
+// rename to avoid conflict:
+document.querySelectorAll('#opStatusOpts .status-opt').forEach(el=>{
+  const s=el.getAttribute('onclick').match(/'(\w+)'/)[1];
+  el.setAttribute('onclick',`selOpStatusClick('${s}')`);
+});
+function selOpStatusClick(s){selOpStatus=s;refreshOpStatusOpts();toggleOpPtFields(s);}
+function toggleOpPtFields(s){document.getElementById('opPatientFields').style.display=(s==='procedure'||s==='consult')?'block':'none';}
+function saveOpModal(){
+  const op=OPERATORIES.find(o=>o.id===selOpId);
+  const prev=op.status;
+  op.status=selOpStatus; op.startTime=Date.now();
+  op.doctorId=parseInt(document.getElementById('opDoctor').value)||null;
+  op.assistantId=parseInt(document.getElementById('opAssistant').value)||null;
+  if(selOpStatus==='procedure'||selOpStatus==='consult'){
+    op.patient=document.getElementById('opPtName').value||op.patient;
+    op.procedure=document.getElementById('opProc').value||op.procedure;
+  } else {
+    if(prev==='procedure'||prev==='consult') recordSession(op);
+    op.patient=null;op.procedure=null;op.lang=null;
+  }
+  saveAll();closeModal('opModal');renderAll();showToast(op.name+' → '+statusLabel(selOpStatus));
+}
+function recordSession(op){
+  SESSIONS.push({id:newId('s'),date:TODAY_STR,patientName:op.patient,doctorId:op.doctorId,procedure:op.procedure,startTime:op.startTime,endTime:Date.now(),waitTime:0});
+}
+
+// ════════════════════════════════════════════════
+//  WAITING ROOM
+// ════════════════════════════════════════════════
+function waitCardHTML(pt,mini){
+  const mins=elMin(pt.checkIn);const c=wc(mins);const lf=pt.lang==='es'?'🇪🇸':'🇺🇸';
+  const dr=doctorById(pt.doctorId);
+  return `<div class="wait-card ${c==='urgent'?'urgent-wait':c==='moderate'?'moderate-wait':''}">
+    <div class="wait-avatar">${initials(pt.name)}</div>
+    <div class="wait-info">
+      <div class="wait-name">${pt.name} <span class="lang-chip${pt.lang==='es'?' es':''}">${lf} ${pt.lang.toUpperCase()}</span></div>
+      <div class="wait-details">📋 ${pt.appt}</div>
+      <div class="wait-details">${dr?'👨‍⚕️ '+dr.name:''}</div>
+      ${!mini?`<button class="call-btn" onclick="callToChair(${pt.id})">${t('callBtn')}</button><button class="dismiss-btn" onclick="dismissWait(${pt.id})">✓ Dismiss</button>`:''}
+    </div>
+    <div class="wait-time-col">
+      <div class="wait-mins ${c}">${mins}</div>
+      <div class="wait-mins-label">${t('waitMin')}</div>
+    </div>
+  </div>`;
+}
+function renderWaitMini(){
+  const el=document.getElementById('dashWaitList');if(!el)return;
+  if(WAITING.length===0){el.innerHTML=`<div style="text-align:center;padding:20px;color:var(--text-muted)">🎉 ${t('noWait')}</div>`;return;}
+  el.innerHTML=`<div class="wait-list">${WAITING.slice(0,3).map(p=>waitCardHTML(p,true)).join('')}</div>`;
+  if(WAITING.length>3)el.innerHTML+=`<p style="text-align:center;margin-top:8px;font-size:13px;color:var(--primary);cursor:pointer;font-weight:700" onclick="showPage('waiting',document.getElementById('tab-waiting'))">+${WAITING.length-3} more →</p>`;
+}
+function renderWaitFull(){
+  const el=document.getElementById('fullWaitList');if(!el)return;
+  if(WAITING.length===0){el.innerHTML=`<div style="text-align:center;padding:40px 20px;color:var(--text-muted)"><div style="font-size:40px">🎉</div><p>${t('noWait')}</p></div>`;return;}
+  el.innerHTML=WAITING.map(p=>waitCardHTML(p,false)).join('');
+}
+function callToChair(ptId){
+  const pt=WAITING.find(p=>p.id===ptId);if(!pt)return;
+  const readyOp=OPERATORIES.find(o=>o.status==='ready');
+  if(!readyOp){showToast('⚠️ No ready operatory');return;}
+  readyOp.status='consult';readyOp.patient=pt.name;readyOp.procedure=pt.appt;
+  readyOp.doctorId=pt.doctorId;readyOp.startTime=Date.now();readyOp.lang=pt.lang;
+  WAITING=WAITING.filter(p=>p.id!==ptId);
+  saveAll();renderAll();showToast('✅ '+pt.name+' → '+readyOp.name);
+}
+function dismissWait(ptId){WAITING=WAITING.filter(p=>p.id!==ptId);saveAll();renderAll();showToast('Dismissed');}
+
+// Check-in Modal
+let ciWaitId=0;
+function openCheckin(){
+  const sel=document.getElementById('ciPatient');
+  sel.innerHTML=`<option value="">— Select patient —</option>`+PATIENTS.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  document.getElementById('ciNewName').value='';
+  const drSel=document.getElementById('ciDoctor');
+  drSel.innerHTML=DOCTORS.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+  document.getElementById('checkinModal').classList.add('open');
+}
+function saveCheckin(){
+  const ptId=document.getElementById('ciPatient').value;
+  const newName=document.getElementById('ciNewName').value.trim();
+  let name,lang2,finalPtId;
+  if(ptId){const pt=PATIENTS.find(p=>p.id===ptId);name=pt.name;lang2=pt.lang;finalPtId=ptId;}
+  else if(newName){name=newName;lang2=document.getElementById('ciLang').value;finalPtId=null;}
+  else{showToast('⚠️ Select or enter patient name');return;}
+  const appt=document.getElementById('ciAppt').value;
+  const doctorId=parseInt(document.getElementById('ciDoctor').value);
+  WAITING.push({id:++ciWaitId+Date.now(),name,checkIn:Date.now(),appt,doctorId,lang:lang2,patientId:finalPtId});
+  saveAll();closeModal('checkinModal');renderAll();showToast('✅ '+name+' checked in');
+}
+
+// ════════════════════════════════════════════════
+//  SCHEDULE
+// ════════════════════════════════════════════════
+let schedDate=TODAY_STR, schedDrFilter=0;
+function renderSchedule(){
+  document.getElementById('schedDate').textContent=fmtDate(schedDate)+(schedDate===TODAY_STR?' (Today)':'');
+  // Dr filter
+  const df=document.getElementById('drFilter');
+  if(df)df.innerHTML=`<button class="dr-filter-btn${schedDrFilter===0?' active':''}" onclick="setSchedDr(0)">All Drs</button>`
+    +DOCTORS.map(d=>`<button class="dr-filter-btn${schedDrFilter===d.id?' active':''}" onclick="setSchedDr(${d.id})">${d.name.replace('Dr. ','Dr.')}</button>`).join('');
+  const dayApts=APPOINTMENTS.filter(a=>a.date===schedDate&&(schedDrFilter===0||a.doctorId===schedDrFilter));
+  dayApts.sort((a,b)=>a.time.localeCompare(b.time));
+  document.getElementById('schedTitle').textContent=`${dayApts.length} Appointment${dayApts.length===1?'':'s'}`;
+  const el=document.getElementById('aptList');
+  if(!el)return;
+  if(dayApts.length===0){el.innerHTML=`<div class="no-apts"><div class="na-icon">📅</div><p>${t('noApts')}</p></div>`;return;}
+  el.innerHTML=dayApts.map(a=>{
+    const dr=doctorById(a.doctorId);
+    return `<div class="apt-card ${a.status}" onclick="openAptModal('${a.id}')">
+      <div class="apt-time">${fmtTime(a.time)}<div style="font-size:10px;color:var(--text-muted);margin-top:2px">${a.duration}m</div></div>
+      <div class="apt-info">
+        <div class="apt-name">${a.patientName} ${a.lang==='es'?'🇪🇸':'🇺🇸'}</div>
+        <div class="apt-detail">📋 ${a.type}</div>
+        <div class="apt-detail">${dr?'👨‍⚕️ '+dr.name:''}</div>
+      </div>
+      <div><span class="apt-status-badge ${a.status}">${aptStatusLabel(a.status)}</span></div>
+    </div>`;
+  }).join('');
+}
+function aptStatusLabel(s){return t(s)||s;}
+function setSchedDr(id){schedDrFilter=id;renderSchedule();}
+function changeSchedDate(d){schedDate=addDays(schedDate,d);renderSchedule();}
+function goSchedToday(){schedDate=TODAY_STR;renderSchedule();}
+
+// Apt Modal
+let editAptId=null;
+function openAptModal(aptId){
+  editAptId=aptId;
+  const apt=aptId?APPOINTMENTS.find(a=>a.id===aptId):null;
+  document.getElementById('aptModalTitle').textContent=apt?'Appointment Details':'Book Appointment';
+  document.getElementById('aptModalSub').textContent=apt?fmtDate(apt.date)+' · '+fmtTime(apt.time):'';
+  // populate selects
+  const ptSel=document.getElementById('aptPatient');
+  ptSel.innerHTML=PATIENTS.map(p=>`<option value="${p.id}"${apt&&apt.patientId===p.id?' selected':''}>${p.name}</option>`).join('');
+  const drSel=document.getElementById('aptDoctor');
+  drSel.innerHTML=DOCTORS.map(d=>`<option value="${d.id}"${apt&&apt.doctorId===d.id?' selected':''}>${d.name}</option>`).join('');
+  document.getElementById('aptDate').value=apt?apt.date:schedDate;
+  const timeSel=document.getElementById('aptTime');
+  timeSel.innerHTML=TIME_SLOTS.map(ts=>`<option value="${ts}"${apt&&apt.time===ts?' selected':''}>${fmtTime(ts)}</option>`).join('');
+  if(apt){document.getElementById('aptType').value=apt.type;document.getElementById('aptDuration').value=apt.duration;document.getElementById('aptLang').value=apt.lang;}
+  document.getElementById('aptExistingActions').style.display=apt?'block':'none';
+  document.getElementById('aptSaveBtn').textContent=apt?t('save'):'Book Appointment';
+  document.getElementById('aptModal').classList.add('open');
+}
+function saveApt(){
+  const ptId=document.getElementById('aptPatient').value;
+  const pt=PATIENTS.find(p=>p.id===ptId);
+  const doctorId=parseInt(document.getElementById('aptDoctor').value);
+  const date=document.getElementById('aptDate').value;
+  const time=document.getElementById('aptTime').value;
+  const type=document.getElementById('aptType').value;
+  const duration=parseInt(document.getElementById('aptDuration').value);
+  const aptLang=document.getElementById('aptLang').value;
+  if(editAptId){
+    const apt=APPOINTMENTS.find(a=>a.id===editAptId);
+    Object.assign(apt,{patientId:ptId,patientName:pt?pt.name:'Unknown',doctorId,date,time,type,duration,lang:aptLang});
+  } else {
+    APPOINTMENTS.push({id:newId('a'),patientId:ptId,patientName:pt?pt.name:'Unknown',doctorId,date,time,duration,type,status:'scheduled',lang:aptLang});
+  }
+  saveAll();closeModal('aptModal');renderSchedule();showToast('✅ Appointment saved');
+}
+function aptArrive(){
+  const apt=APPOINTMENTS.find(a=>a.id===editAptId);if(apt)apt.status='arrived';
+  saveAll();closeModal('aptModal');renderSchedule();showToast('Patient marked arrived');
+}
+function aptComplete(){
+  const apt=APPOINTMENTS.find(a=>a.id===editAptId);
+  if(apt){
+    apt.status='completed';
+    SESSIONS.push({id:newId('s'),date:apt.date,patientName:apt.patientName,doctorId:apt.doctorId,procedure:apt.type,startTime:Date.now()-apt.duration*60000,endTime:Date.now(),waitTime:0});
+  }
+  saveAll();closeModal('aptModal');renderSchedule();renderStats();showToast('✅ Appointment completed');
+}
+function aptCancel(){
+  const apt=APPOINTMENTS.find(a=>a.id===editAptId);if(apt)apt.status='cancelled';
+  saveAll();closeModal('aptModal');renderSchedule();showToast('Appointment cancelled');
+}
+
+// ════════════════════════════════════════════════
+//  PATIENTS
+// ════════════════════════════════════════════════
+let viewPatientId=null;
+function renderPatients(){
+  const q=(document.getElementById('ptSearch')?.value||'').toLowerCase();
+  const list=PATIENTS.filter(p=>p.name.toLowerCase().includes(q));
+  const el=document.getElementById('patientList');if(!el)return;
+  if(list.length===0){el.innerHTML=`<div style="text-align:center;padding:40px;color:var(--text-muted)">${t('noPts')}</div>`;return;}
+  const dr=doctorById;
+  el.innerHTML=list.map(p=>{
+    const lastNote=p.notes&&p.notes.length?p.notes[p.notes.length-1]:null;
+    const d=dr(p.doctorId);
+    return `<div class="patient-card" onclick="openPatient('${p.id}')">
+      <div class="pt-avatar">${initials(p.name)}</div>
+      <div class="pt-info">
+        <div class="pt-name">${p.name}</div>
+        <div class="pt-meta">${p.dob?'DOB: '+p.dob+' · ':''} ${d?d.name:''}</div>
+        ${lastNote?`<div class="pt-meta" style="font-size:11px">Last: ${lastNote.date} — ${lastNote.procedure}</div>`:''}
+        <div class="pt-tags">
+          ${p.lang==='es'?'<span class="pt-tag lang">🇪🇸 ES</span>':'<span class="pt-tag lang">🇺🇸 EN</span>'}
+          ${p.insurance?`<span class="pt-tag insurance">${p.insurance}</span>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function openPatient(ptId){
+  viewPatientId=ptId;
+  document.getElementById('patientListView').style.display='none';
+  document.getElementById('patientDetailView').style.display='block';
+  renderPatientDetail();
+}
+function renderPatientDetail(){
+  const pt=PATIENTS.find(p=>p.id===viewPatientId);if(!pt)return;
+  const dr=doctorById(pt.doctorId);
+  const upcomingApts=APPOINTMENTS.filter(a=>a.patientId===pt.id&&a.date>=TODAY_STR&&a.status==='scheduled').slice(0,3);
+  const el=document.getElementById('patientDetailView');
+  el.innerHTML=`
+    <div class="detail-back" onclick="closePatient()">← ${lang==='es'?'Volver':'Back to Patients'}</div>
+    <div class="detail-header">
+      <div class="detail-avatar">${initials(pt.name)}</div>
+      <div>
+        <div class="detail-name">${pt.name}</div>
+        <div class="detail-meta">
+          ${pt.dob?`📅 DOB: ${pt.dob}<br>`:''}
+          ${pt.phone?`📞 ${pt.phone}<br>`:''}
+          ${pt.insurance?`🏥 ${pt.insurance}<br>`:''}
+          ${dr?`👨‍⚕️ ${dr.name}<br>`:''}
+          ${pt.lang==='es'?'🇪🇸 Español':'🇺🇸 English'}
+        </div>
+      </div>
+    </div>
+    ${upcomingApts.length?`
+    <div class="section-title mt-3">Upcoming Appointments</div>
+    <div style="margin-bottom:14px">${upcomingApts.map(a=>`
+      <div class="apt-card scheduled" style="margin-bottom:8px">
+        <div class="apt-time">${fmtDate(a.date)}<div style="font-size:11px;margin-top:2px">${fmtTime(a.time)}</div></div>
+        <div class="apt-info"><div class="apt-name">${a.type}</div><div class="apt-detail">${doctorById(a.doctorId)?.name||''}</div></div>
+      </div>`).join('')}</div>`:''}
+    <div class="section-title">Visit History & Notes</div>
+    <div class="history-list mt-3" id="historyList">
+      ${(pt.notes||[]).length===0?`<div style="color:var(--text-muted);text-align:center;padding:20px">No notes yet</div>`:(pt.notes||[]).slice().reverse().map(n=>{
+        const noteDr=doctorById(n.doctorId);
+        return `<div class="history-card">
+          <div class="history-date">📅 ${n.date}</div>
+          <div class="history-proc">${n.procedure}</div>
+          <div class="history-note">${n.note}</div>
+          <div class="history-dr">${noteDr?'— '+noteDr.name:''}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <button class="add-note-btn" onclick="openNote('${pt.id}')">+ Add Clinical Note</button>
+  `;
+}
+function closePatient(){
+  viewPatientId=null;
+  document.getElementById('patientListView').style.display='block';
+  document.getElementById('patientDetailView').style.display='none';
+}
+
+// Note Modal
+let notePatientId=null;
+function openNote(ptId){
+  notePatientId=ptId;
+  const pt=PATIENTS.find(p=>p.id===ptId);
+  document.getElementById('noteModalSub').textContent=pt?pt.name:'';
+  document.getElementById('noteProcedure').value='';
+  document.getElementById('noteText').value='';
+  document.getElementById('noteDate').value=TODAY_STR;
+  document.getElementById('noteModal').classList.add('open');
+}
+function saveNote(){
+  const pt=PATIENTS.find(p=>p.id===notePatientId);if(!pt)return;
+  const proc=document.getElementById('noteProcedure').value.trim();
+  const note=document.getElementById('noteText').value.trim();
+  if(!proc&&!note){showToast('⚠️ Enter procedure or note');return;}
+  if(!pt.notes)pt.notes=[];
+  pt.notes.push({date:document.getElementById('noteDate').value,procedure:proc||'Visit',note,doctorId:currentUser?.doctorId||1});
+  saveAll();closeModal('noteModal');renderPatientDetail();showToast('✅ Note saved');
+}
+
+// New Patient
+function openNewPatient(){
+  document.getElementById('npName').value='';document.getElementById('npDob').value='';
+  document.getElementById('npPhone').value='';document.getElementById('npInsurance').value='';
+  const drSel=document.getElementById('npDoctor');
+  drSel.innerHTML=DOCTORS.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+  document.getElementById('newPtModal').classList.add('open');
+}
+function saveNewPatient(){
+  const name=document.getElementById('npName').value.trim();if(!name){showToast('⚠️ Name required');return;}
+  const pt={id:newId('pt_'),name,dob:document.getElementById('npDob').value,phone:document.getElementById('npPhone').value,
+    insurance:document.getElementById('npInsurance').value,lang:document.getElementById('npLang').value,
+    doctorId:parseInt(document.getElementById('npDoctor').value)||1,notes:[]};
+  PATIENTS.push(pt);saveAll();closeModal('newPtModal');renderPatients();showToast('✅ Patient added');
+}
+
+// ════════════════════════════════════════════════
+//  REPORTS
+// ════════════════════════════════════════════════
+let reportDate=TODAY_STR;
+function renderReport(){
+  document.getElementById('reportDate').textContent=fmtDate(reportDate)+(reportDate===TODAY_STR?' (Today)':'');
+  const sessions=SESSIONS.filter(s=>s.date===reportDate);
+  const apts=APPOINTMENTS.filter(a=>a.date===reportDate);
+  const completed=apts.filter(a=>a.status==='completed'||a.status==='in-progress').length;
+  const cancelled=apts.filter(a=>a.status==='cancelled').length;
+  const avgWait=sessions.length?Math.round(sessions.reduce((s,x)=>s+(x.waitTime||0),0)/sessions.length):0;
+  const avgChair=sessions.length?Math.round(sessions.reduce((s,x)=>s+((x.endTime-x.startTime)/60000),0)/sessions.length):0;
+  // per doctor
+  const drMap={};DOCTORS.forEach(d=>{drMap[d.id]={name:d.name,count:0,mins:0};});
+  sessions.forEach(s=>{if(drMap[s.doctorId]){drMap[s.doctorId].count++;drMap[s.doctorId].mins+=Math.round((s.endTime-s.startTime)/60000);}});
+  // procedures
+  const procMap={};sessions.forEach(s=>{procMap[s.procedure]=(procMap[s.procedure]||0)+1;});
+  const el=document.getElementById('reportContent');if(!el)return;
+  el.innerHTML=`
+    <div class="report-section">
+      <h3>📊 ${t('reportTitle')} — ${fmtDate(reportDate)}</h3>
+      <div class="report-grid">
+        <div class="report-stat"><div class="report-stat-val">${sessions.length+completed}</div><div class="report-stat-label">${t('ptsSeen')}</div></div>
+        <div class="report-stat"><div class="report-stat-val">${avgWait||'—'}${avgWait?'m':''}</div><div class="report-stat-label">${t('avgWait')}</div></div>
+        <div class="report-stat"><div class="report-stat-val">${avgChair||'—'}${avgChair?'m':''}</div><div class="report-stat-label">${t('avgChair')}</div></div>
+        <div class="report-stat"><div class="report-stat-val">${cancelled}</div><div class="report-stat-label">${t('cancelled')}</div></div>
+      </div>
+    </div>
+    <div class="report-section">
+      <h3>📅 Appointment Summary</h3>
+      <div class="report-row"><span>${t('scheduled')}</span><span class="report-val">${apts.filter(a=>a.status==='scheduled').length}</span></div>
+      <div class="report-row"><span>${t('arrived')}</span><span class="report-val">${apts.filter(a=>a.status==='arrived').length}</span></div>
+      <div class="report-row"><span>${t('inProgress')}</span><span class="report-val">${apts.filter(a=>a.status==='in-progress').length}</span></div>
+      <div class="report-row"><span>${t('completed')}</span><span class="report-val" style="color:var(--ready)">${apts.filter(a=>a.status==='completed').length}</span></div>
+      <div class="report-row"><span>${t('cancelled')}</span><span class="report-val" style="color:var(--procedure)">${cancelled}</span></div>
+    </div>
+    <div class="report-section">
+      <h3>👨‍⚕️ ${t('drBreakdown')}</h3>
+      ${Object.values(drMap).map(d=>`
+        <div class="report-row">
+          <span>${d.name}</span>
+          <span class="report-val">${d.count} ${lang==='es'?'pac.':'pts'} · ${d.mins}m</span>
+        </div>`).join('')}
+    </div>
+    <div class="report-section">
+      <h3>🦷 ${t('procBreakdown')}</h3>
+      ${Object.keys(procMap).length===0?`<div style="color:var(--text-muted);font-size:13px">No completed procedures recorded</div>`:Object.entries(procMap).sort((a,b)=>b[1]-a[1]).map(([proc,cnt])=>`
+        <div class="report-row"><span>${proc}</span><span class="report-val">${cnt}</span></div>`).join('')}
+    </div>
+    <div class="report-section">
+      <h3>🪑 ${t('opUtil')}</h3>
+      ${OPERATORIES.map(op=>{
+        const status=op.status==='procedure'||op.status==='consult'?'🔴 Active':op.status==='cleaning'?'🟡 Cleaning':'🟢 Ready';
+        return `<div class="report-row"><span>${op.name}</span><span class="report-val">${status}${op.patient?' · '+op.patient:''}</span></div>`;
+      }).join('')}
+    </div>
+  `;
+}
+function changeReportDate(d){reportDate=addDays(reportDate,d);renderReport();}
+function goReportToday(){reportDate=TODAY_STR;renderReport();}
+
+// ════════════════════════════════════════════════
+//  STAFF
+// ════════════════════════════════════════════════
+function renderStaff(){
+  const dl=document.getElementById('doctorList');const al=document.getElementById('assistantList');
+  if(!dl||!al)return;
+  dl.innerHTML=DOCTORS.map(dr=>{
+    const inOp=OPERATORIES.find(o=>o.doctorId===dr.id&&(o.status==='procedure'||o.status==='consult'));
+    return `<div class="staff-card">
+      <div class="staff-avatar doctor" style="position:relative">${dr.avatar}<div class="type-dot ${dr.type}"></div></div>
+      <div>
+        <div class="staff-name">${dr.name}</div><div class="staff-role">${dr.specialty}</div>
+        <div class="tag-row">
+          <span class="tag ${dr.type}">${t(dr.type)}</span>
+          ${dr.langs.map(l=>`<span class="tag lang">${l==='es'?'🇪🇸 ES':'🇺🇸 EN'}</span>`).join('')}
+          ${inOp?`<span class="tag in-op">🪑 ${inOp.name}</span>`:`<span class="tag free">✅ ${t('available')}</span>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  al.innerHTML=ASSISTANTS.map(a=>{
+    const inOp=OPERATORIES.find(o=>o.assistantId===a.id&&o.status!=='empty'&&o.status!=='ready');
+    return `<div class="staff-card">
+      <div class="staff-avatar assistant" style="position:relative">${a.avatar}<div class="type-dot asst"></div></div>
+      <div>
+        <div class="staff-name">${a.name}</div><div class="staff-role">${lang==='es'?'Asistente Dental':'Dental Assistant'}</div>
+        <div class="tag-row">
+          ${a.langs.map(l=>`<span class="tag lang">${l==='es'?'🇪🇸 ES':'🇺🇸 EN'}</span>`).join('')}
+          ${inOp?`<span class="tag in-op">🪑 ${inOp.name}</span>`:`<span class="tag free">✅ ${t('available')}</span>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════
+//  MODALS + UTILS
+// ════════════════════════════════════════════════
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+let toastTimer;
+function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500);}
+function updateClock(){const now=new Date();let h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();const ap=h>=12?'PM':'AM';h=h%12||12;document.getElementById('liveClock').textContent=h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s+' '+ap;}
+
+// ════════════════════════════════════════════════
+//  CLOUD SYNC (Vercel KV)
+// ════════════════════════════════════════════════
+let _apiEnabled=false;
+const _COLS=['operatories','waiting','patients','appointments','sessions'];
+
+async function _pushToAPI(key,val){
+  if(!_apiEnabled)return;
+  try{
+    await fetch('/api/data',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({collection:key,data:val}),
+      signal:AbortSignal.timeout(4000)
+    });
+  }catch{}
+}
+
+async function syncFromCloud(){
+  const badge=document.getElementById('syncBadge');
+  if(badge){badge.textContent='🔄';badge.title='Syncing with cloud...';}
+  let cloudActive=false;
+  for(const col of _COLS){
+    try{
+      const res=await fetch(`/api/data?collection=${col}`,{signal:AbortSignal.timeout(4000)});
+      const json=await res.json();
+      if(json.kvConfigured&&json.data!==null){
+        cloudActive=true;
+        const parsed=typeof json.data==='string'?JSON.parse(json.data):json.data;
+        try{localStorage.setItem('df_'+col,JSON.stringify(parsed));}catch{}
+      }
+    }catch{}
+  }
+  _apiEnabled=cloudActive;
+  if(badge){
+    badge.textContent=cloudActive?'☁️':'💾';
+    badge.title=cloudActive?'☁️ Cloud sync active — all devices share data':'💾 Local storage (set up Vercel KV for multi-device sync)';
+  }
+  if(cloudActive){loadAll();if(currentUser)renderAll();}
+}
+
+// Sync from cloud every 30 seconds when visible
+setInterval(()=>{if(currentUser&&!document.hidden)syncFromCloud();},30000);
+
+// ════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════
+initData();
+loadAll();
+ciWaitId=WAITING.length+100;
+
+// Check for saved session
+const savedUser=load('currentUser',null);
+if(savedUser){currentUser=savedUser;showApp();}
+
+updateClock();
+setInterval(()=>{updateClock();if(currentUser)renderAll();},5000);
+// Re-render timers every second for live counters
+setInterval(()=>{
+  if(!currentUser)return;
+  renderOpGrid('dashOpGrid');renderOpGrid('fullOpGrid');
+  renderWaitMini();renderWaitFull();renderStats();
+},1000);
+
+// Initial cloud sync (non-blocking)
+syncFromCloud();
+
+// ════════════════════════════════════════════════
+//  PATIENT OVERVIEW DASHBOARD
+// ════════════════════════════════════════════════
+let _ptdSort={col:'name',dir:1};
+let _ptdSearch='';
+let _ptdFilter='all';
+let _ptdExpanded=new Set();
+let _vitalsPatientId=null;
+
+function openPatientDashboard(){
+  document.getElementById('ptdOverlay').classList.add('open');
+  _ptdExpanded.clear();
+  renderPTD();
+}
+function closePatientDashboard(){
+  document.getElementById('ptdOverlay').classList.remove('open');
+}
+
+function calcAge(dob){
+  if(!dob)return'—';
+  const b=new Date(dob),n=new Date();
+  let a=n.getFullYear()-b.getFullYear();
+  if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;
+  return a;
+}
+
+function bpClass(bpStr){
+  if(!bpStr)return'';
+  const [s,d]=(bpStr||'').split('/').map(Number);
+  if(isNaN(s)||isNaN(d))return'';
+  if(s>=180||d>=120)return'vit-bad';
+  if(s>=140||d>=90) return'vit-warn';
+  return'vit-ok';
+}
+function pulseClass(p){
+  if(p==null)return'';
+  if(p>100||p<50)return'vit-warn';
+  return'vit-ok';
+}
+function tempClass(tmp){
+  if(tmp==null)return'';
+  if(tmp>=102)return'vit-bad';
+  if(tmp>=100.4)return'vit-warn';
+  return'vit-ok';
+}
+function o2Class(o){
+  if(o==null)return'';
+  if(o<90)return'vit-bad';
+  if(o<95)return'vit-warn';
+  return'vit-ok';
+}
+
+function consentStatus(consent){
+  if(!consent||!consent.length)return{label:'❌ None',cls:'chip-none',pct:0};
+  const signed=consent.filter(c=>c.signed).length;
+  if(signed===consent.length)return{label:'✅ All Signed',cls:'chip-all',pct:100};
+  if(signed===0)return{label:'❌ None',cls:'chip-none',pct:0};
+  return{label:`⚠️ ${signed}/${consent.length}`,cls:'chip-partial',pct:Math.round(signed/consent.length*100)};
+}
+
+function ptApptCounts(ptId){
+  const all=APPOINTMENTS.filter(a=>a.patientId===ptId);
+  const attended=all.filter(a=>a.status==='completed'||a.status==='arrived'||a.status==='in-progress').length;
+  const missed=all.filter(a=>a.status==='cancelled').length;
+  return{attended,missed};
+}
+
+function sortPTD(col){
+  if(_ptdSort.col===col){_ptdSort.dir*=-1;}else{_ptdSort.col=col;_ptdSort.dir=1;}
+  renderPTD();
+}
+
+function renderPTD(){
+  const allPts=[...PATIENTS];
+  // Stats bar
+  const avgAge=Math.round(allPts.reduce((s,p)=>s+calcAge(p.dob),0)/allPts.length)||0;
+  const insured=allPts.filter(p=>p.insurance&&p.insurance!=='None').length;
+  const fullConsent=allPts.filter(p=>{const c=p.consent||[];return c.length&&c.every(x=>x.signed);}).length;
+  document.getElementById('ptdStatTotal').textContent=allPts.length;
+  document.getElementById('ptdStatAge').textContent=avgAge+'y';
+  document.getElementById('ptdStatIns').textContent=insured;
+  document.getElementById('ptdStatConsent').textContent=fullConsent;
+
+  // Filter + search
+  let pts=allPts;
+  if(_ptdSearch){
+    const q=_ptdSearch.toLowerCase();
+    pts=pts.filter(p=>p.name.toLowerCase().includes(q)||
+      (p.insurance||'').toLowerCase().includes(q)||
+      (p.dob||'').includes(q));
+  }
+  if(_ptdFilter==='insured') pts=pts.filter(p=>p.insurance&&p.insurance!=='None');
+  if(_ptdFilter==='uninsured') pts=pts.filter(p=>!p.insurance||p.insurance==='None');
+  if(_ptdFilter==='incomplete') pts=pts.filter(p=>{const c=p.consent||[];return!c.length||!c.every(x=>x.signed);});
+
+  // Sort
+  const col=_ptdSort.col, dir=_ptdSort.dir;
+  pts.sort((a,b)=>{
+    let av,bv;
+    if(col==='name'){av=a.name;bv=b.name;}
+    else if(col==='age'){av=calcAge(a.dob);bv=calcAge(b.dob);}
+    else if(col==='weight'){av=a.weight||0;bv=b.weight||0;}
+    else if(col==='insurance'){av=a.insurance||'';bv=b.insurance||'';}
+    else if(col==='attended'){const ca=ptApptCounts(a.id),cb=ptApptCounts(b.id);av=ca.attended;bv=cb.attended;}
+    else if(col==='missed'){const ca=ptApptCounts(a.id),cb=ptApptCounts(b.id);av=ca.missed;bv=cb.missed;}
+    else{av=a[col]||'';bv=b[col]||'';}
+    if(av<bv)return -1*dir;
+    if(av>bv)return 1*dir;
+    return 0;
+  });
+
+  function thArr(c,label){
+    const active=_ptdSort.col===c;
+    const arr=active?(_ptdSort.dir===1?'↑':'↓'):'⇅';
+    return`<th onclick="sortPTD('${c}')">${label} <span class="sort-arrow">${arr}</span></th>`;
+  }
+
+  let rows=pts.map((p,i)=>{
+    const age=calcAge(p.dob);
+    const ht=p.height||'—';
+    const wt=p.weight?p.weight+' lbs':'—';
+    const vitals=p.vitals&&p.vitals.length?p.vitals[0]:null;
+    const bpStr=vitals?vitals.bp:'—';
+    const pulse=vitals?vitals.pulse:'—';
+    const temp=vitals?vitals.temp:'—';
+    const o2=vitals?vitals.o2:'—';
+    const lf=p.lang==='es'?'🇪🇸':'🇺🇸';
+    const cs=consentStatus(p.consent);
+    const {attended,missed}=ptApptCounts(p.id);
+    const expanded=_ptdExpanded.has(p.id);
+    const bpCls=vitals?bpClass(vitals.bp):'';
+    const pCls=vitals?pulseClass(vitals.pulse):'';
+    const tCls=vitals?tempClass(vitals.temp):'';
+    const oCls=vitals?o2Class(vitals.o2):'';
+
+    let expandRow='';
+    if(expanded){
+      // Vitals history
+      const vRows=(p.vitals||[]).map(v=>`<tr>
+        <td>${v.date}</td>
+        <td class="${bpClass(v.bp)}">${v.bp||'—'}</td>
+        <td class="${pulseClass(v.pulse)}">${v.pulse||'—'}</td>
+        <td class="${tempClass(v.temp)}">${v.temp||'—'}°F</td>
+        <td class="${o2Class(v.o2)}">${v.o2||'—'}%</td>
+        <td>${v.weight?v.weight+' lbs':'—'}</td>
+      </tr>`).join('')||'<tr><td colspan="6" style="color:var(--text-muted);text-align:center">No vitals recorded</td></tr>';
+
+      // Consent list
+      const cItems=(p.consent||[]).map((c,ci)=>`
+        <div class="consent-item">
+          <span class="ci-icon">${c.signed?'✅':'⬜'}</span>
+          <span class="ci-type">${c.type}</span>
+          <span class="ci-date">${c.date||''}</span>
+          ${!c.signed?`<button class="ci-btn sign" onclick="signConsent('${p.id}',${ci})">Sign</button>`:''}
+        </div>`).join('')||'<div style="color:var(--text-muted);font-size:12px">No consent forms on file</div>';
+
+      expandRow=`<tr class="ptd-expand-row">
+        <td colspan="14">
+          <div class="ptd-expand-inner">
+            <div class="ptd-expand-box">
+              <h4>Vitals History</h4>
+              <table class="ptd-sub"><thead><tr>
+                <th>Date</th><th>BP</th><th>Pulse</th><th>Temp</th><th>O₂</th><th>Weight</th>
+              </tr></thead><tbody>${vRows}</tbody></table>
+              <button class="ptd-act-btn" style="margin-top:10px" onclick="openVitalsModal('${p.id}')">+ Record Vitals</button>
+            </div>
+            <div class="ptd-expand-box">
+              <h4>Consent Agreements</h4>
+              <div class="ptd-consent-list">${cItems}</div>
+            </div>
+          </div>
+        </td>
+      </tr>`;
+    }
+
+    return`<tr class="${expanded?'expanded':''}" onclick="togglePtExpand('${p.id}',event)">
+      <td style="color:var(--text-muted);font-size:12px">${i+1}</td>
+      <td><strong>${p.name}</strong> <span class="lang-flag">${lf}</span></td>
+      <td>${age}</td>
+      <td>${ht}</td>
+      <td>${wt}</td>
+      <td>${p.insurance||'—'}</td>
+      <td style="color:var(--ready);font-weight:700">${attended}</td>
+      <td style="color:var(--procedure);font-weight:700">${missed}</td>
+      <td class="${bpCls}">${bpStr}</td>
+      <td class="${pCls}">${pulse===''||pulse==='—'?'—':pulse+' bpm'}</td>
+      <td class="${tCls}">${temp===''||temp==='—'?'—':temp+'°F'}</td>
+      <td class="${oCls}">${o2===''||o2==='—'?'—':o2+'%'}</td>
+      <td><span class="${cs.cls}">${cs.label}</span></td>
+      <td>
+        <button class="ptd-act-btn" onclick="openVitalsModal('${p.id}');event.stopPropagation()">Vitals</button>
+      </td>
+    </tr>${expandRow}`;
+  }).join('');
+
+  const arrow=c=>(_ptdSort.col===c?(_ptdSort.dir===1?'↑':'↓'):'⇅');
+
+  document.getElementById('ptdTableWrap').innerHTML=`
+    <table class="ptd">
+      <thead><tr>
+        <th style="width:34px">#</th>
+        ${thArr('name','Patient')}
+        ${thArr('age','Age')}
+        <th>Height</th>
+        ${thArr('weight','Weight')}
+        ${thArr('insurance','Insurance')}
+        ${thArr('attended','✓ Attended')}
+        ${thArr('missed','✗ Missed')}
+        <th>Last BP</th>
+        <th>Pulse</th>
+        <th>Temp</th>
+        <th>O₂ Sat</th>
+        <th>Consent</th>
+        <th>Actions</th>
+      </tr></thead>
+      <tbody>${rows||'<tr><td colspan="14" style="text-align:center;padding:24px;color:var(--text-muted)">No patients found</td></tr>'}</tbody>
+    </table>`;
+}
+
+function togglePtExpand(ptId,e){
+  if(e&&e.target.tagName==='BUTTON')return;
+  if(_ptdExpanded.has(ptId))_ptdExpanded.delete(ptId);
+  else _ptdExpanded.add(ptId);
+  renderPTD();
+}
+
+function signConsent(ptId,idx){
+  const p=PATIENTS.find(x=>x.id===ptId);
+  if(!p||!p.consent||!p.consent[idx])return;
+  p.consent[idx].signed=true;
+  p.consent[idx].date=TODAY_STR;
+  save('patients',PATIENTS);
+  renderPTD();
+  showToast('Consent signed ✓');
+}
+
+// Vitals Modal
+function openVitalsModal(ptId){
+  _vitalsPatientId=ptId;
+  const p=PATIENTS.find(x=>x.id===ptId);
+  document.getElementById('vitalsModalTitle').textContent='Record Vitals — '+((p&&p.name)||'');
+  document.getElementById('vBpSys').value='';
+  document.getElementById('vBpDia').value='';
+  document.getElementById('vPulse').value='';
+  document.getElementById('vTemp').value='';
+  document.getElementById('vO2').value='';
+  document.getElementById('vWeight').value=p&&p.weight?p.weight:'';
+  document.getElementById('vitalsModal').classList.add('open');
+}
+function saveVitals(){
+  const p=PATIENTS.find(x=>x.id===_vitalsPatientId);
+  if(!p)return;
+  const sys=parseInt(document.getElementById('vBpSys').value)||null;
+  const dia=parseInt(document.getElementById('vBpDia').value)||null;
+  const pulse=parseInt(document.getElementById('vPulse').value)||null;
+  const temp=parseFloat(document.getElementById('vTemp').value)||null;
+  const o2=parseInt(document.getElementById('vO2').value)||null;
+  const wt=parseInt(document.getElementById('vWeight').value)||null;
+  if(!sys||!dia){showToast('Please enter blood pressure');return;}
+  const entry={date:TODAY_STR,bp:sys+'/'+dia,pulse,temp,o2,weight:wt};
+  if(!p.vitals)p.vitals=[];
+  p.vitals.unshift(entry);
+  if(wt)p.weight=wt;
+  save('patients',PATIENTS);
+  closeModal('vitalsModal');
+  renderPTD();
+  showToast('Vitals recorded ✓');
+}
+</script>
+
+<!-- Patient Overview Dashboard Overlay -->
+<div id="ptdOverlay">
+  <div class="ptd-header">
+    <span style="font-size:24px">📋</span>
+    <span class="ptd-title">Patient Overview Dashboard</span>
+    <button class="ptd-close-btn" onclick="closePatientDashboard()" title="Close">✕</button>
+  </div>
+  <div class="ptd-stats-bar">
+    <div class="ptd-stat"><div class="ptd-stat-val" id="ptdStatTotal">0</div><div class="ptd-stat-lbl">Total Patients</div></div>
+    <div class="ptd-stat"><div class="ptd-stat-val" id="ptdStatAge">—</div><div class="ptd-stat-lbl">Avg Age</div></div>
+    <div class="ptd-stat"><div class="ptd-stat-val" id="ptdStatIns">0</div><div class="ptd-stat-lbl">Insured</div></div>
+    <div class="ptd-stat"><div class="ptd-stat-val" id="ptdStatConsent">0</div><div class="ptd-stat-lbl">Full Consent</div></div>
+  </div>
+  <div class="ptd-toolbar">
+    <input class="ptd-search" id="ptdSearch" type="search" placeholder="Search patient, insurance…"
+      oninput="_ptdSearch=this.value;renderPTD()">
+    <select class="ptd-filter" id="ptdFilterSel" onchange="_ptdFilter=this.value;renderPTD()">
+      <option value="all">All Patients</option>
+      <option value="insured">Insured Only</option>
+      <option value="uninsured">Uninsured</option>
+      <option value="incomplete">Incomplete Consent</option>
+    </select>
+  </div>
+  <div class="ptd-body">
+    <div class="ptd-table-wrap" id="ptdTableWrap"></div>
+  </div>
+</div>
+
+<!-- Vitals Modal -->
+<div class="modal-backdrop" id="vitalsModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title" id="vitalsModalTitle">Record Vitals</div>
+      <button class="modal-close" onclick="closeModal('vitalsModal')">✕</button>
+    </div>
+    <div style="padding:16px">
+      <div class="vitals-grid">
+        <label style="grid-column:1/-1">
+          Blood Pressure (mmHg)
+          <div class="bp-row">
+            <input id="vBpSys" type="number" placeholder="Systolic" min="60" max="250">
+            <span class="bp-slash">/</span>
+            <input id="vBpDia" type="number" placeholder="Diastolic" min="40" max="150">
+          </div>
+        </label>
+        <label>Pulse (bpm)<input id="vPulse" type="number" placeholder="72" min="30" max="200"></label>
+        <label>Temperature (°F)<input id="vTemp" type="number" step="0.1" placeholder="98.6" min="90" max="110"></label>
+        <label>O₂ Saturation (%)<input id="vO2" type="number" placeholder="99" min="70" max="100"></label>
+        <label>Weight (lbs)<input id="vWeight" type="number" placeholder="150" min="1" max="700"></label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="modal-save-btn" onclick="saveVitals()">Save Vitals</button>
+        <button class="modal-cancel-btn" onclick="closeModal('vitalsModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

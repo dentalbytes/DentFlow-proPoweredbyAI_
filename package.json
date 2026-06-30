@@ -1,0 +1,14 @@
+{
+  "name": "dentflow-pro",
+  "version": "1.0.0",
+  "description": "Dental office management system — operatory tracking, scheduling, patient records, reports",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {}
+}
