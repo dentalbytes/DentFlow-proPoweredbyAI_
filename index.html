@@ -332,6 +332,90 @@ table.ptd-sub td{padding:5px 8px;border-top:1px solid var(--border)}
 .bp-row{display:flex;gap:6px;align-items:center}
 .bp-row input{flex:1}
 .bp-slash{font-size:18px;font-weight:700;color:var(--text-muted)}
+/* Vitals modal used unstyled classes and sat behind the patient overlay */
+#vitalsModal{z-index:600}
+.modal-content{background:var(--card);border-radius:var(--radius);width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 0}
+.modal-close{border:none;background:var(--bg);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px}
+.modal-save-btn{flex:1;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer}
+.modal-cancel-btn{padding:12px 16px;background:transparent;border:2px solid var(--border);border-radius:10px;font-weight:700;cursor:pointer;color:var(--text-muted)}
+
+/* ═══ SHARED (new features) ═══ */
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.panel h3{font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn-sm{padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;border:1.5px solid var(--primary);background:#fff;color:var(--primary);cursor:pointer;white-space:nowrap}
+.btn-sm:hover{background:var(--primary-light)}
+.btn-sm.solid{background:var(--primary);color:#fff}.btn-sm.solid:hover{background:var(--primary-dark)}
+.btn-sm:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block}
+.pill.draft,.pill.none{background:var(--empty-bg);color:var(--empty-text)}
+.pill.submitted,.pill.device{background:var(--primary-light);color:var(--primary)}
+.pill.paid,.pill.sent{background:var(--ready-bg);color:var(--ready-text)}
+.pill.denied,.pill.failed{background:var(--procedure-bg);color:var(--procedure-text)}
+.pill.planned{background:#fef3c7;color:#92400e}
+table.simple{width:100%;border-collapse:collapse;font-size:13px}
+table.simple th{text-align:left;font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px;padding:6px 8px;border-bottom:2px solid var(--border);white-space:nowrap}
+table.simple td{padding:8px;border-bottom:1px solid var(--border);vertical-align:middle}
+table.simple tr:last-child td{border-bottom:none}
+table.simple input{width:100%;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font:inherit}
+.table-scroll{overflow-x:auto}
+table.simple a{color:var(--primary);text-decoration:none}table.simple a:hover{text-decoration:underline}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.owes{color:var(--procedure);font-weight:800}.credit{color:var(--ready);font-weight:800}
+.mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:640px){.mini-stats{grid-template-columns:repeat(4,1fr)}}
+.mini-stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.mini-stat b{display:block;font-size:20px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums}
+.mini-stat span{font-size:11px;color:var(--text-muted);font-weight:600}
+.subtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.muted{color:var(--text-muted)}.small{font-size:12px}
+.empty-note{color:var(--text-muted);text-align:center;padding:18px;font-size:13px}
+.info-bar{background:var(--primary-light);border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--primary-dark)}
+.info-bar.warn{background:#fef3c7;border-color:#fde68a;color:#78350f}
+.check-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:8px}
+.check-list label{display:flex;gap:8px;align-items:center;font-size:13px}
+.check-list label .num{margin-left:auto}
+.msg-preview{background:var(--bg);border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;line-height:1.5;margin-top:6px}
+
+/* ═══ DOCTOR VIEW ═══ */
+.dv-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.dv-grid{grid-template-columns:1fr 1fr}}
+.dv-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tl{display:flex;flex-direction:column;gap:6px}
+.tl-item{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;border:1px solid var(--border);cursor:pointer;background:#fff}
+.tl-item:hover{border-color:var(--primary)}
+.tl-item.next{border:2px solid var(--primary);background:var(--primary-light)}
+.tl-item.completed{opacity:.6}
+.tl-item.cancelled{opacity:.45}
+.tl-item .apt-time{min-width:70px}
+.tl-now{display:flex;align-items:center;gap:6px;color:var(--procedure);font-size:11px;font-weight:800;margin:2px 0}
+.tl-now::after{content:'';flex:1;height:2px;background:var(--procedure)}
+.chair-card{border:1px solid var(--border);border-left:4px solid var(--procedure);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.chair-card.consult{border-left-color:var(--consult)}
+.chair-card .cc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chair-card .cc-name{font-weight:800;font-size:14px}
+.chair-card .cc-meta{font-size:12px;color:var(--text-muted);margin:2px 0 8px}
+.dr-card-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+
+/* ═══ TOOTH CHART ═══ */
+.tooth-row{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.tooth{aspect-ratio:3/4;border:2px solid var(--border);border-radius:7px 7px 12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:#fff;position:relative;min-width:0;padding:0;font:inherit}
+.tooth.lower{border-radius:12px 12px 7px 7px}
+.tooth:hover{box-shadow:0 0 0 2px var(--primary)}
+.tooth .tn{font-size:11px;font-weight:800}
+.tooth .tc{font-size:8px;font-weight:700;line-height:1;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tooth.gone{border-style:dashed;background:#f8fafc!important;color:#94a3b8}
+.tooth.has-plan::after{content:'';position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#f59e0b;border:1px solid #fff}
+.jaw-label{font-size:10px;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:8px 0 4px;display:flex;justify-content:space-between}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--text-muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid}
+.surf-row{display:flex;gap:6px;flex-wrap:wrap}
+.surf{width:42px;height:36px;border:2px solid var(--border);border-radius:8px;background:#fff;font-weight:800;cursor:pointer}
+.surf.on{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
+.th-item{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.th-item:last-child{border-bottom:none}
+.th-item .th-body{flex:1}
 </style>
 </head>
 <body>
@@ -386,10 +470,13 @@ table.ptd-sub td{padding:5px 8px;border-top:1px solid var(--border)}
 
 <div class="tabs" id="tabBar">
   <div class="tab active" id="tab-dashboard" onclick="showPage('dashboard',this)"><span class="ti">📊</span><span data-t="tDash">Dashboard</span></div>
+  <div class="tab" id="tab-doctor" onclick="showPage('doctor',this)"><span class="ti">🩺</span><span data-t="tDoc">Doctor</span></div>
   <div class="tab" id="tab-schedule" onclick="showPage('schedule',this)"><span class="ti">🗓</span><span data-t="tSched">Schedule</span></div>
   <div class="tab" id="tab-operatories" onclick="showPage('operatories',this)"><span class="ti">🪑</span><span data-t="tOp">Operatories</span></div>
   <div class="tab" id="tab-waiting" onclick="showPage('waiting',this)"><span class="ti">⏳</span><span data-t="tWait">Waiting</span></div>
   <div class="tab" id="tab-patients" onclick="showPage('patients',this)"><span class="ti">👤</span><span data-t="tPt">Patients</span></div>
+  <div class="tab" id="tab-billing" onclick="showPage('billing',this)"><span class="ti">💳</span><span data-t="tBill">Billing</span></div>
+  <div class="tab" id="tab-reminders" onclick="showPage('reminders',this)"><span class="ti">🔔</span><span data-t="tRem">Reminders</span></div>
   <div class="tab" id="tab-reports" onclick="showPage('reports',this)"><span class="ti">📈</span><span data-t="tRep">Reports</span></div>
 </div>
 
@@ -478,8 +565,17 @@ table.ptd-sub td{padding:5px 8px;border-top:1px solid var(--border)}
   <div id="reportContent"></div>
 </div>
 
+<!-- ── DOCTOR VIEW ── -->
+<div class="page" id="page-doctor"><div id="doctorContent"></div></div>
+
+<!-- ── BILLING ── -->
+<div class="page" id="page-billing"><div id="billingContent"></div></div>
+
+<!-- ── REMINDERS ── -->
+<div class="page" id="page-reminders"><div id="remindersContent"></div></div>
+
 </main>
-<button class="fab" onclick="fabAction()">＋</button>
+<button class="fab" id="fabBtn" onclick="fabAction()">＋</button>
 </div><!-- end appScreen -->
 
 <!-- ═══ MODALS ═══ -->
@@ -614,6 +710,10 @@ table.ptd-sub td{padding:5px 8px;border-top:1px solid var(--border)}
   <input class="modal-input" id="npDob" type="date">
   <label class="modal-label" data-t="phone">PHONE</label>
   <input class="modal-input" id="npPhone" type="tel" placeholder="555-000-0000">
+  <label class="modal-label">EMAIL</label>
+  <input class="modal-input" id="npEmail" type="email" placeholder="name@example.com">
+  <label class="modal-label">APPOINTMENT REMINDERS</label>
+  <select class="modal-input" id="npPref"><option value="sms">Text message (SMS)</option><option value="email">Email</option><option value="both">Text + email</option><option value="none">No reminders</option></select>
   <label class="modal-label" data-t="insurance">INSURANCE</label>
   <input class="modal-input" id="npInsurance" type="text" placeholder="Insurance provider">
   <label class="modal-label" data-t="langLabel">LANGUAGE</label>
@@ -623,6 +723,190 @@ table.ptd-sub td{padding:5px 8px;border-top:1px solid var(--border)}
   <div class="modal-actions">
     <button class="btn-ghost" onclick="closeModal('newPtModal')" data-t="cancel">Cancel</button>
     <button class="btn-primary" onclick="saveNewPatient()" data-t="save">Add Patient</button>
+  </div>
+</div>
+</div>
+
+<!-- Contact & reminder preferences -->
+<div class="modal-backdrop" id="contactModal" onclick="closeModal('contactModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title">Contact &amp; Reminders</div>
+  <div class="modal-sub" id="contactModalSub"></div>
+  <label class="modal-label">PHONE (mobile for texts)</label>
+  <input class="modal-input" id="cPhone" type="tel" placeholder="555-000-0000">
+  <label class="modal-label">EMAIL</label>
+  <input class="modal-input" id="cEmail" type="email" placeholder="name@example.com">
+  <label class="modal-label">APPOINTMENT REMINDERS</label>
+  <select class="modal-input" id="cPref"><option value="sms">Text message (SMS)</option><option value="email">Email</option><option value="both">Text + email</option><option value="none">No reminders (opted out)</option></select>
+  <label class="modal-label">LANGUAGE / IDIOMA</label>
+  <select class="modal-input" id="cLang"><option value="en">English</option><option value="es">Español</option></select>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('contactModal')">Cancel</button>
+    <button class="btn-primary" onclick="saveContact()">Save</button>
+  </div>
+</div>
+</div>
+
+<!-- Tooth Modal -->
+<div class="modal-backdrop" id="toothModal" onclick="closeModal('toothModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title" id="toothModalTitle">Tooth</div>
+  <div class="modal-sub" id="toothModalSub"></div>
+  <div id="toothHistory"></div>
+  <div class="divider"></div>
+  <div style="font-size:13px;font-weight:700" id="toothFormTitle">Add entry</div>
+  <label class="modal-label">CONDITION / TREATMENT</label>
+  <select class="modal-input" id="tCond" onchange="onToothCondChange()"></select>
+  <div id="tSurfWrap">
+    <label class="modal-label">SURFACES</label>
+    <div class="surf-row" id="tSurfs"></div>
+  </div>
+  <label class="modal-label">STATUS</label>
+  <select class="modal-input" id="tStatus" onchange="onToothCondChange()">
+    <option value="existing">Existing / finding</option>
+    <option value="planned">Planned treatment</option>
+    <option value="completed">Completed today</option>
+  </select>
+  <div id="tFeeWrap">
+    <label class="modal-label">FEE CODE (charged when completed)</label>
+    <select class="modal-input" id="tFee"></select>
+  </div>
+  <label class="modal-label">NOTE</label>
+  <input class="modal-input" id="tNote" type="text" placeholder="Optional">
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('toothModal')">Close</button>
+    <button class="btn-primary" onclick="saveToothEntry()">Save to Chart</button>
+  </div>
+</div>
+</div>
+
+<!-- Charge Modal -->
+<div class="modal-backdrop" id="chargeModal" onclick="closeModal('chargeModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title">Add Charge</div>
+  <div class="modal-sub" id="chargeModalSub"></div>
+  <label class="modal-label">PROCEDURE</label>
+  <select class="modal-input" id="chFee" onchange="onChargeFeeChange()"></select>
+  <label class="modal-label">TOOTH (optional)</label>
+  <select class="modal-input" id="chTooth"></select>
+  <label class="modal-label">AMOUNT ($)</label>
+  <input class="modal-input" id="chAmount" type="number" min="0" step="0.01">
+  <label class="modal-label">DATE</label>
+  <input class="modal-input" id="chDate" type="date">
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('chargeModal')">Cancel</button>
+    <button class="btn-primary" onclick="saveCharge()">Add Charge</button>
+  </div>
+</div>
+</div>
+
+<!-- Payment / Adjustment Modal -->
+<div class="modal-backdrop" id="paymentModal" onclick="closeModal('paymentModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title" id="payModalTitle">Record Payment</div>
+  <div class="modal-sub" id="payModalSub"></div>
+  <label class="modal-label">AMOUNT ($)</label>
+  <input class="modal-input" id="payAmount" type="number" min="0" step="0.01">
+  <div id="payMethodWrap">
+    <label class="modal-label">METHOD</label>
+    <select class="modal-input" id="payMethod"><option>Card</option><option>Cash</option><option>Check</option><option>Other</option></select>
+  </div>
+  <label class="modal-label" id="payNoteLabel">NOTE</label>
+  <input class="modal-input" id="payNote" type="text" placeholder="Optional">
+  <label class="modal-label">DATE</label>
+  <input class="modal-input" id="payDate" type="date">
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('paymentModal')">Cancel</button>
+    <button class="btn-primary" onclick="savePayment()">Save</button>
+  </div>
+</div>
+</div>
+
+<!-- Claim Modal -->
+<div class="modal-backdrop" id="claimModal" onclick="closeModal('claimModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title">Create Insurance Claim</div>
+  <div class="modal-sub" id="claimModalSub"></div>
+  <label class="modal-label">INSURER</label>
+  <input class="modal-input" id="clInsurer" type="text">
+  <label class="modal-label">CHARGES ON THIS CLAIM</label>
+  <div class="check-list" id="clCharges"></div>
+  <label class="modal-label">EXPECTED INSURANCE PAYMENT ($)</label>
+  <input class="modal-input" id="clEstimate" type="number" min="0" step="0.01">
+  <div class="small muted" style="margin-top:4px">Pre-filled with a 100/80/50 estimate (preventive / basic / major). Edit it to match the patient's plan.</div>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('claimModal')">Cancel</button>
+    <button class="btn-primary" onclick="saveClaim()">Create Claim</button>
+  </div>
+</div>
+</div>
+
+<!-- Claim Payment Modal -->
+<div class="modal-backdrop" id="claimPayModal" onclick="closeModal('claimPayModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title">Insurance Payment Received</div>
+  <div class="modal-sub" id="claimPaySub"></div>
+  <label class="modal-label">AMOUNT PAID BY INSURER ($)</label>
+  <input class="modal-input" id="cpAmount" type="number" min="0" step="0.01">
+  <label class="modal-label">DATE</label>
+  <input class="modal-input" id="cpDate" type="date">
+  <div class="small muted" style="margin-top:6px">Whatever the insurer doesn't cover stays on the patient's balance. Use “Adjustment” on the patient's account to write off any contractual difference.</div>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('claimPayModal')">Cancel</button>
+    <button class="btn-primary" onclick="saveClaimPayment()">Post Payment</button>
+  </div>
+</div>
+</div>
+
+<!-- Reminder Preview Modal -->
+<div class="modal-backdrop" id="remPreviewModal" onclick="closeModal('remPreviewModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title">Reminder Preview</div>
+  <div class="modal-sub" id="remPreviewSub"></div>
+  <div id="remPreviewBody"></div>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="closeModal('remPreviewModal')">Close</button>
+    <button class="btn-primary" id="remPreviewSend">Send Now</button>
+  </div>
+</div>
+</div>
+
+<!-- Reminder Templates Modal -->
+<div class="modal-backdrop" id="remTplModal" onclick="closeModal('remTplModal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <span class="modal-handle"></span>
+  <div class="modal-title">Reminder Settings</div>
+  <div class="modal-sub">Placeholders: {first} {name} {date} {time} {doctor} {clinic} {phone} {type}</div>
+  <label class="modal-label">CLINIC NAME</label>
+  <input class="modal-input" id="rsClinic" type="text">
+  <label class="modal-label">CLINIC PHONE</label>
+  <input class="modal-input" id="rsPhone" type="tel">
+  <div class="divider"></div>
+  <div style="font-size:13px;font-weight:700">🇺🇸 English</div>
+  <label class="modal-label">TEXT MESSAGE</label>
+  <textarea class="modal-textarea" id="rsEnSms" style="min-height:70px"></textarea>
+  <label class="modal-label">EMAIL SUBJECT</label>
+  <input class="modal-input" id="rsEnSubj" type="text">
+  <label class="modal-label">EMAIL BODY</label>
+  <textarea class="modal-textarea" id="rsEnBody"></textarea>
+  <div class="divider"></div>
+  <div style="font-size:13px;font-weight:700">🇪🇸 Español</div>
+  <label class="modal-label">MENSAJE DE TEXTO</label>
+  <textarea class="modal-textarea" id="rsEsSms" style="min-height:70px"></textarea>
+  <label class="modal-label">ASUNTO DEL CORREO</label>
+  <input class="modal-input" id="rsEsSubj" type="text">
+  <label class="modal-label">CUERPO DEL CORREO</label>
+  <textarea class="modal-textarea" id="rsEsBody"></textarea>
+  <div class="modal-actions">
+    <button class="btn-ghost" onclick="resetTemplates()">Reset to defaults</button>
+    <button class="btn-primary" onclick="saveTemplates()">Save</button>
   </div>
 </div>
 </div>
@@ -657,6 +941,7 @@ en:{
   opUtil:'Operatory Utilization',drBreakdown:'Doctor Breakdown',procBreakdown:'Procedures',
   mins:'min',completed:'Completed',cancelled:'Cancelled',scheduled:'Scheduled',arrived:'Arrived',
   inProgress:'In Progress',logout:'Logout',
+  tDoc:'Doctor',tBill:'Billing',tRem:'Reminders',
 },
 es:{
   tDash:'Panel',tSched:'Agenda',tOp:'Consultorios',tWait:'Espera',tPt:'Pacientes',tRep:'Reportes',
@@ -681,6 +966,7 @@ es:{
   opUtil:'Uso de Consultorios',drBreakdown:'Por Doctor',procBreakdown:'Procedimientos',
   mins:'min',completed:'Completado',cancelled:'Cancelado',scheduled:'Programado',arrived:'Llegó',
   inProgress:'En Progreso',logout:'Cerrar Sesión',
+  tDoc:'Doctor',tBill:'Facturación',tRem:'Recordatorios',
 }};
 let lang='en';
 function t(k){return T[lang][k]||T.en[k]||k;}
@@ -694,7 +980,7 @@ function setLang(l){
 // ════════════════════════════════════════════════
 //  CONSTANTS & DEMO DATA
 // ════════════════════════════════════════════════
-const TODAY_STR = new Date().toISOString().slice(0,10);
+const TODAY_STR = (d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
 const now0 = Date.now();
 const ago = m => now0 - m*60000;
 
@@ -861,6 +1147,10 @@ function loadAll(){
   PATIENTS=load('patients',[]);
   APPOINTMENTS=load('appointments',[]);
   SESSIONS=load('sessions',[]);
+  LEDGER=load('ledger',[]);
+  CLAIMS=load('claims',[]);
+  FEES=load('fees',null)||DEFAULT_FEES.map(f=>({...f,types:[...f.types]}));
+  SETTINGS=mergeSettings(load('settings',{}));
 }
 function saveAll(){
   save('operatories',OPERATORIES);
@@ -868,6 +1158,10 @@ function saveAll(){
   save('patients',PATIENTS);
   save('appointments',APPOINTMENTS);
   save('sessions',SESSIONS);
+  save('ledger',LEDGER);
+  save('claims',CLAIMS);
+  save('fees',FEES);
+  save('settings',SETTINGS);
 }
 
 // ════════════════════════════════════════════════
@@ -875,10 +1169,10 @@ function saveAll(){
 // ════════════════════════════════════════════════
 let currentUser=null;
 const ROLE_TABS={
-  admin:      ['dashboard','schedule','operatories','waiting','patients','reports'],
-  doctor:     ['dashboard','schedule','operatories','patients'],
-  receptionist:['dashboard','schedule','waiting','patients'],
-  assistant:  ['dashboard','operatories','waiting'],
+  admin:      ['dashboard','doctor','schedule','operatories','waiting','patients','billing','reminders','reports'],
+  doctor:     ['doctor','dashboard','schedule','operatories','patients'],
+  receptionist:['dashboard','schedule','waiting','patients','billing','reminders'],
+  assistant:  ['dashboard','doctor','operatories','waiting'],
 };
 
 function doLogin(){
@@ -899,7 +1193,8 @@ function showApp(){
   document.getElementById('headerName').textContent=currentUser.name.split(' ')[0];
   // show/hide tabs
   const allowed=ROLE_TABS[currentUser.role]||[];
-  ['dashboard','schedule','operatories','waiting','patients','reports'].forEach(tab=>{
+  dvDoctor=null;
+  ALL_TABS.forEach(tab=>{
     document.getElementById('tab-'+tab).classList.toggle('hidden',!allowed.includes(tab));
   });
   const firstAllowed=allowed[0]||'dashboard';
@@ -917,8 +1212,12 @@ function showPage(pageId,tabEl){
   document.getElementById('page-'+pageId).classList.add('active');
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   if(tabEl) tabEl.classList.add('active');
+  const fab=document.getElementById('fabBtn');if(fab)fab.style.display=(pageId==='billing'||pageId==='reminders')?'none':'flex';
   if(pageId==='schedule') renderSchedule();
   else if(pageId==='reports') renderReport();
+  else if(pageId==='doctor') {loadAll();renderDoctorView();}
+  else if(pageId==='billing') {loadAll();renderBilling();}
+  else if(pageId==='reminders') {loadAll();renderReminders();}
   else if(pageId==='patients') renderPatients();
   else renderAll();
 }
@@ -959,6 +1258,7 @@ function renderAll(){
   if(activePage==='schedule') renderSchedule();
   if(activePage==='reports') renderReport();
   if(activePage==='patients') renderPatients();
+  if(activePage==='doctor') renderDoctorView();
 }
 
 // ════════════════════════════════════════════════
@@ -1152,7 +1452,7 @@ function renderSchedule(){
     </div>`;
   }).join('');
 }
-function aptStatusLabel(s){return t(s)||s;}
+function aptStatusLabel(s){return s==='in-progress'?t('inProgress'):(t(s)||s);}
 function setSchedDr(id){schedDrFilter=id;renderSchedule();}
 function changeSchedDate(d){schedDate=addDays(schedDate,d);renderSchedule();}
 function goSchedToday(){schedDate=TODAY_STR;renderSchedule();}
@@ -1203,8 +1503,11 @@ function aptComplete(){
   if(apt){
     apt.status='completed';
     SESSIONS.push({id:newId('s'),date:apt.date,patientName:apt.patientName,doctorId:apt.doctorId,procedure:apt.type,startTime:Date.now()-apt.duration*60000,endTime:Date.now(),waitTime:0});
+    const ch=chargeForAppointment(apt);
+    if(ch)showToast('✅ Completed · '+money(ch.amount)+' charged');
   }
-  saveAll();closeModal('aptModal');renderSchedule();renderStats();showToast('✅ Appointment completed');
+  saveAll();closeModal('aptModal');renderSchedule();renderStats();if(activePage==='doctor')renderDoctorView();
+  if(!apt||!LEDGER.some(e=>e.aptId===apt.id))showToast('✅ Appointment completed');
 }
 function aptCancel(){
   const apt=APPOINTMENTS.find(a=>a.id===editAptId);if(apt)apt.status='cancelled';
@@ -1260,10 +1563,14 @@ function renderPatientDetail(){
           ${pt.phone?`📞 ${pt.phone}<br>`:''}
           ${pt.insurance?`🏥 ${pt.insurance}<br>`:''}
           ${dr?`👨‍⚕️ ${dr.name}<br>`:''}
-          ${pt.lang==='es'?'🇪🇸 Español':'🇺🇸 English'}
+          ${pt.email?`✉️ ${esc(pt.email)}<br>`:''}
+          ${pt.lang==='es'?'🇪🇸 Español':'🇺🇸 English'} · 🔔 ${esc(prefLabel(pt.contactPref))}
+          <div style="margin-top:6px"><button class="btn-sm" onclick="openContact('${pt.id}')">✏️ ${tl('Contact & reminders','Contacto y recordatorios')}</button></div>
         </div>
       </div>
     </div>
+    ${toothChartHTML(pt)}
+    ${ptBillingHTML(pt)}
     ${upcomingApts.length?`
     <div class="section-title mt-3">Upcoming Appointments</div>
     <div style="margin-bottom:14px">${upcomingApts.map(a=>`
@@ -1317,6 +1624,7 @@ function saveNote(){
 function openNewPatient(){
   document.getElementById('npName').value='';document.getElementById('npDob').value='';
   document.getElementById('npPhone').value='';document.getElementById('npInsurance').value='';
+  document.getElementById('npEmail').value='';document.getElementById('npPref').value='sms';
   const drSel=document.getElementById('npDoctor');
   drSel.innerHTML=DOCTORS.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
   document.getElementById('newPtModal').classList.add('open');
@@ -1325,7 +1633,8 @@ function saveNewPatient(){
   const name=document.getElementById('npName').value.trim();if(!name){showToast('⚠️ Name required');return;}
   const pt={id:newId('pt_'),name,dob:document.getElementById('npDob').value,phone:document.getElementById('npPhone').value,
     insurance:document.getElementById('npInsurance').value,lang:document.getElementById('npLang').value,
-    doctorId:parseInt(document.getElementById('npDoctor').value)||1,notes:[]};
+    doctorId:parseInt(document.getElementById('npDoctor').value)||1,notes:[],
+    email:document.getElementById('npEmail').value.trim(),contactPref:document.getElementById('npPref').value,teeth:{}};
   PATIENTS.push(pt);saveAll();closeModal('newPtModal');renderPatients();showToast('✅ Patient added');
 }
 
@@ -1434,10 +1743,696 @@ function showToast(msg){const el=document.getElementById('toast');el.textContent
 function updateClock(){const now=new Date();let h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();const ap=h>=12?'PM':'AM';h=h%12||12;document.getElementById('liveClock').textContent=h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s+' '+ap;}
 
 // ════════════════════════════════════════════════
+//  NEW FEATURES: shared helpers
+// ════════════════════════════════════════════════
+const ALL_TABS=['dashboard','doctor','schedule','operatories','waiting','patients','billing','reminders','reports'];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(n){const v=Math.round((+n||0)*100)/100;return(v<0?'-':'')+'$'+Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function r2(n){return Math.round((+n||0)*100)/100;}
+function tl(en,es){return lang==='es'?es:en;}
+function patientById(id){return PATIENTS.find(p=>p.id===id)||null;}
+function patientByName(name){return name?PATIENTS.find(p=>p.name===name)||null:null;}
+function nowHHMM(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function prefLabel(p){return({sms:tl('Text','Texto'),email:'Email',both:tl('Text + email','Texto + email'),none:tl('No reminders','Sin recordatorios')})[p||'sms'];}
+function goToPatient(ptId){
+  if(!patientById(ptId)){showToast(tl('⚠️ No chart for this patient','⚠️ Sin expediente'));return;}
+  showPage('patients',document.getElementById('tab-patients'));
+  openPatient(ptId);window.scrollTo(0,0);
+}
+function refreshViews(){
+  if(viewPatientId)renderPatientDetail();
+  if(activePage==='billing')renderBilling();
+  if(activePage==='reminders')renderReminders();
+  if(activePage==='doctor')renderDoctorView();
+}
+
+// ════════════════════════════════════════════════
+//  DATA: fees, ledger, claims, settings
+// ════════════════════════════════════════════════
+let LEDGER=[],CLAIMS=[],FEES=[],SETTINGS={};
+// Sample fee schedule. Codes follow CDT numbering; fees are placeholders to edit in Billing → Fee Schedule.
+const DEFAULT_FEES=[
+  {code:'D0150',name:'Comprehensive exam (new patient)',fee:95,  types:['New Patient Exam']},
+  {code:'D0120',name:'Periodic exam',                   fee:60,  types:['Exam','Consultation','Extraction Consult','Braces Check']},
+  {code:'D0140',name:'Limited exam / follow-up',        fee:55,  types:['Follow-up']},
+  {code:'D0274',name:'Bitewing X-rays (4 images)',      fee:70,  types:['X-Ray']},
+  {code:'D1110',name:'Adult cleaning (prophylaxis)',    fee:120, types:['Cleaning / Prophy','Cleaning']},
+  {code:'D1351',name:'Sealant, per tooth',              fee:50,  types:[]},
+  {code:'D2391',name:'Composite filling, 1 surface',    fee:180, types:['Filling']},
+  {code:'D2740',name:'Crown, porcelain/ceramic',        fee:1200,types:['Crown Prep']},
+  {code:'D3330',name:'Root canal, molar',               fee:1100,types:['Root Canal']},
+  {code:'D6010',name:'Implant body',                    fee:2000,types:[]},
+  {code:'D7140',name:'Extraction, erupted tooth',       fee:220, types:['Extraction']},
+  {code:'D8670',name:'Orthodontic adjustment visit',    fee:150, types:['Braces / Ortho','Braces Adjustment']},
+  {code:'D9110',name:'Emergency palliative treatment',  fee:110, types:['Emergency']},
+];
+const DEFAULT_TEMPLATES={
+  en:{sms:'Hi {first}, this is {clinic}. Reminder: you have an appointment on {date} at {time} with {doctor}. Reply C to confirm or call {phone} to reschedule.',
+      subject:'Appointment reminder – {clinic}',
+      body:'Hi {first},\n\nThis is a reminder of your appointment at {clinic}:\n\n{date} at {time}\nWith {doctor}\n\nPlease arrive 10 minutes early. To reschedule, call us at {phone}.\n\nSee you soon,\n{clinic}'},
+  es:{sms:'Hola {first}, le saluda {clinic}. Recordatorio: tiene una cita el {date} a las {time} con {doctor}. Responda C para confirmar o llame al {phone} para cambiarla.',
+      subject:'Recordatorio de cita – {clinic}',
+      body:'Hola {first}:\n\nLe recordamos su cita en {clinic}:\n\n{date} a las {time}\nCon {doctor}\n\nLe pedimos llegar 10 minutos antes. Para cambiar la cita, llámenos al {phone}.\n\nHasta pronto,\n{clinic}'},
+};
+function mergeSettings(s){
+  s=s||{};
+  const tpl=s.templates||{};
+  return{clinicName:s.clinicName||'DentFlow Dental',clinicPhone:s.clinicPhone||'555-000-1000',
+    templates:{en:{...DEFAULT_TEMPLATES.en,...(tpl.en||{})},es:{...DEFAULT_TEMPLATES.es,...(tpl.es||{})}}};
+}
+function feeByCode(code){return FEES.find(f=>f.code===code)||null;}
+function feeForType(type){return FEES.find(f=>(f.types||[]).includes(type))||null;}
+function coverPct(code){
+  if(/^D[01]/.test(code))return 1;          // diagnostic & preventive
+  if(/^D(27|6|8)/.test(code))return .5;     // crowns, implants, ortho
+  return .8;                                // basic: fillings, endo, extractions, emergency
+}
+function isInsured(pt){return !!(pt&&pt.insurance&&pt.insurance.trim()&&pt.insurance.trim().toLowerCase()!=='none');}
+
+function addLedger(entry){
+  const e={id:newId('l'),date:TODAY_STR,...entry,amount:r2(entry.amount)};
+  LEDGER.push(e);return e;
+}
+function addCharge(ptId,{code,description,amount,date,tooth,aptId}){
+  const f=code?feeByCode(code):null;
+  return addLedger({patientId:ptId,kind:'charge',code:code||'',description:description||(f?f.name:'Charge'),
+    amount:amount!=null?amount:(f?f.fee:0),date:date||TODAY_STR,tooth:tooth||null,aptId:aptId||null,claimId:null});
+}
+function chargeForAppointment(apt){
+  if(!apt||!apt.patientId||!patientById(apt.patientId))return null;
+  if(LEDGER.some(e=>e.aptId===apt.id&&e.kind==='charge'))return null;
+  const f=feeForType(apt.type);if(!f)return null;
+  return addCharge(apt.patientId,{code:f.code,amount:f.fee,date:apt.date,aptId:apt.id});
+}
+function ptLedger(ptId){return LEDGER.filter(e=>e.patientId===ptId).sort((a,b)=>a.date.localeCompare(b.date));}
+function ptBalance(ptId){return r2(LEDGER.reduce((s,e)=>e.patientId!==ptId?s:s+(e.kind==='charge'?e.amount:-e.amount),0));}
+function ptInsPending(ptId){return r2(CLAIMS.filter(c=>c.patientId===ptId&&(c.status==='submitted'||c.status==='draft')).reduce((s,c)=>s+c.estimate,0));}
+function unclaimedCharges(ptId){return LEDGER.filter(e=>e.patientId===ptId&&e.kind==='charge'&&!e.claimId);}
+
+// One-time upgrade of existing data: contact fields, tooth charts, sample billing history.
+function seedV3(){
+  if(localStorage.getItem('df_seeded_v3'))return;
+  const emails={pt_1:'john.smith@example.com',pt_2:'mbrown@example.com',pt_3:'maria.r@example.com',pt_4:'dkim@example.com',pt_6:'rjohnson@example.com',pt_7:'carmen.d@example.com',pt_8:'sofia.reyes@example.com'};
+  const pref={pt_1:'both',pt_2:'email',pt_3:'sms',pt_4:'sms',pt_5:'sms',pt_6:'email',pt_7:'sms',pt_8:'sms'};
+  PATIENTS.forEach(p=>{
+    if(p.email===undefined)p.email=emails[p.id]||'';
+    if(!p.contactPref)p.contactPref=pref[p.id]||'sms';
+    if(!p.teeth)p.teeth={};
+  });
+  const T_=(pid,n,entries)=>{const p=patientById(pid);if(p&&!(p.teeth[n]||[]).length)p.teeth[n]=entries.map(e=>({id:newId('t'),doctorId:p.doctorId,surfaces:[],note:'',feeCode:null,chargeId:null,...e}));};
+  T_('pt_1','3', [{date:'2026-05-15',condition:'caries',status:'existing',surfaces:['O','D'],note:'Large DO lesion'},{date:TODAY_STR,condition:'crown',status:'planned',feeCode:'D2740',note:'Prep done, temp placed'}]);
+  T_('pt_1','14',[{date:'2025-03-02',condition:'filling',status:'completed',surfaces:['O']}]);
+  T_('pt_1','30',[{date:'2026-06-01',condition:'watch',status:'existing',note:'Craze line, monitor'}]);
+  T_('pt_2','14',[{date:'2026-05-20',condition:'caries',status:'existing',surfaces:['M','O']},{date:'2026-06-10',condition:'rct',status:'planned',feeCode:'D3330',note:'Multi-visit; obturate next'},{date:'2026-06-10',condition:'crown',status:'planned',feeCode:'D2740'}]);
+  T_('pt_2','19',[{date:'2024-02-11',condition:'missing',status:'existing'}]);
+  T_('pt_3','30',[{date:'2026-01-15',condition:'caries',status:'existing',surfaces:['B']},{date:'2026-01-15',condition:'filling',status:'planned',feeCode:'D2391',surfaces:['B']}]);
+  T_('pt_3','2', [{date:'2025-07-20',condition:'sealant',status:'completed'}]);
+  T_('pt_4','17',[{date:'2026-03-12',condition:'extraction',status:'planned',feeCode:'D7140',note:'Impacted, refer for surgery consult'}]);
+  T_('pt_7','12',[{date:'2026-05-28',condition:'filling',status:'completed',surfaces:['M','O']}]);
+  // Billing history from completed appointments
+  if(!LEDGER.length){
+    APPOINTMENTS.filter(a=>a.status==='completed').forEach(chargeForAppointment);
+    PATIENTS.forEach(p=>{
+      const chg=unclaimedCharges(p.id).filter(c=>c.date<TODAY_STR);
+      if(!chg.length)return;
+      const billed=r2(chg.reduce((s,c)=>s+c.amount,0));
+      if(isInsured(p)){
+        const est=r2(chg.reduce((s,c)=>s+c.amount*coverPct(c.code),0));
+        const recent=chg.some(c=>c.date>='2026-06-01');
+        const cl={id:newId('c'),patientId:p.id,insurer:p.insurance,date:chg[chg.length-1].date,chargeIds:chg.map(c=>c.id),billed,estimate:est,
+          status:recent?'submitted':'paid',paidAmount:recent?0:est,paidDate:recent?null:addDays(chg[chg.length-1].date,21)};
+        CLAIMS.push(cl);chg.forEach(c=>c.claimId=cl.id);
+        if(!recent){
+          addLedger({patientId:p.id,kind:'insurance',description:'Insurance payment – '+p.insurance,amount:est,date:cl.paidDate,claimId:cl.id});
+          if(p.id!=='pt_6')addLedger({patientId:p.id,kind:'payment',description:'Patient payment',method:'Card',amount:r2(billed-est),date:cl.paidDate});
+        }
+      }else{
+        addLedger({patientId:p.id,kind:'payment',description:'Patient payment',method:'Cash',amount:Math.min(50,billed),date:chg[0].date});
+      }
+    });
+  }
+  saveAll();
+  localStorage.setItem('df_seeded_v3','1');
+}
+
+// ════════════════════════════════════════════════
+//  CONTACT & REMINDER PREFERENCES
+// ════════════════════════════════════════════════
+let contactPtId=null;
+function openContact(ptId){
+  const p=patientById(ptId);if(!p)return;contactPtId=ptId;
+  document.getElementById('contactModalSub').textContent=p.name;
+  document.getElementById('cPhone').value=p.phone||'';
+  document.getElementById('cEmail').value=p.email||'';
+  document.getElementById('cPref').value=p.contactPref||'sms';
+  document.getElementById('cLang').value=p.lang||'en';
+  document.getElementById('contactModal').classList.add('open');
+}
+function saveContact(){
+  const p=patientById(contactPtId);if(!p)return;
+  const email=document.getElementById('cEmail').value.trim();
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('⚠️ '+tl('Check the email address','Revise el correo'));return;}
+  p.phone=document.getElementById('cPhone').value.trim();
+  p.email=email;
+  p.contactPref=document.getElementById('cPref').value;
+  p.lang=document.getElementById('cLang').value;
+  saveAll();closeModal('contactModal');refreshViews();showToast('✅ '+tl('Contact saved','Contacto guardado'));
+}
+
+// ════════════════════════════════════════════════
+//  TOOTH CHART (Universal numbering 1–32)
+// ════════════════════════════════════════════════
+const TOOTH_CONDS={
+  caries:    {en:'Decay (caries)',es:'Caries',      color:'#dc2626',bg:'#fee2e2',fee:null,   surf:true},
+  filling:   {en:'Filling',       es:'Obturación',  color:'#2563eb',bg:'#dbeafe',fee:'D2391',surf:true},
+  sealant:   {en:'Sealant',       es:'Sellador',    color:'#16a34a',bg:'#dcfce7',fee:'D1351'},
+  crown:     {en:'Crown',         es:'Corona',      color:'#d97706',bg:'#fef3c7',fee:'D2740'},
+  rct:       {en:'Root canal',    es:'Endodoncia',  color:'#7c3aed',bg:'#ede9fe',fee:'D3330'},
+  extraction:{en:'Extraction',    es:'Extracción',  color:'#475569',bg:'#e2e8f0',fee:'D7140'},
+  implant:   {en:'Implant',       es:'Implante',    color:'#0d9488',bg:'#ccfbf1',fee:'D6010'},
+  missing:   {en:'Missing',       es:'Ausente',     color:'#64748b',bg:'#f1f5f9',fee:null},
+  watch:     {en:'Watch',         es:'Observar',    color:'#ca8a04',bg:'#fef9c3',fee:null},
+};
+const SURFACES=['M','O','D','B','L'];
+function condLabel(c){const x=TOOTH_CONDS[c];return x?(lang==='es'?x.es:x.en):c;}
+function toothName(n){
+  n=+n;let q,m;
+  if(n<=8){q=0;m=n;}else if(n<=16){q=1;m=17-n;}else if(n<=24){q=2;m=n-16;}else{q=3;m=33-n;}
+  const en=['3rd molar','2nd molar','1st molar','2nd premolar','1st premolar','canine','lateral incisor','central incisor'][m-1];
+  const es=['tercer molar','segundo molar','primer molar','segundo premolar','primer premolar','canino','incisivo lateral','incisivo central'][m-1];
+  const qe=['Upper right','Upper left','Lower left','Lower right'][q];
+  const qs=['superior derecho','superior izquierdo','inferior izquierdo','inferior derecho'][q];
+  return lang==='es'?`${es[0].toUpperCase()+es.slice(1)} ${qs}`:`${qe} ${en}`;
+}
+function toothState(pt,n){
+  const entries=(pt.teeth&&pt.teeth[n])||[];
+  const done=entries.filter(e=>e.status!=='planned');
+  const cur=done.length?done[done.length-1]:null;
+  return{cur,planned:entries.filter(e=>e.status==='planned'),count:entries.length};
+}
+function toothBtn(pt,n,lower){
+  const {cur,planned}=toothState(pt,n);
+  const c=cur?TOOTH_CONDS[cur.condition]:null;
+  const gone=cur&&(cur.condition==='missing'||(cur.condition==='extraction'&&cur.status==='completed'));
+  const style=c&&!gone?`background:${c.bg};border-color:${c.color};color:${c.color}`:'';
+  const title=`#${n} ${toothName(n)}${cur?' — '+condLabel(cur.condition):''}${planned.length?' · '+planned.length+' '+tl('planned','planeado'):''}`;
+  return`<button class="tooth${lower?' lower':''}${gone?' gone':''}${planned.length?' has-plan':''}" style="${style}" title="${esc(title)}" onclick="openTooth('${pt.id}',${n})">
+    <span class="tn">${gone?'✕':n}</span>${cur&&!gone?`<span class="tc">${esc(condLabel(cur.condition).split(' ')[0])}</span>`:''}</button>`;
+}
+function toothChartHTML(pt){
+  const upper=[...Array(16)].map((_,i)=>i+1), lower=[...Array(16)].map((_,i)=>32-i);
+  const plan=[];
+  Object.entries(pt.teeth||{}).forEach(([n,list])=>list.forEach(e=>{if(e.status==='planned')plan.push({n,e});}));
+  plan.sort((a,b)=>a.e.date.localeCompare(b.e.date));
+  const planTotal=plan.reduce((s,x)=>s+((feeByCode(x.e.feeCode)||{}).fee||0),0);
+  return`<div class="panel">
+    <h3><span>🦷 ${tl('Tooth Chart','Odontograma')}</span><span class="small muted" style="text-transform:none;letter-spacing:0;font-weight:600">${tl('Tap a tooth to chart','Toque un diente')}</span></h3>
+    <div class="jaw-label"><span>${tl('Patient right','Derecha del paciente')}</span><span>${tl('Upper','Superior')}</span><span>${tl('Patient left','Izquierda del paciente')}</span></div>
+    <div class="tooth-row">${upper.map(n=>toothBtn(pt,n,false)).join('')}</div>
+    <div class="tooth-row" style="margin-top:6px">${lower.map(n=>toothBtn(pt,n,true)).join('')}</div>
+    <div class="jaw-label"><span></span><span>${tl('Lower','Inferior')}</span><span></span></div>
+    <div class="legend">${Object.entries(TOOTH_CONDS).filter(([k])=>k!=='extraction').map(([k,c])=>`<span><i style="background:${c.bg};border-color:${c.color}"></i>${esc(condLabel(k))}</span>`).join('')}<span><i style="background:#f59e0b;border-color:#f59e0b;border-radius:50%"></i>${tl('Planned treatment','Tratamiento planeado')}</span></div>
+    ${plan.length?`<div class="divider"></div>
+    <div class="section-title" style="margin-bottom:6px">${tl('Treatment plan','Plan de tratamiento')} <span class="small" style="text-transform:none">${tl('Est.','Est.')} ${money(planTotal)}</span></div>
+    ${plan.map(({n,e})=>{const f=feeByCode(e.feeCode);return`<div class="th-item">
+      <span class="pill planned">#${n}</span>
+      <div class="th-body"><b>${esc(condLabel(e.condition))}</b>${e.surfaces&&e.surfaces.length?' · '+e.surfaces.join(''):''}
+        <div class="small muted">${esc(toothName(n))}${f?' · '+f.code+' '+money(f.fee):''}${e.note?' · '+esc(e.note):''}</div></div>
+      <button class="btn-sm solid" onclick="completeToothEntry('${pt.id}','${n}','${e.id}')">✓ ${tl('Done','Hecho')}</button>
+    </div>`;}).join('')}`:''}
+  </div>`;
+}
+let toothCtx={ptId:null,n:null,surfs:[]};
+function openTooth(ptId,n){
+  toothCtx={ptId,n:String(n),surfs:[]};
+  const pt=patientById(ptId);if(!pt)return;
+  document.getElementById('toothModalTitle').textContent=`${tl('Tooth','Diente')} #${n}`;
+  document.getElementById('toothModalSub').textContent=`${toothName(n)} · ${pt.name}`;
+  document.getElementById('tCond').innerHTML=Object.keys(TOOTH_CONDS).map(k=>`<option value="${k}">${esc(condLabel(k))}</option>`).join('');
+  document.getElementById('tFee').innerHTML=`<option value="">${tl('— No charge —','— Sin cargo —')}</option>`+FEES.map(f=>`<option value="${f.code}">${f.code} · ${esc(f.name)} · ${money(f.fee)}</option>`).join('');
+  document.getElementById('tStatus').value='existing';
+  document.getElementById('tNote').value='';
+  renderToothHistory();onToothCondChange();
+  document.getElementById('toothModal').classList.add('open');
+}
+function renderToothHistory(){
+  const pt=patientById(toothCtx.ptId);const list=(pt.teeth&&pt.teeth[toothCtx.n])||[];
+  const el=document.getElementById('toothHistory');
+  if(!list.length){el.innerHTML=`<div class="small muted">${tl('Nothing charted on this tooth yet.','Sin registros en este diente.')}</div>`;return;}
+  el.innerHTML=list.slice().reverse().map(e=>{const dr=doctorById(e.doctorId);return`<div class="th-item">
+    <span class="pill ${e.status==='planned'?'planned':e.status==='completed'?'paid':'none'}">${e.status==='planned'?tl('Planned','Planeado'):e.status==='completed'?tl('Done','Hecho'):tl('Finding','Hallazgo')}</span>
+    <div class="th-body"><b>${esc(condLabel(e.condition))}</b>${e.surfaces&&e.surfaces.length?' · '+e.surfaces.join(''):''}
+      <div class="small muted">${e.date}${dr?' · '+esc(dr.name):''}${e.note?' · '+esc(e.note):''}${e.chargeId?' · '+tl('charged','cobrado'):''}</div></div>
+    ${e.status==='planned'?`<button class="btn-sm" onclick="completeToothEntry('${pt.id}','${toothCtx.n}','${e.id}')">✓</button>`:''}
+    <button class="btn-sm" style="border-color:var(--border);color:var(--text-muted)" title="${tl('Remove','Eliminar')}" onclick="removeToothEntry('${e.id}')">✕</button>
+  </div>`;}).join('');
+}
+function onToothCondChange(){
+  const c=document.getElementById('tCond').value, st=document.getElementById('tStatus').value;
+  const def=TOOTH_CONDS[c];
+  document.getElementById('tSurfWrap').style.display=def&&def.surf?'block':'none';
+  document.getElementById('tFeeWrap').style.display=st==='existing'?'none':'block';
+  document.getElementById('tFee').value=def&&def.fee&&feeByCode(def.fee)?def.fee:'';
+  renderSurfs();
+}
+function renderSurfs(){
+  document.getElementById('tSurfs').innerHTML=SURFACES.map(s=>`<button type="button" class="surf${toothCtx.surfs.includes(s)?' on':''}" onclick="toggleSurf('${s}')">${s}</button>`).join('');
+}
+function toggleSurf(s){const i=toothCtx.surfs.indexOf(s);if(i>=0)toothCtx.surfs.splice(i,1);else toothCtx.surfs.push(s);renderSurfs();}
+function postToothCharge(pt,n,e){
+  if(e.chargeId||!e.feeCode)return null;
+  const f=feeByCode(e.feeCode);if(!f)return null;
+  const ch=addCharge(pt.id,{code:f.code,amount:f.fee,tooth:n,description:f.name+(e.surfaces&&e.surfaces.length?' ('+e.surfaces.join('')+')':'')});
+  e.chargeId=ch.id;return ch;
+}
+function saveToothEntry(){
+  const pt=patientById(toothCtx.ptId);if(!pt)return;
+  const cond=document.getElementById('tCond').value, status=document.getElementById('tStatus').value;
+  const e={id:newId('t'),date:TODAY_STR,condition:cond,status,surfaces:TOOTH_CONDS[cond].surf?[...toothCtx.surfs]:[],
+    note:document.getElementById('tNote').value.trim(),feeCode:status==='existing'?null:(document.getElementById('tFee').value||null),
+    chargeId:null,doctorId:currentUser?.doctorId||pt.doctorId};
+  if(!pt.teeth)pt.teeth={};
+  (pt.teeth[toothCtx.n]=pt.teeth[toothCtx.n]||[]).push(e);
+  const ch=status==='completed'?postToothCharge(pt,toothCtx.n,e):null;
+  saveAll();toothCtx.surfs=[];document.getElementById('tNote').value='';
+  renderToothHistory();renderSurfs();refreshViews();
+  showToast(`✅ #${toothCtx.n} ${condLabel(cond)}${ch?' · '+money(ch.amount)+' '+tl('charged','cobrado'):''}`);
+}
+function completeToothEntry(ptId,n,entryId){
+  const pt=patientById(ptId);const e=((pt&&pt.teeth&&pt.teeth[n])||[]).find(x=>x.id===entryId);if(!e)return;
+  e.status='completed';e.date=TODAY_STR;
+  pt.teeth[n]=pt.teeth[n].filter(x=>x.id!==e.id).concat(e); // newest work shows on the tooth
+  const ch=postToothCharge(pt,n,e);
+  saveAll();refreshViews();
+  if(document.getElementById('toothModal').classList.contains('open'))renderToothHistory();
+  showToast(`✅ #${n} ${condLabel(e.condition)} ${tl('done','hecho')}${ch?' · '+money(ch.amount)+' '+tl('charged','cobrado'):''}`);
+}
+function removeToothEntry(entryId){
+  const pt=patientById(toothCtx.ptId);const list=(pt.teeth&&pt.teeth[toothCtx.n])||[];
+  const e=list.find(x=>x.id===entryId);if(!e)return;
+  pt.teeth[toothCtx.n]=list.filter(x=>x.id!==entryId);
+  saveAll();renderToothHistory();refreshViews();
+  showToast(e.chargeId?tl('Entry removed — its charge stays on the ledger','Registro eliminado — el cargo se mantiene'):tl('Entry removed','Registro eliminado'));
+}
+
+// ════════════════════════════════════════════════
+//  BILLING
+// ════════════════════════════════════════════════
+const KIND_LABEL={charge:['Charge','Cargo'],payment:['Payment','Pago'],insurance:['Insurance','Seguro'],adjustment:['Adjustment','Ajuste']};
+function ptBillingHTML(pt){
+  const led=ptLedger(pt.id), bal=ptBalance(pt.id), pend=ptInsPending(pt.id);
+  const canClaim=isInsured(pt)&&unclaimedCharges(pt.id).length>0;
+  const claims=CLAIMS.filter(c=>c.patientId===pt.id).sort((a,b)=>b.date.localeCompare(a.date));
+  return`<div class="panel">
+    <h3><span>💳 ${tl('Billing','Facturación')}</span><span class="${bal>0?'owes':'credit'}" style="text-transform:none;letter-spacing:0;font-size:15px">${money(bal)}</span></h3>
+    <div class="mini-stats">
+      <div class="mini-stat"><b>${money(bal)}</b><span>${tl('Account balance','Saldo')}</span></div>
+      <div class="mini-stat"><b>${money(pend)}</b><span>${tl('Insurance pending','Seguro pendiente')}</span></div>
+      <div class="mini-stat"><b>${money(Math.max(0,bal-pend))}</b><span>${tl('Patient owes (est.)','Paciente debe (est.)')}</span></div>
+      <div class="mini-stat"><b>${claims.length}</b><span>${tl('Claims','Reclamos')}</span></div>
+    </div>
+    <div class="btn-row" style="margin-bottom:10px">
+      <button class="btn-sm solid" onclick="openCharge('${pt.id}')">+ ${tl('Charge','Cargo')}</button>
+      <button class="btn-sm solid" onclick="openPayment('${pt.id}','payment')">+ ${tl('Payment','Pago')}</button>
+      <button class="btn-sm" onclick="openClaim('${pt.id}')" ${canClaim?'':'disabled title="'+esc(isInsured(pt)?tl('No unclaimed charges','Sin cargos pendientes'):tl('No insurance on file','Sin seguro registrado'))+'"'}>📨 ${tl('Create claim','Crear reclamo')}</button>
+      <button class="btn-sm" onclick="openPayment('${pt.id}','adjustment')">${tl('Adjustment','Ajuste')}</button>
+    </div>
+    ${led.length?`<div class="table-scroll"><table class="simple"><thead><tr><th>${tl('Date','Fecha')}</th><th>${tl('Description','Descripción')}</th><th class="num">${tl('Amount','Monto')}</th><th class="num">${tl('Balance','Saldo')}</th></tr></thead><tbody>
+      ${(()=>{let run=0;return led.map(e=>{run+=e.kind==='charge'?e.amount:-e.amount;const k=KIND_LABEL[e.kind]||[e.kind,e.kind];
+        return`<tr><td class="small">${e.date}</td><td><span class="small muted">${tl(k[0],k[1])}</span> ${e.code?'<b>'+esc(e.code)+'</b> ':''}${esc(e.description)}${e.tooth?' · #'+esc(e.tooth):''}${e.method?' · '+esc(e.method):''}${e.claimId&&e.kind==='charge'?' <span class="pill submitted">'+tl('claimed','reclamado')+'</span>':''}</td>
+        <td class="num ${e.kind==='charge'?'':'credit'}">${e.kind==='charge'?money(e.amount):'−'+money(e.amount)}</td><td class="num">${money(run)}</td></tr>`;}).reverse().join('');})()}
+    </tbody></table></div>`:`<div class="empty-note">${tl('No charges or payments yet.','Sin cargos ni pagos.')}</div>`}
+    ${claims.length?`<div class="divider"></div><div class="section-title" style="margin-bottom:6px">${tl('Insurance claims','Reclamos al seguro')}</div>${claimsTableHTML(claims,false)}`:''}
+  </div>`;
+}
+function claimStatusLabel(s){return({draft:tl('Draft','Borrador'),submitted:tl('Submitted','Enviado'),paid:tl('Paid','Pagado'),denied:tl('Denied','Negado')})[s]||s;}
+function claimsTableHTML(claims,showPatient){
+  return`<div class="table-scroll"><table class="simple"><thead><tr><th>${tl('Date','Fecha')}</th>${showPatient?`<th>${tl('Patient','Paciente')}</th>`:''}<th>${tl('Insurer','Aseguradora')}</th><th class="num">${tl('Billed','Facturado')}</th><th class="num">${tl('Expected','Esperado')}</th><th class="num">${tl('Paid','Pagado')}</th><th>${tl('Status','Estado')}</th><th></th></tr></thead><tbody>
+  ${claims.map(c=>{const p=patientById(c.patientId);return`<tr>
+    <td class="small">${c.date}</td>${showPatient?`<td><a href="#" onclick="goToPatient('${c.patientId}');return false">${esc(p?p.name:'?')}</a></td>`:''}
+    <td>${esc(c.insurer)}<div class="small muted">${c.chargeIds.length} ${tl('item(s)','partida(s)')}</div></td>
+    <td class="num">${money(c.billed)}</td><td class="num">${money(c.estimate)}</td><td class="num">${c.status==='paid'?money(c.paidAmount):'—'}</td>
+    <td><span class="pill ${c.status}">${claimStatusLabel(c.status)}</span></td>
+    <td><div class="btn-row">${
+      c.status==='draft'?`<button class="btn-sm solid" onclick="setClaimStatus('${c.id}','submitted')">${tl('Submit','Enviar')}</button>`:
+      c.status==='submitted'?`<button class="btn-sm solid" onclick="openClaimPay('${c.id}')">${tl('Paid','Pagado')}</button><button class="btn-sm" onclick="setClaimStatus('${c.id}','denied')">${tl('Denied','Negado')}</button>`:
+      c.status==='denied'?`<button class="btn-sm" onclick="setClaimStatus('${c.id}','submitted')">${tl('Resubmit','Reenviar')}</button>`:''}</div></td>
+  </tr>`;}).join('')}</tbody></table></div>`;
+}
+let billPtId=null, payKind='payment', claimPayId=null, billTab='balances';
+function toothOptions(){return`<option value="">—</option>`+[...Array(32)].map((_,i)=>`<option value="${i+1}">#${i+1} ${esc(toothName(i+1))}</option>`).join('');}
+function openCharge(ptId){
+  billPtId=ptId;const p=patientById(ptId);
+  document.getElementById('chargeModalSub').textContent=p?p.name:'';
+  document.getElementById('chFee').innerHTML=FEES.map(f=>`<option value="${f.code}">${f.code} · ${esc(f.name)}</option>`).join('')+`<option value="">${tl('Other (custom)','Otro')}</option>`;
+  document.getElementById('chTooth').innerHTML=toothOptions();
+  document.getElementById('chDate').value=TODAY_STR;
+  onChargeFeeChange();
+  document.getElementById('chargeModal').classList.add('open');
+}
+function onChargeFeeChange(){const f=feeByCode(document.getElementById('chFee').value);document.getElementById('chAmount').value=f?f.fee:'';}
+function saveCharge(){
+  const code=document.getElementById('chFee').value, amt=parseFloat(document.getElementById('chAmount').value);
+  if(!(amt>0)){showToast('⚠️ '+tl('Enter an amount','Ingrese un monto'));return;}
+  addCharge(billPtId,{code,amount:amt,date:document.getElementById('chDate').value||TODAY_STR,tooth:document.getElementById('chTooth').value||null,description:code?null:tl('Other charge','Otro cargo')});
+  saveAll();closeModal('chargeModal');refreshViews();showToast('✅ '+tl('Charge added','Cargo agregado'));
+}
+function openPayment(ptId,kind){
+  billPtId=ptId;payKind=kind;const p=patientById(ptId);const bal=ptBalance(ptId);
+  document.getElementById('payModalTitle').textContent=kind==='adjustment'?tl('Adjustment / Write-off','Ajuste / Descuento'):tl('Record Payment','Registrar Pago');
+  document.getElementById('payModalSub').textContent=`${p?p.name:''} · ${tl('Balance','Saldo')} ${money(bal)}`;
+  document.getElementById('payMethodWrap').style.display=kind==='adjustment'?'none':'block';
+  document.getElementById('payNoteLabel').textContent=kind==='adjustment'?tl('REASON','MOTIVO'):tl('NOTE','NOTA');
+  document.getElementById('payAmount').value=bal>0?bal:'';
+  document.getElementById('payNote').value='';
+  document.getElementById('payDate').value=TODAY_STR;
+  document.getElementById('paymentModal').classList.add('open');
+}
+function savePayment(){
+  const amt=parseFloat(document.getElementById('payAmount').value);
+  if(!(amt>0)){showToast('⚠️ '+tl('Enter an amount','Ingrese un monto'));return;}
+  const note=document.getElementById('payNote').value.trim();
+  addLedger({patientId:billPtId,kind:payKind,amount:amt,date:document.getElementById('payDate').value||TODAY_STR,
+    method:payKind==='payment'?document.getElementById('payMethod').value:null,
+    description:note||(payKind==='payment'?'Patient payment':'Adjustment')});
+  saveAll();closeModal('paymentModal');refreshViews();showToast('✅ '+money(amt)+' '+tl('posted','registrado'));
+}
+function openClaim(ptId){
+  billPtId=ptId;const p=patientById(ptId);
+  document.getElementById('claimModalSub').textContent=p?p.name:'';
+  document.getElementById('clInsurer').value=p?p.insurance||'':'';
+  document.getElementById('clCharges').innerHTML=unclaimedCharges(ptId).map(c=>`<label><input type="checkbox" value="${c.id}" checked onchange="recalcClaim()"> <span><b>${esc(c.code||'')}</b> ${esc(c.description)} <span class="muted small">${c.date}</span></span><span class="num">${money(c.amount)}</span></label>`).join('');
+  recalcClaim();
+  document.getElementById('claimModal').classList.add('open');
+}
+function selectedClaimCharges(){return[...document.querySelectorAll('#clCharges input:checked')].map(i=>LEDGER.find(e=>e.id===i.value)).filter(Boolean);}
+function recalcClaim(){document.getElementById('clEstimate').value=r2(selectedClaimCharges().reduce((s,c)=>s+c.amount*coverPct(c.code||''),0));}
+function saveClaim(){
+  const chg=selectedClaimCharges();const insurer=document.getElementById('clInsurer').value.trim();
+  if(!chg.length){showToast('⚠️ '+tl('Select at least one charge','Seleccione un cargo'));return;}
+  if(!insurer){showToast('⚠️ '+tl('Enter the insurer','Ingrese la aseguradora'));return;}
+  const cl={id:newId('c'),patientId:billPtId,insurer,date:TODAY_STR,chargeIds:chg.map(c=>c.id),billed:r2(chg.reduce((s,c)=>s+c.amount,0)),
+    estimate:r2(parseFloat(document.getElementById('clEstimate').value)||0),status:'submitted',paidAmount:0,paidDate:null};
+  CLAIMS.push(cl);chg.forEach(c=>c.claimId=cl.id);
+  saveAll();closeModal('claimModal');refreshViews();showToast('📨 '+tl('Claim created and marked submitted','Reclamo creado y enviado'));
+}
+function setClaimStatus(id,status){
+  const c=CLAIMS.find(x=>x.id===id);if(!c)return;c.status=status;
+  saveAll();refreshViews();showToast(claimStatusLabel(status));
+}
+function openClaimPay(id){
+  claimPayId=id;const c=CLAIMS.find(x=>x.id===id);const p=patientById(c.patientId);
+  document.getElementById('claimPaySub').textContent=`${p?p.name:''} · ${c.insurer} · ${tl('billed','facturado')} ${money(c.billed)}`;
+  document.getElementById('cpAmount').value=c.estimate;
+  document.getElementById('cpDate').value=TODAY_STR;
+  document.getElementById('claimPayModal').classList.add('open');
+}
+function saveClaimPayment(){
+  const c=CLAIMS.find(x=>x.id===claimPayId);if(!c)return;
+  const amt=parseFloat(document.getElementById('cpAmount').value);
+  if(!(amt>=0)){showToast('⚠️ '+tl('Enter an amount','Ingrese un monto'));return;}
+  const date=document.getElementById('cpDate').value||TODAY_STR;
+  c.status='paid';c.paidAmount=r2(amt);c.paidDate=date;
+  if(amt>0)addLedger({patientId:c.patientId,kind:'insurance',amount:amt,date,claimId:c.id,description:'Insurance payment – '+c.insurer});
+  saveAll();closeModal('claimPayModal');refreshViews();showToast('✅ '+money(amt)+' '+tl('insurance payment posted','pago de seguro registrado'));
+}
+function setBillTab(t_){billTab=t_;renderBilling();}
+function updateFee(i,field,val){
+  const f=FEES[i];if(!f)return;
+  if(field==='fee'){const v=parseFloat(val);if(!(v>=0)){showToast('⚠️ '+tl('Invalid fee','Tarifa inválida'));renderBilling();return;}f.fee=r2(v);}
+  else f[field]=String(val).trim();
+  save('fees',FEES);showToast('✅ '+tl('Fee schedule saved','Tarifas guardadas'));
+}
+function addFeeRow(){FEES.push({code:'D',name:'New procedure',fee:0,types:[]});save('fees',FEES);renderBilling();}
+function renderBilling(){
+  const el=document.getElementById('billingContent');if(!el)return;
+  const pts=PATIENTS.map(p=>({p,bal:ptBalance(p.id),pend:ptInsPending(p.id),n:LEDGER.filter(e=>e.patientId===p.id).length})).filter(x=>x.n>0);
+  const outstanding=r2(pts.reduce((s,x)=>s+Math.max(0,x.bal),0));
+  const pending=r2(CLAIMS.filter(c=>c.status==='submitted').reduce((s,c)=>s+c.estimate,0));
+  const collectedToday=r2(LEDGER.filter(e=>e.date===TODAY_STR&&(e.kind==='payment'||e.kind==='insurance')).reduce((s,e)=>s+e.amount,0));
+  const chargedToday=r2(LEDGER.filter(e=>e.date===TODAY_STR&&e.kind==='charge').reduce((s,e)=>s+e.amount,0));
+  const tab=(id,label)=>`<button class="dr-filter-btn${billTab===id?' active':''}" onclick="setBillTab('${id}')">${label}</button>`;
+  let body='';
+  if(billTab==='balances'){
+    pts.sort((a,b)=>b.bal-a.bal);
+    body=pts.length?`<div class="panel table-scroll"><table class="simple"><thead><tr><th>${tl('Patient','Paciente')}</th><th>${tl('Insurance','Seguro')}</th><th class="num">${tl('Ins. pending','Seguro pend.')}</th><th class="num">${tl('Balance','Saldo')}</th><th></th></tr></thead><tbody>
+      ${pts.map(({p,bal,pend})=>`<tr><td><a href="#" onclick="goToPatient('${p.id}');return false"><b>${esc(p.name)}</b></a> <span class="small">${p.lang==='es'?'🇪🇸':'🇺🇸'}</span></td>
+        <td class="small">${esc(p.insurance||'—')}</td><td class="num">${pend?money(pend):'—'}</td>
+        <td class="num ${bal>0?'owes':'credit'}">${money(bal)}</td>
+        <td><div class="btn-row"><button class="btn-sm solid" onclick="openPayment('${p.id}','payment')">${tl('Payment','Pago')}</button>${isInsured(p)&&unclaimedCharges(p.id).length?`<button class="btn-sm" onclick="openClaim('${p.id}')">${tl('Claim','Reclamo')}</button>`:''}</div></td></tr>`).join('')}
+      </tbody></table></div>`:`<div class="panel empty-note">${tl('No billing activity yet. Charges are added when appointments are completed or treatment is charted.','Sin actividad.')}</div>`;
+  }else if(billTab==='claims'){
+    const cl=CLAIMS.slice().sort((a,b)=>({submitted:0,denied:1,draft:2,paid:3}[a.status]-{submitted:0,denied:1,draft:2,paid:3}[b.status])||b.date.localeCompare(a.date));
+    body=`<div class="panel">${cl.length?claimsTableHTML(cl,true):`<div class="empty-note">${tl('No claims yet. Create one from a patient\'s billing section.','Sin reclamos.')}</div>`}</div>`;
+  }else{
+    body=`<div class="panel"><div class="info-bar">${tl('Sample fees — set these to your office\'s fees. Completing an appointment charges the fee mapped to its type.','Tarifas de ejemplo — ajústelas a su consultorio.')}</div>
+      <div class="table-scroll"><table class="simple"><thead><tr><th style="width:90px">${tl('Code','Código')}</th><th>${tl('Description','Descripción')}</th><th style="width:110px" class="num">${tl('Fee','Tarifa')}</th><th>${tl('Auto-charged for','Se cobra en')}</th></tr></thead><tbody>
+      ${FEES.map((f,i)=>`<tr><td><input value="${esc(f.code)}" onchange="updateFee(${i},'code',this.value)"></td><td><input value="${esc(f.name)}" onchange="updateFee(${i},'name',this.value)"></td>
+        <td><input type="number" min="0" step="0.01" style="text-align:right" value="${f.fee}" onchange="updateFee(${i},'fee',this.value)"></td><td class="small muted">${esc((f.types||[]).join(', ')||'—')}</td></tr>`).join('')}
+      </tbody></table></div><button class="add-note-btn" onclick="addFeeRow()">+ ${tl('Add procedure','Agregar procedimiento')}</button></div>`;
+  }
+  el.innerHTML=`<div class="panel" style="padding-bottom:2px"><div class="mini-stats">
+      <div class="mini-stat"><b>${money(outstanding)}</b><span>${tl('Outstanding balances','Saldos pendientes')}</span></div>
+      <div class="mini-stat"><b>${money(pending)}</b><span>${tl('Insurance pending','Seguro pendiente')}</span></div>
+      <div class="mini-stat"><b>${money(collectedToday)}</b><span>${tl('Collected today','Cobrado hoy')}</span></div>
+      <div class="mini-stat"><b>${money(chargedToday)}</b><span>${tl('Charged today','Cargado hoy')}</span></div>
+    </div></div>
+    <div class="subtabs">${tab('balances',tl('Patient balances','Saldos'))}${tab('claims',tl('Insurance claims','Reclamos'))+(CLAIMS.some(c=>c.status==='submitted')?'':'')}${tab('fees',tl('Fee schedule','Tarifas'))}</div>
+    ${body}`;
+}
+
+// ════════════════════════════════════════════════
+//  DOCTOR VIEW
+// ════════════════════════════════════════════════
+let dvDoctor=null; // null = default for the signed-in user, 0 = all providers
+function setDvDoctor(id){dvDoctor=id;renderDoctorView();}
+function drDay(drId){
+  const apts=APPOINTMENTS.filter(a=>a.date===TODAY_STR&&a.doctorId===drId).sort((a,b)=>a.time.localeCompare(b.time));
+  const chairs=OPERATORIES.filter(o=>o.doctorId===drId&&(o.status==='procedure'||o.status==='consult'));
+  const waiting=WAITING.filter(w=>w.doctorId===drId).sort((a,b)=>a.checkIn-b.checkIn);
+  const live=apts.filter(a=>a.status!=='cancelled');
+  const done=live.filter(a=>a.status==='completed').length;
+  const next=live.find(a=>a.status==='arrived'||a.status==='scheduled')||null;
+  return{apts,chairs,waiting,live,done,next};
+}
+function finishChair(opId){
+  const op=OPERATORIES.find(o=>o.id===opId);if(!op)return;
+  recordSession(op);
+  const apt=APPOINTMENTS.find(a=>a.date===TODAY_STR&&a.patientName===op.patient&&a.status==='in-progress');
+  let ch=null;if(apt){apt.status='completed';ch=chargeForAppointment(apt);}
+  const name=op.patient;
+  op.status='cleaning';op.startTime=Date.now();op.patient=null;op.procedure=null;op.lang=null;
+  saveAll();renderAll();showToast(`✅ ${name||op.name} ${tl('done','listo')}${ch?' · '+money(ch.amount)+' '+tl('charged','cobrado'):''} · ${op.name} → ${t('cleaning')}`);
+}
+function chairCardHTML(op){
+  const pt=patientByName(op.patient);const asst=assistantById(op.assistantId);
+  return`<div class="chair-card ${op.status}">
+    <div class="cc-top"><span class="cc-name">${esc(op.patient||'—')} ${op.lang==='es'?'🇪🇸':op.lang==='en'?'🇺🇸':''}</span><span class="op-timer ${elMin(op.startTime)>(op.status==='procedure'?60:30)?'urgent':'normal'}" style="margin:0">⏱ ${elapsed(op.startTime)}</span></div>
+    <div class="cc-meta">🪑 ${esc(op.name)} · ${esc(op.procedure||statusLabel(op.status))}${asst?' · 🦷 '+esc(asst.name):''}</div>
+    <div class="btn-row">${pt?`<button class="btn-sm" onclick="goToPatient('${pt.id}')">🦷 ${tl('Chart','Expediente')}</button>`:''}
+      <button class="btn-sm solid" onclick="finishChair(${op.id})">✓ ${tl('Finish','Terminar')}</button></div>
+  </div>`;
+}
+function timelineHTML(apts,next){
+  if(!apts.length)return`<div class="empty-note">${t('noApts')}</div>`;
+  const now=nowHHMM();let placed=false;
+  return`<div class="tl">${apts.map(a=>{
+    let marker='';
+    if(!placed&&a.time>now){placed=true;marker=`<div class="tl-now">${tl('Now','Ahora')} ${fmtTime(now)}</div>`;}
+    const pt=patientById(a.patientId);
+    return marker+`<div class="tl-item ${a.status}${next&&next.id===a.id?' next':''}" onclick="openAptModal('${a.id}')">
+      <div class="apt-time">${fmtTime(a.time)}<div class="small muted">${a.duration}m</div></div>
+      <div style="flex:1;min-width:0"><div class="apt-name">${esc(a.patientName)} ${a.lang==='es'?'🇪🇸':'🇺🇸'}${next&&next.id===a.id?` <span class="pill submitted">${tl('Next','Siguiente')}</span>`:''}</div><div class="apt-detail">📋 ${esc(a.type)}</div></div>
+      <span class="apt-status-badge ${a.status}">${esc(aptStatusLabel(a.status))}</span>
+      ${pt?`<button class="btn-sm" onclick="event.stopPropagation();goToPatient('${pt.id}')" title="${tl('Open chart','Abrir expediente')}">🦷</button>`:''}
+    </div>`;}).join('')+(placed?'':`<div class="tl-now">${tl('Now','Ahora')} ${fmtTime(now)}</div>`)}</div>`;
+}
+function renderDoctorView(){
+  const el=document.getElementById('doctorContent');if(!el)return;
+  if(dvDoctor===null)dvDoctor=currentUser&&currentUser.doctorId?currentUser.doctorId:0;
+  const chips=`<div class="dr-filter">${`<button class="dr-filter-btn${dvDoctor===0?' active':''}" onclick="setDvDoctor(0)">👥 ${tl('All providers','Todos')}</button>`}${DOCTORS.map(d=>`<button class="dr-filter-btn${dvDoctor===d.id?' active':''}" onclick="setDvDoctor(${d.id})">${esc(d.name)}</button>`).join('')}</div>`;
+  if(dvDoctor===0){
+    el.innerHTML=chips+`<div class="dv-board">${DOCTORS.map(d=>{const x=drDay(d.id);return`<div class="panel" style="margin:0">
+      <div class="dr-card-head"><div class="staff-avatar doctor">${d.avatar}<div class="type-dot ${d.type}"></div></div>
+        <div style="flex:1"><div class="staff-name">${esc(d.name)}</div><div class="staff-role">${esc(d.specialty)} · ${x.done}/${x.live.length} ${tl('done','hechas')}</div></div>
+        <button class="btn-sm" onclick="setDvDoctor(${d.id})">${tl('Open','Abrir')} →</button></div>
+      ${x.chairs.length?x.chairs.map(chairCardHTML).join(''):`<div class="small muted" style="margin-bottom:8px">🪑 ${tl('No patient in chair','Sin paciente en sillón')}</div>`}
+      <div class="small"><b>${tl('Next','Siguiente')}:</b> ${x.next?`${fmtTime(x.next.time)} · ${esc(x.next.patientName)} · ${esc(x.next.type)}`:'—'}</div>
+      <div class="small" style="margin-top:4px"><b>${tl('Waiting','Esperando')}:</b> ${x.waiting.length?x.waiting.map(w=>`${esc(w.name)} (${elMin(w.checkIn)}m)`).join(', '):'—'}</div>
+    </div>`;}).join('')}</div>`;
+    return;
+  }
+  const d=doctorById(dvDoctor);if(!d){dvDoctor=0;return renderDoctorView();}
+  const x=drDay(d.id);
+  el.innerHTML=chips+`
+    <div class="panel" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="staff-avatar doctor">${d.avatar}<div class="type-dot ${d.type}"></div></div>
+      <div style="flex:1;min-width:160px"><div class="staff-name" style="font-size:17px">${esc(d.name)}</div><div class="staff-role">${esc(d.specialty)} · ${fmtDate(TODAY_STR)}</div></div>
+      <div class="mini-stats" style="margin:0;flex:2;min-width:260px">
+        <div class="mini-stat"><b>${x.live.length}</b><span>${tl('Today','Hoy')}</span></div>
+        <div class="mini-stat"><b>${x.done}</b><span>${t('completed')}</span></div>
+        <div class="mini-stat"><b>${x.chairs.length}</b><span>${t('sChair')}</span></div>
+        <div class="mini-stat"><b>${x.waiting.length}</b><span>${t('sWait')}</span></div>
+      </div>
+    </div>
+    <div class="dv-grid">
+      <div>
+        <div class="panel"><h3>🪑 ${tl('In my chairs now','En mis sillones')}</h3>${x.chairs.length?x.chairs.map(chairCardHTML).join(''):`<div class="empty-note">${tl('No patients in chair right now','Sin pacientes en sillón')}</div>`}</div>
+        <div class="panel"><h3>⏳ ${tl('Waiting for me','Esperándome')}</h3>${x.waiting.length?x.waiting.map(w=>{const m=elMin(w.checkIn);return`<div class="chair-card" style="border-left-color:var(--${wc(m)==='urgent'?'procedure':wc(m)==='moderate'?'cleaning':'ready'})">
+            <div class="cc-top"><span class="cc-name">${esc(w.name)} ${w.lang==='es'?'🇪🇸':'🇺🇸'}</span><span class="wait-mins ${wc(m)}" style="font-size:16px">${m}m</span></div>
+            <div class="cc-meta">📋 ${esc(w.appt)}</div>
+            <div class="btn-row">${w.patientId&&patientById(w.patientId)?`<button class="btn-sm" onclick="goToPatient('${w.patientId}')">🦷 ${tl('Chart','Expediente')}</button>`:''}<button class="btn-sm solid" onclick="callToChair(${w.id})">${t('callBtn')}</button></div>
+          </div>`;}).join(''):`<div class="empty-note">${t('noWait')}</div>`}</div>
+      </div>
+      <div class="panel"><h3>🗓 ${tl("Today's schedule","Agenda de hoy")}</h3>${timelineHTML(x.apts,x.next)}</div>
+    </div>`;
+}
+
+// ════════════════════════════════════════════════
+//  APPOINTMENT REMINDERS (SMS / email, in the patient's language)
+// ════════════════════════════════════════════════
+let remDate=null, remApi=null; // remApi: {sms,email} once /api/remind has answered
+async function checkRemindApi(){
+  try{const r=await fetch('/api/remind',{signal:AbortSignal.timeout(4000)});if(!r.ok)throw 0;const j=await r.json();remApi={sms:!!j.sms,email:!!j.email};}
+  catch{remApi={sms:false,email:false};}
+  if(activePage==='reminders')renderReminders();
+}
+function fmtTimeLang(t24,l){const s=fmtTime(t24);return l==='es'?s.replace('AM','a. m.').replace('PM','p. m.'):s;}
+function fillTemplate(tpl,apt,pt,l){
+  const dr=doctorById(apt.doctorId);
+  const v={first:(pt?pt.name:apt.patientName).split(' ')[0],name:pt?pt.name:apt.patientName,
+    date:new Date(apt.date+'T12:00:00').toLocaleDateString(l==='es'?'es-US':'en-US',{weekday:'long',month:'long',day:'numeric'}),
+    time:fmtTimeLang(apt.time,l),doctor:dr?dr.name:(l==='es'?'su dentista':'your dentist'),
+    clinic:SETTINGS.clinicName,phone:SETTINGS.clinicPhone,type:apt.type};
+  return String(tpl).replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
+}
+function reminderMessages(apt){
+  const pt=patientById(apt.patientId);const l=(pt&&pt.lang)||apt.lang||'en';const tp=SETTINGS.templates[l]||SETTINGS.templates.en;
+  return{pt,lang:l,sms:fillTemplate(tp.sms,apt,pt,l),subject:fillTemplate(tp.subject,apt,pt,l),body:fillTemplate(tp.body,apt,pt,l)};
+}
+function channelsFor(pt){const p=(pt&&pt.contactPref)||'sms';return p==='both'?['sms','email']:p==='none'?[]:[p];}
+function lastReminder(apt){const r=apt.reminders||[];return r.length?r[r.length-1]:null;}
+function reminderPill(apt,pt){
+  if(channelsFor(pt).length===0)return`<span class="pill none">${tl('Opted out','No desea')}</span>`;
+  const r=lastReminder(apt);
+  if(!r)return`<span class="pill planned">${tl('Not sent','No enviado')}</span>`;
+  const when=new Date(r.at).toLocaleString(lang==='es'?'es-US':'en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  if(!r.ok)return`<span class="pill failed" title="${esc(r.error||'')}">${tl('Failed','Falló')} · ${when}</span>`;
+  return`<span class="pill ${r.via==='device'?'device':'sent'}">${r.via==='device'?tl('Opened on device','Abierto en equipo'):tl('Sent','Enviado')} · ${r.channels.join('+').toUpperCase()} · ${when}</span>`;
+}
+function logReminder(apt,entry){(apt.reminders=apt.reminders||[]).push({at:Date.now(),...entry});save('appointments',APPOINTMENTS);}
+async function sendViaApi(channel,to,subject,body){
+  try{
+    const r=await fetch('/api/remind',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel,to,subject,body}),signal:AbortSignal.timeout(15000)});
+    const j=await r.json().catch(()=>({}));
+    return r.ok?{ok:true}:{ok:false,error:j.error||('HTTP '+r.status)};
+  }catch(e){return{ok:false,error:tl('Could not reach the server','Sin conexión con el servidor')};}
+}
+// interactive=true lets a single send fall back to the device's Messages/Mail app when no provider is set up.
+async function sendReminder(aptId,interactive){
+  const apt=APPOINTMENTS.find(a=>a.id===aptId);if(!apt)return false;
+  const m=reminderMessages(apt);const pt=m.pt;const chans=channelsFor(pt);
+  if(!pt){logReminder(apt,{ok:false,channels:[],error:'No patient record'});return false;}
+  if(!chans.length){showToast(tl('Patient opted out of reminders','Paciente sin recordatorios'));return false;}
+  const sent=[],errors=[];
+  for(const ch of chans){
+    const to=ch==='sms'?pt.phone:pt.email;
+    if(!to){errors.push(ch==='sms'?tl('no phone on file','sin teléfono'):tl('no email on file','sin correo'));continue;}
+    if(remApi&&remApi[ch]){const r=await sendViaApi(ch,to,m.subject,ch==='sms'?m.sms:m.body);if(r.ok)sent.push(ch);else errors.push(ch.toUpperCase()+': '+r.error);}
+    else errors.push(ch.toUpperCase()+': '+tl('provider not set up','proveedor no configurado'));
+  }
+  if(!sent.length&&interactive){
+    const ch=chans.find(c=>c==='sms'?pt.phone:pt.email);
+    if(ch){
+      const link=ch==='sms'?`sms:${encodeURIComponent(pt.phone)}?&body=${encodeURIComponent(m.sms)}`:`mailto:${encodeURIComponent(pt.email)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+      logReminder(apt,{ok:true,via:'device',channels:[ch]});
+      window.location.href=link;
+      showToast(tl('Opened in your ','Abierto en su app de ')+(ch==='sms'?tl('Messages app','Mensajes'):tl('email app','correo')));
+      if(activePage==='reminders')renderReminders();
+      return true;
+    }
+  }
+  logReminder(apt,sent.length?{ok:true,via:'api',channels:sent,error:errors.join('; ')||null}:{ok:false,channels:chans,error:errors.join('; ')});
+  if(activePage==='reminders')renderReminders();
+  return sent.length>0;
+}
+async function sendOne(aptId){
+  closeModal('remPreviewModal');
+  const ok=await sendReminder(aptId,true);
+  const apt=APPOINTMENTS.find(a=>a.id===aptId);const r=apt&&lastReminder(apt);
+  if(r&&r.via==='api')showToast(ok?'✅ '+tl('Reminder sent','Recordatorio enviado'):'⚠️ '+(r.error||'Failed'));
+  else if(!ok)showToast('⚠️ '+((r&&r.error)||tl('Not sent','No enviado')));
+}
+function remDayApts(){return APPOINTMENTS.filter(a=>a.date===remDate&&(a.status==='scheduled'||a.status==='arrived')).sort((a,b)=>a.time.localeCompare(b.time));}
+async function sendAllReminders(){
+  if(!remApi||(!remApi.sms&&!remApi.email)){showToast('⚠️ '+tl('Set up Twilio and/or Resend to send in bulk','Configure Twilio/Resend para envíos masivos'));return;}
+  const todo=remDayApts().filter(a=>{const pt=patientById(a.patientId);const r=lastReminder(a);return channelsFor(pt).length&&!(r&&r.ok);});
+  if(!todo.length){showToast(tl('Nothing left to send for this day','Nada pendiente'));return;}
+  showToast(`📤 ${tl('Sending','Enviando')} ${todo.length}…`);
+  let ok=0;for(const a of todo){if(await sendReminder(a.id,false))ok++;}
+  showToast(`✅ ${ok}/${todo.length} ${tl('reminders sent','recordatorios enviados')}`);
+}
+function previewReminder(aptId){
+  const apt=APPOINTMENTS.find(a=>a.id===aptId);if(!apt)return;
+  const m=reminderMessages(apt);const chans=channelsFor(m.pt);
+  document.getElementById('remPreviewSub').textContent=`${apt.patientName} · ${m.lang==='es'?'🇪🇸 Español':'🇺🇸 English'} · ${prefLabel(m.pt&&m.pt.contactPref)}`;
+  document.getElementById('remPreviewBody').innerHTML=(chans.length?chans:['sms']).map(ch=>ch==='sms'
+    ?`<label class="modal-label">📱 SMS → ${esc(m.pt&&m.pt.phone||tl('no phone on file','sin teléfono'))} <span class="muted">(${m.sms.length} ${tl('chars','caract.')})</span></label><div class="msg-preview">${esc(m.sms)}</div>`
+    :`<label class="modal-label">✉️ Email → ${esc(m.pt&&m.pt.email||tl('no email on file','sin correo'))}</label><div class="msg-preview"><b>${esc(m.subject)}</b>\n\n${esc(m.body)}</div>`).join('');
+  const btn=document.getElementById('remPreviewSend');btn.disabled=!chans.length;btn.onclick=()=>sendOne(aptId);
+  document.getElementById('remPreviewModal').classList.add('open');
+}
+function changeRemDate(d){remDate=addDays(remDate,d);renderReminders();}
+function renderReminders(){
+  const el=document.getElementById('remindersContent');if(!el)return;
+  if(!remDate)remDate=addDays(TODAY_STR,1);
+  const apts=remDayApts();
+  const sentCount=apts.filter(a=>{const r=lastReminder(a);return r&&r.ok;}).length;
+  const api=remApi||{sms:false,email:false};
+  const banner=remApi===null?`<div class="info-bar">${tl('Checking reminder service…','Verificando servicio…')}</div>`
+    :(api.sms||api.email)?`<div class="info-bar">✅ ${tl('Sending enabled','Envío activo')}: ${[api.sms&&'SMS (Twilio)',api.email&&'Email (Resend)'].filter(Boolean).join(' · ')}${api.sms&&api.email?'':' — '+tl('the other channel opens on this device','el otro canal se abre en este equipo')}</div>`
+    :`<div class="info-bar warn">⚙️ ${tl('No SMS/email provider is connected yet, so “Send” opens the message in this device\'s Messages or Mail app. Add Twilio and/or Resend keys in Vercel to send automatically and in bulk.','Sin proveedor conectado: “Enviar” abre el mensaje en la app de Mensajes o Correo de este equipo.')}</div>`;
+  el.innerHTML=`
+    <div class="schedule-nav">
+      <button class="date-nav-btn" onclick="changeRemDate(-1)">‹</button>
+      <div style="flex:1;text-align:center;font-weight:700">${fmtDate(remDate)}${remDate===addDays(TODAY_STR,1)?' ('+tl('Tomorrow','Mañana')+')':remDate===TODAY_STR?' ('+t('today')+')':''}</div>
+      <button class="date-nav-btn" onclick="changeRemDate(1)">›</button>
+    </div>
+    ${banner}
+    <div class="flex-row">
+      <div class="section-title" style="margin:0">${apts.length} ${tl('appointments','citas')} · ${sentCount} ${tl('reminded','recordadas')}</div>
+      <div class="btn-row"><button class="btn-sm" onclick="openTemplates()">⚙️ ${tl('Messages','Mensajes')}</button><button class="btn-sm solid" onclick="sendAllReminders()" ${api.sms||api.email?'':'disabled title="'+esc(tl('Needs Twilio or Resend','Requiere Twilio o Resend'))+'"'}>📤 ${tl('Send all unsent','Enviar pendientes')}</button></div>
+    </div>
+    ${apts.length?`<div class="panel table-scroll"><table class="simple"><thead><tr><th>${tl('Time','Hora')}</th><th>${tl('Patient','Paciente')}</th><th>${tl('Send by','Enviar por')}</th><th>${tl('Status','Estado')}</th><th></th></tr></thead><tbody>
+      ${apts.map(a=>{const pt=patientById(a.patientId);const chans=channelsFor(pt);const missing=chans.filter(c=>c==='sms'?!(pt&&pt.phone):!(pt&&pt.email));
+        return`<tr><td class="num" style="text-align:left"><b>${fmtTime(a.time)}</b></td>
+        <td><b>${esc(a.patientName)}</b> <span class="lang-chip${(pt&&pt.lang)==='es'?' es':''}">${(pt&&pt.lang)==='es'?'🇪🇸 ES':'🇺🇸 EN'}</span><div class="small muted">${esc(a.type)} · ${esc((doctorById(a.doctorId)||{}).name||'')}</div></td>
+        <td class="small">${esc(prefLabel(pt&&pt.contactPref))}${missing.length?`<div class="owes small">⚠️ ${missing.map(c=>c==='sms'?tl('no phone','sin teléfono'):tl('no email','sin correo')).join(', ')}</div>`:''}</td>
+        <td>${reminderPill(a,pt)}</td>
+        <td><div class="btn-row"><button class="btn-sm" onclick="previewReminder('${a.id}')">👁 ${tl('Preview','Ver')}</button>${chans.length?`<button class="btn-sm solid" onclick="sendOne('${a.id}')">${tl('Send','Enviar')}</button>`:''}${pt?`<button class="btn-sm" onclick="openContact('${pt.id}')" title="${tl('Edit contact','Editar contacto')}">✏️</button>`:''}</div></td></tr>`;}).join('')}
+    </tbody></table></div>`:`<div class="panel no-apts"><div class="na-icon">🔔</div><p>${tl('No upcoming appointments on this day','Sin citas pendientes este día')}</p></div>`}
+    <div class="small muted" style="margin-top:6px">${tl('Each reminder is written in the patient\'s language. Default messages leave out the procedure so no treatment details go out by text.','Cada recordatorio se escribe en el idioma del paciente.')}</div>`;
+}
+function openTemplates(){
+  const s=SETTINGS;
+  document.getElementById('rsClinic').value=s.clinicName;document.getElementById('rsPhone').value=s.clinicPhone;
+  document.getElementById('rsEnSms').value=s.templates.en.sms;document.getElementById('rsEnSubj').value=s.templates.en.subject;document.getElementById('rsEnBody').value=s.templates.en.body;
+  document.getElementById('rsEsSms').value=s.templates.es.sms;document.getElementById('rsEsSubj').value=s.templates.es.subject;document.getElementById('rsEsBody').value=s.templates.es.body;
+  document.getElementById('remTplModal').classList.add('open');
+}
+function saveTemplates(){
+  const g=id=>document.getElementById(id).value;
+  SETTINGS.clinicName=g('rsClinic').trim()||'DentFlow Dental';SETTINGS.clinicPhone=g('rsPhone').trim();
+  SETTINGS.templates={en:{sms:g('rsEnSms'),subject:g('rsEnSubj'),body:g('rsEnBody')},es:{sms:g('rsEsSms'),subject:g('rsEsSubj'),body:g('rsEsBody')}};
+  save('settings',SETTINGS);closeModal('remTplModal');renderReminders();showToast('✅ '+tl('Reminder messages saved','Mensajes guardados'));
+}
+function resetTemplates(){SETTINGS.templates=JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));openTemplates();}
+
+// ════════════════════════════════════════════════
 //  CLOUD SYNC (Vercel KV)
 // ════════════════════════════════════════════════
 let _apiEnabled=false;
-const _COLS=['operatories','waiting','patients','appointments','sessions'];
+const _COLS=['operatories','waiting','patients','appointments','sessions','ledger','claims','fees','settings'];
 
 async function _pushToAPI(key,val){
   if(!_apiEnabled)return;
@@ -1482,6 +2477,8 @@ setInterval(()=>{if(currentUser&&!document.hidden)syncFromCloud();},30000);
 // ════════════════════════════════════════════════
 initData();
 loadAll();
+seedV3();
+checkRemindApi();
 ciWaitId=WAITING.length+100;
 
 // Check for saved session
