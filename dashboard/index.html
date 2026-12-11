@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DentFlow Pro dashboard demo · Upaya</title>
+<meta name="description" content="See what DentFlow Pro shows a dental practice: collections, appointments, treatment rooms, reminders and insurance claims. Sample data from a demo clinic.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231F6F64'/><text x='32' y='45' font-family='Georgia' font-size='38' fill='%23F7FAF8' text-anchor='middle'>u</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16243A; --paper:#F7FAF8; --sage:#1F6F64; --sage-deep:#16564D; --enamel:#E3EFEC;
+  --marigold:#E39B2E; --slate:#4B5A6B; --rule:#CFDDD9;
+  --surface:#FFFFFF; --grid:#E6ECEA;
+  --series-1:#0F8A78;                  /* validated: band, chroma, 3:1 on white */
+  --good:#0aac23; --warning:#fbb315; --critical:#dc3c3d;   /* status: always with icon + label */
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{font-family:var(--body);font-size:1rem;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--sage)}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:50}.skip:focus{left:8px}
+
+/* header (matches homepage) */
+header{position:sticky;top:0;z-index:20;background:rgba(247,250,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--sage);color:var(--paper);display:grid;place-items:center;font-size:1.1rem;line-height:1}
+nav{display:flex;align-items:center;gap:6px}
+nav a.navlink{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:8px}
+nav a.navlink:hover{background:var(--enamel)}
+nav a.navlink[aria-current="page"]{background:var(--enamel);color:var(--sage-deep)}
+.open-app{font-weight:700;font-size:.95rem;background:var(--sage);color:var(--paper);border-radius:10px;padding:9px 16px;text-decoration:none}
+.open-app:hover{background:var(--sage-deep)}
+@media (max-width:700px){nav a.navlink{display:none}}
+
+/* page head */
+.head{padding:40px 0 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.head h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.4vw,3.2rem);letter-spacing:-.035em;line-height:1.02}
+.head p{color:var(--slate);margin-top:8px;max-width:58ch}
+.sample{display:flex;gap:10px;align-items:flex-start;background:#FFF6E6;border:1px solid #F2D29A;color:#6B4A12;border-radius:12px;padding:10px 14px;font-size:.92rem;margin-bottom:18px}
+.sample b{color:#5A3D0C}
+
+/* controls: one row above the charts */
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.clinic{font-family:var(--display);font-weight:600;font-size:1.15rem}
+.clinic small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--slate)}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:3px;gap:2px}
+.seg button{font:inherit;font-weight:700;font-size:.88rem;border:0;background:transparent;color:var(--slate);padding:6px 12px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.ctl-group{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl-label{font-size:.85rem;color:var(--slate)}
+
+/* layout */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;min-width:0}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+@media (max-width:900px){.span-8,.span-7,.span-5,.span-4{grid-column:span 12}}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.card-h h2{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.01em}
+.card-h .sub{font-size:.85rem;color:var(--slate)}
+.linkbtn{font:inherit;font-size:.85rem;font-weight:700;color:var(--sage);background:none;border:0;cursor:pointer;padding:4px 0;white-space:nowrap}
+.linkbtn:hover{text-decoration:underline}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:16px 18px}
+.tile .k{font-size:.88rem;color:var(--slate);line-height:1.3}
+.tile .v{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.tile .d{font-size:.82rem;color:var(--slate)}
+.tile .d b{color:var(--ink)}
+
+/* charts */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{font-family:var(--body);font-size:12px;fill:var(--slate)}
+.gridline{stroke:var(--grid);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.85rem;padding:8px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s;z-index:3}
+.tip b{font-family:var(--display);font-size:1rem}
+.tip.show{opacity:1}
+table.data{width:100%;border-collapse:collapse;font-size:.9rem}
+table.data th,table.data td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--grid)}
+table.data th{font-size:.82rem;color:var(--slate);font-weight:700}
+table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* claims: tall segmented bar */
+.segbar{display:flex;gap:2px;height:28px;border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.segbar div{height:100%}
+.status-list{list-style:none;display:grid;gap:8px}
+.status-list li{display:flex;align-items:center;gap:10px;font-size:.95rem}
+.status-list .ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff;flex:none}
+.status-list .n{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.status-list .amt{color:var(--slate);font-size:.85rem;min-width:80px;text-align:right}
+
+/* chairs board */
+.chairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.chair{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;border-top:4px solid var(--c)}
+.chair .nm{font-weight:700;font-size:.92rem}
+.chair .st{font-size:.82rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;margin:4px 0 2px}
+.chair .st i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.chair .who{font-size:.85rem;color:var(--slate)}
+.chair .tm{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--slate)}
+.waiting-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--grid);font-size:.92rem}
+
+.big-stat{font-family:var(--display);font-weight:800;font-size:3.4rem;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.lang-split{display:flex;gap:2px;height:12px;border-radius:4px;overflow:hidden;margin:14px 0 8px}
+.lang-split div{height:100%}
+.lang-legend{display:flex;gap:16px;font-size:.88rem;color:var(--slate)}
+.lang-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:20px;padding:28px 32px;margin:28px 0 56px}
+.cta h2{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em}
+.cta p{color:#B9CBC6;margin-top:4px}
+.cta a{font-weight:700;background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 20px;text-decoration:none}
+.cta a:hover{background:var(--marigold)}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--slate);font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Upaya home"><span class="brand-mark" aria-hidden="true">u</span>Upaya</a>
+    <nav aria-label="Main">
+      <a class="navlink" href="/#what-we-do" data-i="navWhat">What we do</a>
+      <a class="navlink" href="/#founder" data-i="navFounder">Founder</a>
+      <a class="navlink" href="/dashboard" aria-current="page" data-i="navDemo">Dashboard demo</a>
+      <a class="open-app" href="/dentflow" data-i="openApp">Open DentFlow Pro</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="head">
+    <div>
+      <h1 data-i="title">See your practice at a glance</h1>
+      <p data-i="intro">This is the kind of overview DentFlow Pro gives a dental office: money in, patients seen, who is in which chair, and which insurance claims still need attention.</p>
+    </div>
+  </div>
+
+  <div class="sample" role="note"><span aria-hidden="true">ⓘ</span><span data-i="sample"><b>Sample data.</b> Everything on this page comes from a made-up demo clinic. There are no real patients or real results here.</span></div>
+
+  <div class="controls">
+    <div class="clinic"><span data-i="clinic">Demo Family Dental</span><small data-i="clinicSub">4 treatment rooms · 3 providers · sample clinic</small></div>
+    <div class="ctl-group">
+      <span class="ctl-label" id="rangeLbl" data-i="range">Period</span>
+      <div class="seg" role="group" aria-labelledby="rangeLbl" id="rangeSeg">
+        <button data-range="3" aria-pressed="false">3 mo</button>
+        <button data-range="6" aria-pressed="true">6 mo</button>
+        <button data-range="12" aria-pressed="false">12 mo</button>
+      </div>
+      <span class="ctl-label" id="langLbl" data-i="language">Language</span>
+      <div class="seg" role="group" aria-labelledby="langLbl" id="langSeg">
+        <button data-lang="en" aria-pressed="true">English</button>
+        <button data-lang="es" aria-pressed="false">Español</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="tiles" id="tiles" aria-label="Key numbers"></section>
+
+  <div class="grid">
+    <section class="card span-8" aria-labelledby="h-col">
+      <div class="card-h"><div><h2 id="h-col" data-i="collections">Collections by month</h2><div class="sub" data-i="collectionsSub">Patient and insurance payments received</div></div><button class="linkbtn" data-toggle="col" data-i="showTable">Show table</button></div>
+      <div class="chart" id="colChart"></div>
+      <div id="colTable" hidden></div>
+    </section>
+    <section class="card span-4" aria-labelledby="h-now">
+      <div class="card-h"><div><h2 id="h-now" data-i="rightNow">Right now</h2><div class="sub" data-i="rightNowSub">Treatment rooms, live</div></div></div>
+      <div class="chairs" id="chairs"></div>
+      <div class="waiting-row"><span data-i="waitingRoom">Waiting room</span><b id="waiting"></b></div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card span-7" aria-labelledby="h-types">
+      <div class="card-h"><div><h2 id="h-types" data-i="apptTypes">Appointments by type</h2><div class="sub" id="typesSub"></div></div><button class="linkbtn" data-toggle="types" data-i="showTable">Show table</button></div>
+      <div class="chart" id="typesChart"></div>
+      <div id="typesTable" hidden></div>
+    </section>
+    <section class="card span-5" aria-labelledby="h-claims">
+      <div class="card-h"><div><h2 id="h-claims" data-i="claims">Insurance claims</h2><div class="sub" id="claimsSub"></div></div></div>
+      <div class="segbar" id="claimsBar" aria-hidden="true"></div>
+      <ul class="status-list" id="claimsList"></ul>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card span-4" aria-labelledby="h-lang">
+      <div class="card-h"><h2 id="h-lang" data-i="patientLang">Patients' preferred language</h2></div>
+      <div class="big-stat" id="esShare"></div>
+      <div data-i="esShareLbl" style="color:var(--slate);margin-top:4px">of active patients prefer Spanish</div>
+      <div class="lang-split" aria-hidden="true"><div id="enBar" style="background:var(--series-1)"></div><div id="esBar" style="background:var(--marigold)"></div></div>
+      <div class="lang-legend"><span><i style="background:var(--series-1)"></i><span data-i="english">English</span> <b id="enN"></b></span><span><i style="background:var(--marigold)"></i><span data-i="spanish">Spanish</span> <b id="esN"></b></span></div>
+      <p style="font-size:.9rem;color:var(--slate);margin-top:14px" data-i="langNote">Reminders, forms and screens switch to each patient's language automatically.</p>
+    </section>
+    <section class="card span-8" aria-labelledby="h-prov">
+      <div class="card-h"><div><h2 id="h-prov" data-i="providers">Visits by provider</h2><div class="sub" id="provSub"></div></div><button class="linkbtn" data-toggle="prov" data-i="showTable">Show table</button></div>
+      <div class="chart" id="provChart"></div>
+      <div id="provTable" hidden></div>
+    </section>
+  </div>
+
+  <div class="cta">
+    <div><h2 data-i="ctaTitle">Try DentFlow Pro yourself</h2><p data-i="ctaSub">Open the demo, sign in with a sample account, and click around. Nothing to install.</p></div>
+    <a href="/dentflow" data-i="openApp">Open DentFlow Pro</a>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Upaya · <a href="/" data-i="home">Home</a> · <span data-i="footSample">All figures on this page are sample data.</span></div></footer>
+
+<script>
+// ───────── i18n ─────────
+const I18N={
+ en:{navWhat:'What we do',navFounder:'Founder',navDemo:'Dashboard demo',openApp:'Open DentFlow Pro',title:'See your practice at a glance',
+  intro:'This is the kind of overview DentFlow Pro gives a dental office: money in, patients seen, who is in which chair, and which insurance claims still need attention.',
+  sample:'<b>Sample data.</b> Everything on this page comes from a made-up demo clinic. There are no real patients or real results here.',
+  clinic:'Demo Family Dental',clinicSub:'4 treatment rooms · 3 providers · sample clinic',range:'Period',language:'Language',
+  collections:'Collections by month',collectionsSub:'Patient and insurance payments received',showTable:'Show table',hideTable:'Show chart',
+  rightNow:'Right now',rightNowSub:'Treatment rooms, live',waitingRoom:'Waiting room',waitingN:n=>`${n} patients · longest ${Math.max(4,n*4)} min`,
+  apptTypes:'Appointments by type',claims:'Insurance claims',patientLang:"Patients' preferred language",esShareLbl:'of active patients prefer Spanish',
+  english:'English',spanish:'Spanish',langNote:"Reminders, forms and screens switch to each patient's language automatically.",
+  providers:'Visits by provider',ctaTitle:'Try DentFlow Pro yourself',ctaSub:'Open the demo, sign in with a sample account, and click around. Nothing to install.',
+  home:'Home',footSample:'All figures on this page are sample data.',
+  lastN:n=>`Last ${n} months`,
+  t_col:'Collections',t_pts:'Patients seen',t_chair:'Chair time in use',t_rem:'Reminders confirmed',t_ins:'Insurance pending',
+  vsPrev:'vs previous period',claimsOpen:n=>`${n} still open`,month:'Month',amount:'Amount',type:'Type',visits:'Visits',provider:'Provider',
+  paid:'Paid',submitted:'Waiting on insurer',denied:'Denied, needs follow-up',
+  types:{'Cleaning':'Cleaning','Exam':'Exam','Filling':'Filling','X-rays':'X-rays','Crown':'Crown','Root canal':'Root canal','Ortho visit':'Ortho visit','Emergency':'Emergency','Extraction':'Extraction'},
+  st:{procedure:'In treatment',consult:'Consult',cleaning:'Being cleaned',ready:'Ready'},
+  procs:{Crown:'Crown',Filling:'Filling',Cleaning:'Cleaning',Exam:'Exam'},
+  dr:{'Dr. Martinez':'Dr. Martinez · General','Dr. Patel':'Dr. Patel · Orthodontics','Dr. Wilson':'Dr. Wilson · Endodontics'},
+ },
+ es:{navWhat:'Qué hacemos',navFounder:'Fundadora',navDemo:'Panel de demostración',openApp:'Abrir DentFlow Pro',title:'Su consultorio de un vistazo',
+  intro:'Este es el resumen que DentFlow Pro le da a un consultorio dental: ingresos, pacientes atendidos, quién está en cada sillón y qué reclamos al seguro requieren atención.',
+  sample:'<b>Datos de ejemplo.</b> Todo en esta página viene de una clínica de demostración inventada. No hay pacientes ni resultados reales.',
+  clinic:'Demo Family Dental',clinicSub:'4 salas de tratamiento · 3 dentistas · clínica de ejemplo',range:'Período',language:'Idioma',
+  collections:'Cobros por mes',collectionsSub:'Pagos de pacientes y de seguros recibidos',showTable:'Ver tabla',hideTable:'Ver gráfica',
+  rightNow:'Ahora mismo',rightNowSub:'Salas de tratamiento, en vivo',waitingRoom:'Sala de espera',waitingN:n=>`${n} pacientes · máx. ${Math.max(4,n*4)} min`,
+  apptTypes:'Citas por tipo',claims:'Reclamos al seguro',patientLang:'Idioma preferido de los pacientes',esShareLbl:'de los pacientes activos prefieren español',
+  english:'Inglés',spanish:'Español',langNote:'Recordatorios, formularios y pantallas cambian al idioma de cada paciente automáticamente.',
+  providers:'Visitas por dentista',ctaTitle:'Pruebe DentFlow Pro',ctaSub:'Abra la demostración, entre con una cuenta de ejemplo y explore. No hay que instalar nada.',
+  home:'Inicio',footSample:'Todas las cifras de esta página son datos de ejemplo.',
+  lastN:n=>`Últimos ${n} meses`,
+  t_col:'Cobros',t_pts:'Pacientes atendidos',t_chair:'Uso de sillones',t_rem:'Recordatorios confirmados',t_ins:'Seguro pendiente',
+  vsPrev:'vs. período anterior',claimsOpen:n=>`${n} abiertos`,month:'Mes',amount:'Monto',type:'Tipo',visits:'Visitas',provider:'Dentista',
+  paid:'Pagados',submitted:'En espera del seguro',denied:'Negados, requieren seguimiento',
+  types:{'Cleaning':'Limpieza','Exam':'Examen','Filling':'Obturación','X-rays':'Radiografías','Crown':'Corona','Root canal':'Endodoncia','Ortho visit':'Ortodoncia','Emergency':'Urgencia','Extraction':'Extracción'},
+  st:{procedure:'En tratamiento',consult:'Consulta',cleaning:'En limpieza',ready:'Lista'},
+  procs:{Crown:'Corona',Filling:'Obturación',Cleaning:'Limpieza',Exam:'Examen'},
+  dr:{'Dr. Martinez':'Dr. Martinez · General','Dr. Patel':'Dr. Patel · Ortodoncia','Dr. Wilson':'Dr. Wilson · Endodoncia'},
+ }};
+let lang='en', range=6;
+const L=()=>I18N[lang];
+const locale=()=>lang==='es'?'es-US':'en-US';
+const usd=(n,compact)=>new Intl.NumberFormat(locale(),{style:'currency',currency:'USD',maximumFractionDigits:0,notation:compact?'compact':'standard'}).format(n);
+const num=n=>new Intl.NumberFormat(locale()).format(n);
+const pct=n=>new Intl.NumberFormat(locale(),{style:'percent',maximumFractionDigits:0}).format(n);
+
+// ───────── sample data (deterministic, made up) ─────────
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};
+const now=new Date();
+const MONTHS=[...Array(24)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-24+i,1);
+  const season=[.92,.95,1.02,1.0,1.04,.98,.9,.94,1.05,1.07,1.0,.88][d.getMonth()];
+  const growth=1+i*.012;
+  const visits=Math.round(560*season*growth*(.96+rnd()*.08));
+  return{d,visits,collections:Math.round(visits*124*(.95+rnd()*.1)/10)*10,chair:Math.min(.93,.71*season*growth*(.97+rnd()*.05)),remind:.82+i*.004+rnd()*.02};
+});
+const TYPES=[['Cleaning',.31],['Exam',.22],['X-rays',.13],['Filling',.12],['Ortho visit',.08],['Crown',.05],['Emergency',.04],['Root canal',.03],['Extraction',.02]];
+const PROVS=[['Dr. Martinez',.47],['Dr. Patel',.31],['Dr. Wilson',.22]];
+
+function periods(){const cur=MONTHS.slice(-range), prev=MONTHS.slice(-2*range,-range);return{cur,prev};}
+const sum=(a,k)=>a.reduce((s,m)=>s+m[k],0);
+const avg=(a,k)=>sum(a,k)/a.length;
+function delta(c,p,isPct){
+  const ch=isPct?(c-p):(c-p)/p;const up=ch>=0;
+  const txt=isPct?`${up?'+':'−'}${Math.abs(Math.round(ch*100))} pts`:`${up?'+':'−'}${pct(Math.abs(ch))}`;
+  return`<span aria-hidden="true">${up?'▲':'▼'}</span> <b>${txt}</b> ${L().vsPrev}`;
+}
+
+// ───────── tiles ─────────
+function renderTiles(){
+  const {cur,prev}=periods();const l=L();
+  const ins=Math.round(sum(cur,'collections')*.064/10)*10;
+  const tiles=[
+    [l.t_col,usd(sum(cur,'collections'),true),delta(sum(cur,'collections'),sum(prev,'collections'))],
+    [l.t_pts,num(sum(cur,'visits')),delta(sum(cur,'visits'),sum(prev,'visits'))],
+    [l.t_chair,pct(avg(cur,'chair')),delta(avg(cur,'chair'),avg(prev,'chair'),true)],
+    [l.t_rem,pct(Math.min(.97,avg(cur,'remind'))),delta(Math.min(.97,avg(cur,'remind')),Math.min(.97,avg(prev,'remind')),true)],
+    [l.t_ins,usd(ins,true),l.claimsOpen(claimsData().filter(c=>c.k!=='paid').reduce((s,c)=>s+c.n,0))],
+  ];
+  document.getElementById('tiles').innerHTML=tiles.map(([k,v,d])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+}
+
+// ───────── shared chart helpers ─────────
+function niceScale(v,count=4){const raw=v/count,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;
+  const step=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;const max=Math.ceil(v/step)*step;
+  return{max,ticks:[...Array(Math.round(max/step)+1)].map((_,i)=>i*step)};}
+function tipFor(el){let t=el.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.setAttribute('role','status');el.appendChild(t);}return t;}
+const monthLbl=(d,long)=>d.toLocaleDateString(locale(),{month:long?'long':'short',year:long?'numeric':undefined});
+
+// ───────── collections line chart (crosshair + tooltip) ─────────
+function renderCollections(){
+  const el=document.getElementById('colChart');const data=MONTHS.slice(-range);
+  const W=Math.max(320,el.clientWidth),H=Math.round(Math.min(300,Math.max(220,W*.42)));
+  const m={t:14,r:16,b:28,l:56};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const sc=niceScale(Math.max(...data.map(d=>d.collections))*1.05);const max=sc.max;
+  const x=i=>m.l+(data.length===1?iw/2:i*iw/(data.length-1)), y=v=>m.t+ih-(v/max)*ih;
+  const ticks=sc.ticks;
+  const path=data.map((d,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(d.collections).toFixed(1)}`).join('');
+  const area=path+`L${x(data.length-1)},${m.t+ih}L${x(0)},${m.t+ih}Z`;
+  const every=data.length>8?2:1;
+  const last=data[data.length-1];
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L().collections}: ${data.map(d=>monthLbl(d.d)+' '+usd(d.collections)).join(', ')}">
+    <g class="axis">${ticks.map(t=>`<line class="gridline" x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${usd(t,true)}</text>`).join('')}
+    ${data.map((d,i)=>i%every===(data.length-1)%every?`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${monthLbl(d.d)}</text>`:'').join('')}</g>
+    <path d="${area}" fill="var(--series-1)" opacity=".08"/>
+    <path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(data.length-1)}" cy="${y(last.collections)}" r="4.5" fill="var(--series-1)" stroke="#fff" stroke-width="2"/>
+    <text x="${x(data.length-1)-8}" y="${y(last.collections)-12}" text-anchor="end" style="font:700 13px var(--body);fill:var(--ink)">${usd(last.collections)}</text>
+    <g id="colHover" style="display:none"><line x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--slate)" stroke-width="1"/><circle r="5" fill="var(--series-1)" stroke="#fff" stroke-width="2"/></g>
+    <rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="colHit" tabindex="0" aria-label="${L().collections}"/>
+  </svg>`;
+  const svg=el.querySelector('svg'),hov=el.querySelector('#colHover'),tip=tipFor(el),hit=el.querySelector('#colHit');
+  let idx=data.length-1;
+  const show=i=>{idx=i;const d=data[i];const px=x(i),py=y(d.collections);
+    hov.style.display='';hov.querySelector('line').setAttribute('x1',px);hov.querySelector('line').setAttribute('x2',px);
+    hov.querySelector('circle').setAttribute('cx',px);hov.querySelector('circle').setAttribute('cy',py);
+    const s=el.clientWidth/W;tip.style.left=Math.min(el.clientWidth-90,Math.max(90,px*s))+'px';tip.style.top=(py*s)+'px';tip.style.transform=py*s<70?'translate(-50%,18px)':'';
+    tip.innerHTML=`${monthLbl(d.d,true)}<br><b>${usd(d.collections)}</b> · ${num(d.visits)} ${L().visits.toLowerCase()}`;tip.classList.add('show');};
+  const hide=()=>{hov.style.display='none';tip.classList.remove('show');};
+  hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*W/r.width;
+    show(Math.max(0,Math.min(data.length-1,Math.round((px-m.l)/(iw/(Math.max(1,data.length-1)))))));});
+  hit.addEventListener('pointerleave',hide);hit.addEventListener('blur',hide);hit.addEventListener('focus',()=>show(idx));
+  hit.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){show(Math.max(0,idx-1));e.preventDefault();}if(e.key==='ArrowRight'){show(Math.min(data.length-1,idx+1));e.preventDefault();}});
+  document.getElementById('colTable').innerHTML=`<table class="data"><thead><tr><th>${L().month}</th><th class="n">${L().amount}</th><th class="n">${L().visits}</th></tr></thead><tbody>${data.map(d=>`<tr><td>${monthLbl(d.d,true)}</td><td class="n">${usd(d.collections)}</td><td class="n">${num(d.visits)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// ───────── horizontal bars (single series, ranked) ─────────
+function hbars(elId,rows,label){
+  const el=document.getElementById(elId);
+  const W=Math.max(300,el.clientWidth);const rowH=30,gap=8;const vw=56;
+  if(W<560)rows=rows.map(r=>[String(r[0]).split(' · ')[0],r[1]]);
+  const lw=Math.min(150,W*.34);
+  const H=rows.length*(rowH+gap);const max=Math.max(...rows.map(r=>r[1]));
+  const bw=v=>Math.max(2,(v/max)*(W-lw-vw-8));
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: ${rows.map(r=>r[0]+' '+num(r[1])).join(', ')}">
+    ${rows.map((r,i)=>{const yy=i*(rowH+gap);const w=bw(r[1]);
+      return`<g class="axis"><text x="${lw-10}" y="${yy+rowH/2+4}" text-anchor="end" style="fill:var(--ink)">${r[0]}</text></g>
+      <path d="M${lw},${yy+6}h${w-4}a4,4 0 0 1 4,4v${rowH-20}a4,4 0 0 1 -4,4h-${w-4}z" fill="var(--series-1)"/>
+      <text x="${lw+w+8}" y="${yy+rowH/2+4}" style="font:700 12px var(--body);fill:var(--ink)">${num(r[1])}</text>
+      <rect x="0" y="${yy}" width="${W}" height="${rowH+gap}" fill="transparent" data-i="${i}" class="hb-hit"/>`;}).join('')}
+  </svg>`;
+  const tip=tipFor(el);const total=rows.reduce((s,r)=>s+r[1],0);
+  el.querySelectorAll('.hb-hit').forEach(h=>{
+    h.addEventListener('pointermove',()=>{const i=+h.dataset.i;const r=rows[i];const s=el.clientWidth/W;
+      tip.style.left=((lw+bw(r[1])/2)*s)+'px';tip.style.top=(i*(rowH+gap)*s+4)+'px';
+      tip.innerHTML=`${r[0]}<br><b>${num(r[1])}</b> · ${pct(r[1]/total)}`;tip.classList.add('show');});
+    h.addEventListener('pointerleave',()=>tip.classList.remove('show'));
+  });
+}
+function tableOf(rows,h1,h2){const total=rows.reduce((s,r)=>s+r[1],0);return`<table class="data"><thead><tr><th>${h1}</th><th class="n">${h2}</th><th class="n">%</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${num(r[1])}</td><td class="n">${pct(r[1]/total)}</td></tr>`).join('')}</tbody></table>`;}
+function renderTypes(){
+  const visits=sum(MONTHS.slice(-range),'visits');const l=L();
+  const rows=TYPES.map(([k,f])=>[l.types[k],Math.round(visits*f)]);
+  document.getElementById('typesSub').textContent=l.lastN(range);
+  hbars('typesChart',rows,l.apptTypes);document.getElementById('typesTable').innerHTML=tableOf(rows,l.type,l.visits);
+}
+function renderProviders(){
+  const visits=sum(MONTHS.slice(-range),'visits');const l=L();
+  const rows=PROVS.map(([k,f])=>[l.dr[k],Math.round(visits*f)]);
+  document.getElementById('provSub').textContent=l.lastN(range);
+  hbars('provChart',rows,l.providers);document.getElementById('provTable').innerHTML=tableOf(rows,l.provider,l.visits);
+}
+
+// ───────── claims: tall segmented bar with status icon + label ─────────
+function claimsData(){const n=Math.round(sum(MONTHS.slice(-range),'visits')*.42);
+  return[{k:'paid',n:Math.round(n*.84),c:'var(--good)',ico:'✓',amt:.84},{k:'submitted',n:Math.round(n*.13),c:'var(--warning)',ico:'…',amt:.13},{k:'denied',n:Math.round(n*.03),c:'var(--critical)',ico:'!',amt:.03}];}
+function renderClaims(){
+  const d=claimsData();const total=d.reduce((s,x)=>s+x.n,0);const l=L();const money=sum(MONTHS.slice(-range),'collections')*.48;
+  document.getElementById('claimsSub').textContent=`${l.lastN(range)} · ${num(total)}`;
+  document.getElementById('claimsBar').innerHTML=d.map(x=>`<div style="flex:${x.n};background:${x.c}" title="${l[x.k]}: ${num(x.n)}"></div>`).join('');
+  document.getElementById('claimsList').innerHTML=d.map(x=>`<li><span class="ico" style="background:${x.c};${x.k==='submitted'?'color:var(--ink)':''}" aria-hidden="true">${x.ico}</span><span>${l[x.k]}</span><span class="n">${num(x.n)}</span><span class="amt">${usd(money*x.amt,true)}</span></li>`).join('');
+}
+
+// ───────── right now: chairs ─────────
+const t0=Date.now();
+const CHAIRS=[
+  {n:'Op 1',st:'procedure',who:'Patient A.R.',proc:'Crown',dr:'Dr. Martinez',min:38},
+  {n:'Op 2',st:'consult',who:'Patient J.K.',proc:'Exam',dr:'Dr. Patel',min:12},
+  {n:'Op 3',st:'cleaning',min:6},
+  {n:'Op 4',st:'procedure',who:'Patient M.S.',proc:'Filling',dr:'Dr. Wilson',min:21},
+];
+const ST_COLOR={procedure:'#dc2626',consult:'#7c3aed',cleaning:'#d97706',ready:'#16a34a'};
+function renderChairs(){
+  const l=L();const el=document.getElementById('chairs');
+  el.innerHTML=CHAIRS.map(c=>{const mins=c.min+Math.floor((Date.now()-t0)/60000);const secs=Math.floor((Date.now()-t0)/1000)%60;
+    return`<div class="chair" style="--c:${ST_COLOR[c.st]}"><div class="nm">${c.n}</div>
+      <div class="st"><i aria-hidden="true"></i>${l.st[c.st]}</div>
+      ${c.who?`<div class="who">${lang==='es'?c.who.replace('Patient','Paciente'):c.who} · ${l.procs[c.proc]}</div>`:''}
+      <div class="tm">⏱ ${mins}:${String(secs).padStart(2,'0')}</div></div>`;}).join('');
+  document.getElementById('waiting').textContent=l.waitingN(3);
+}
+
+// ───────── language split ─────────
+function renderLang(){
+  const active=1840, es=Math.round(active*.41);
+  document.getElementById('esShare').textContent=pct(es/active);
+  document.getElementById('enBar').style.flex=active-es;document.getElementById('esBar').style.flex=es;
+  document.getElementById('enN').textContent=num(active-es);document.getElementById('esN').textContent=num(es);
+}
+
+// ───────── wiring ─────────
+const shown={col:false,types:false,prov:false};
+function applyText(){
+  const l=L();document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=l[e.dataset.i];if(typeof v==='string')e.innerHTML=v;});
+  document.querySelectorAll('[data-toggle]').forEach(b=>b.textContent=shown[b.dataset.toggle]?l.hideTable:l.showTable);
+  document.querySelectorAll('#rangeSeg button').forEach(b=>b.textContent=lang==='es'?`${b.dataset.range} meses`:`${b.dataset.range} mo`);
+}
+function renderAll(){applyText();renderTiles();renderCollections();renderTypes();renderProviders();renderClaims();renderChairs();renderLang();}
+document.getElementById('rangeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=+b.dataset.range;
+  document.querySelectorAll('#rangeSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();});
+document.getElementById('langSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;
+  document.querySelectorAll('#langSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();});
+document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.toggle;shown[k]=!shown[k];
+  document.getElementById(k+'Chart').hidden=shown[k];document.getElementById(k+'Table').hidden=!shown[k];applyText();}));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{renderCollections();renderTypes();renderProviders();},120);});
+document.getElementById('yr').textContent=now.getFullYear();
+renderAll();setInterval(renderChairs,1000);
+</script>
+</body>
+</html>
