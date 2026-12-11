@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Upaya: software for medical and dental care</title>
+<title>Upaya HealthTech: simplifying healthcare, empowering care</title>
 <meta name="description" content="Upaya builds practical software for medical and dental practices, starting with DentFlow Pro, a bilingual dental office manager.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231F6F64'/><text x='32' y='45' font-family='Georgia' font-size='38' fill='%23F7FAF8' text-anchor='middle'>u</text></svg>">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -123,14 +126,16 @@ section.block{padding:88px 0;border-top:1px solid var(--rule)}
 @media (max-width:820px){.founder{grid-template-columns:1fr;gap:28px}.portrait{max-width:260px}}
 
 /* Footer */
-footer{background:var(--ink);color:#C6D3D0;padding:56px 0 40px}
+footer{background:#fff;color:var(--slate);padding:56px 0 40px;border-top:1px solid var(--rule)}
 .foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
-footer .brand{color:var(--paper)}
-footer h4{font-family:var(--display);color:var(--paper);font-size:1rem;margin-bottom:10px}
-footer a{color:#C6D3D0;text-decoration:none}footer a:hover{color:var(--paper);text-decoration:underline}
+.logo-full{display:block;width:280px;max-width:100%;height:auto}
+footer h4{font-family:var(--display);color:var(--ink);font-size:1rem;margin-bottom:10px}
+footer a{color:var(--sage);text-decoration:none}footer a:hover{text-decoration:underline}
 footer ul{list-style:none;display:grid;gap:6px}
-.fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(247,250,248,.12);font-size:.88rem}
+.fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-size:.88rem}
 @media (max-width:820px){.foot{grid-template-columns:1fr}}
+.logo{display:block;height:40px;width:auto}
+@media (max-width:420px){.logo{height:34px}}
 </style>
 </head>
 <body>
@@ -138,7 +143,7 @@ footer ul{list-style:none;display:grid;gap:6px}
 
 <header id="top">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Upaya home"><span class="brand-mark" aria-hidden="true">u</span>Upaya</a>
+    <a class="brand" href="#top" aria-label="Upaya home"><img class="logo" src="/assets/upaya-logo.png" alt="Upaya HealthTech" width="164" height="40"></a>
     <nav aria-label="Main">
       <a class="navlink" href="#what-we-do">What we do</a>
       <a class="navlink" href="#founder">Founder</a>
@@ -259,8 +264,7 @@ footer ul{list-style:none;display:grid;gap:6px}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">u</span>Upaya</a>
-        <p style="margin-top:12px;max-width:36ch">Practical software for medical and dental care.</p>
+        <a href="#top" aria-label="Upaya HealthTech, back to top"><img class="logo-full" src="/assets/upaya-logo-full.png" alt="Upaya HealthTech. Simplifying Healthcare. Empowering Care." width="280" height="100"></a>
       </div>
       <div>
         <h4>Tools</h4>
@@ -271,7 +275,7 @@ footer ul{list-style:none;display:grid;gap:6px}
         <ul><li>Email and social links coming soon</li></ul>
       </div>
     </div>
-    <div class="fine">© <span id="yr">2026</span> Upaya. All rights reserved.</div>
+    <div class="fine">© <span id="yr">2026</span> Upaya HealthTech. All rights reserved.</div>
   </div>
 </footer>
 

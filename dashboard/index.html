@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DentFlow Pro dashboard demo · Upaya</title>
+<title>DentFlow Pro dashboard demo · Upaya HealthTech</title>
 <meta name="description" content="See what DentFlow Pro shows a dental practice: collections, appointments, treatment rooms, reminders and insurance claims. Sample data from a demo clinic.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231F6F64'/><text x='32' y='45' font-family='Georgia' font-size='38' fill='%23F7FAF8' text-anchor='middle'>u</text></svg>">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -122,13 +125,15 @@ table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nu
 .cta a{font-weight:700;background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 20px;text-decoration:none}
 .cta a:hover{background:var(--marigold)}
 footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--slate);font-size:.9rem}
+.logo{display:block;height:40px;width:auto}
+@media (max-width:420px){.logo{height:34px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Upaya home"><span class="brand-mark" aria-hidden="true">u</span>Upaya</a>
+    <a class="brand" href="/" aria-label="Upaya home"><img class="logo" src="/assets/upaya-logo.png" alt="Upaya HealthTech" width="164" height="40"></a>
     <nav aria-label="Main">
       <a class="navlink" href="/#what-we-do" data-i="navWhat">What we do</a>
       <a class="navlink" href="/#founder" data-i="navFounder">Founder</a>
@@ -214,7 +219,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--slate);f
     <a href="/dentflow" data-i="openApp">Open DentFlow Pro</a>
   </div>
 </main>
-<footer><div class="wrap">© <span id="yr"></span> Upaya · <a href="/" data-i="home">Home</a> · <span data-i="footSample">All figures on this page are sample data.</span></div></footer>
+<footer><div class="wrap">© <span id="yr"></span> Upaya HealthTech · <a href="/" data-i="home">Home</a> · <span data-i="footSample">All figures on this page are sample data.</span></div></footer>
 
 <script>
 // ───────── i18n ─────────
