@@ -7,21 +7,21 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --primary:#1d4ed8;--primary-dark:#1e3a8a;--primary-light:#dbeafe;
+  --primary:#087F7E;--primary-dark:#092F57;--primary-light:#E2F3F2;
   --ready:#16a34a;--ready-bg:#dcfce7;--ready-text:#14532d;
   --procedure:#dc2626;--procedure-bg:#fee2e2;--procedure-text:#7f1d1d;
   --cleaning:#d97706;--cleaning-bg:#fef3c7;--cleaning-text:#78350f;
   --consult:#7c3aed;--consult-bg:#ede9fe;--consult-text:#3b0764;
   --empty:#6b7280;--empty-bg:#f3f4f6;--empty-text:#374151;
-  --bg:#f0f5ff;--card:#fff;--text:#0f172a;--text-muted:#64748b;
-  --border:#e2e8f0;--radius:12px;
+  --bg:#EEF6F6;--card:#fff;--text:#0B2440;--text-muted:#64748b;
+  --border:#DCE7EA;--radius:12px;
   --shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
   --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.05);
 }
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
 
 /* LOGIN */
-#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#3b82f6 100%);padding:16px}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#082D55 0%,#0876A8 55%,#0A8F8E 100%);padding:16px}
 .login-card{background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .login-logo{text-align:center;font-size:48px;margin-bottom:8px}
 .login-title{text-align:center;font-size:24px;font-weight:800;color:var(--text);margin-bottom:4px}
@@ -255,9 +255,9 @@ main{padding:14px;max-width:1200px;margin:0 auto}
 .alert-bar.show{display:flex}
 
 /* MISC */
-.fab{position:fixed;bottom:22px;right:18px;background:var(--primary);color:#fff;border:none;border-radius:50%;width:54px;height:54px;font-size:24px;box-shadow:0 4px 14px rgba(29,78,216,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:150}
+.fab{position:fixed;bottom:22px;right:18px;background:var(--primary);color:#fff;border:none;border-radius:50%;width:54px;height:54px;font-size:24px;box-shadow:0 4px 14px rgba(8,127,126,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:150}
 .fab:hover{background:var(--primary-dark)}
-#toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:300;white-space:nowrap}
+#toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--primary-dark);color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:300;white-space:nowrap}
 #toast.show{opacity:1}
 .divider{height:1px;background:var(--border);margin:14px 0}
 .mt-3{margin-top:12px}.mt-4{margin-top:16px}
@@ -267,9 +267,9 @@ main{padding:14px;max-width:1200px;margin:0 auto}
 /* ═══════════════════════════════════════
    PATIENT OVERVIEW DASHBOARD
 ═══════════════════════════════════════ */
-#ptdOverlay{position:fixed;inset:0;background:#f0f5ff;z-index:500;display:none;flex-direction:column;overflow:hidden}
+#ptdOverlay{position:fixed;inset:0;background:var(--bg);z-index:500;display:none;flex-direction:column;overflow:hidden}
 #ptdOverlay.open{display:flex}
-.ptd-header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 100%);color:#fff;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ptd-header{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .ptd-title{font-size:17px;font-weight:700;flex:1}
 .ptd-close-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:20px;width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
 .ptd-close-btn:hover{background:rgba(255,255,255,.35)}
@@ -290,9 +290,9 @@ table.ptd th:hover{background:var(--primary-dark)}
 table.ptd th .sort-arrow{margin-left:4px;opacity:.6}
 table.ptd td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
 table.ptd tr:last-child td{border-bottom:none}
-table.ptd tr:hover td{background:#f8faff}
-table.ptd tr.expanded td{background:#f0f5ff}
-.ptd-expand-row td{padding:0;background:#f0f5ff!important}
+table.ptd tr:hover td{background:#F5FBFB}
+table.ptd tr.expanded td{background:var(--bg)}
+.ptd-expand-row td{padding:0;background:var(--bg)!important}
 .ptd-expand-inner{padding:12px 16px;display:flex;gap:16px;flex-wrap:wrap}
 .ptd-expand-box{flex:1;min-width:260px;background:#fff;border-radius:10px;padding:12px;box-shadow:var(--shadow)}
 .ptd-expand-box h4{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
@@ -320,8 +320,8 @@ table.ptd-sub td{padding:5px 8px;border-top:1px solid var(--border)}
 .ptd-act-btn{padding:4px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--primary);transition:.15s}
 .ptd-act-btn:hover{background:var(--primary-light);border-color:var(--primary)}
 /* Dashboard launch button */
-.ptd-launch-btn{display:block;width:100%;margin:14px 0 2px;padding:13px 16px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 2px 8px rgba(29,78,216,.25);transition:.2s;display:flex;align-items:center;gap:10px}
-.ptd-launch-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(29,78,216,.35)}
+.ptd-launch-btn{display:block;width:100%;margin:14px 0 2px;padding:13px 16px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 2px 8px rgba(8,127,126,.25);transition:.2s;display:flex;align-items:center;gap:10px}
+.ptd-launch-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(8,127,126,.35)}
 .ptd-launch-btn .btn-arrow{margin-left:auto;font-size:18px;opacity:.8}
 /* Vitals modal */
 #vitalsModal .modal-content{max-width:480px}
@@ -371,7 +371,7 @@ table.simple a{color:var(--primary);text-decoration:none}table.simple a:hover{te
 .subtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .muted{color:var(--text-muted)}.small{font-size:12px}
 .empty-note{color:var(--text-muted);text-align:center;padding:18px;font-size:13px}
-.info-bar{background:var(--primary-light);border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--primary-dark)}
+.info-bar{background:var(--primary-light);border:1px solid #BFE3E1;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--primary-dark)}
 .info-bar.warn{background:#fef3c7;border-color:#fde68a;color:#78350f}
 .check-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:8px}
 .check-list label{display:flex;gap:8px;align-items:center;font-size:13px}
@@ -426,7 +426,7 @@ table.simple a{color:var(--primary);text-decoration:none}table.simple a:hover{te
     <div class="login-logo">🦷</div>
     <div class="login-title">DentFlow Pro</div>
     <div class="login-sub" id="loginSubTitle">Dental Office Management System</div>
-    <div style="text-align:center;margin:-14px 0 18px;font-size:12px"><a href="/" style="color:#1a56db;text-decoration:none">Back to Upaya</a></div>
+    <div style="text-align:center;margin:-14px 0 18px;font-size:12px"><a href="/" style="color:var(--primary);text-decoration:none">Back to Upaya</a></div>
     <input class="login-input" id="loginUser" type="text" placeholder="Username" autocomplete="username">
     <input class="login-input" id="loginPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
     <button class="login-btn" onclick="doLogin()">Sign In / Iniciar Sesión</button>
@@ -494,7 +494,7 @@ table.simple a{color:var(--primary);text-decoration:none}table.simple a:hover{te
     <span class="btn-arrow">→</span>
   </button>
   <div class="stats-grid" style="margin-top:14px">
-    <div class="stat-card"><div class="stat-icon" style="background:#dbeafe">📋</div><div><div class="stat-value" id="dStatTotal">0</div><div class="stat-label" data-t="sToday">Patients Today</div></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:var(--primary-light)">📋</div><div><div class="stat-value" id="dStatTotal">0</div><div class="stat-label" data-t="sToday">Patients Today</div></div></div>
     <div class="stat-card"><div class="stat-icon" style="background:#fee2e2">⏳</div><div><div class="stat-value" id="dStatWait">0</div><div class="stat-label" data-t="sWait">Waiting</div></div></div>
     <div class="stat-card"><div class="stat-icon" style="background:#dcfce7">🪑</div><div><div class="stat-value" id="dStatChair">0</div><div class="stat-label" data-t="sChair">In Chair</div></div></div>
     <div class="stat-card"><div class="stat-icon" style="background:#ede9fe">✅</div><div><div class="stat-value" id="dStatDone">0</div><div class="stat-label" data-t="sDone">Completed</div></div></div>
