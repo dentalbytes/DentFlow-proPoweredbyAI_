@@ -118,9 +118,7 @@ section.block{padding:88px 0;border-top:1px solid var(--rule)}
 
 /* Founder */
 .founder{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start}
-.portrait{aspect-ratio:4/5;border-radius:22px;background:var(--mist);display:grid;place-items:center;position:relative;overflow:hidden}
-.portrait .initials{font-family:var(--display);font-weight:800;font-size:5.5rem;letter-spacing:-.04em;color:var(--teal)}
-.portrait small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:.82rem;color:var(--slate)}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:var(--mist);box-shadow:0 18px 40px rgba(9,47,87,.12)}
 .founder h3{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.025em;line-height:1.08}
 .creds{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
 .creds span{background:var(--mist);color:var(--teal-deep);font-weight:700;font-size:.9rem;border-radius:8px;padding:5px 12px}
@@ -245,10 +243,7 @@ footer ul{list-style:none;display:grid;gap:6px}
     <div class="wrap">
       <h2>Founder</h2>
       <div class="founder" style="margin-top:40px">
-        <div class="portrait" role="img" aria-label="Photo of Dr. Smriti Prakash Singh, coming soon">
-          <span class="initials" aria-hidden="true">SPS</span>
-          <small>Photo coming soon</small>
-        </div>
+        <img class="portrait" src="/assets/founder-smriti-prakash-singh.jpg" width="600" height="750" loading="lazy" decoding="async" alt="Dr. Smriti Prakash Singh, founder of Upaya HealthTech, smiling in a cream blazer at her desk">
         <div>
           <h3>Dr. Smriti Prakash Singh</h3>
           <div class="creds"><span>BDS</span><span>MS, Health Informatics</span><span>Founder</span></div>
