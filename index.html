@@ -96,6 +96,12 @@ section.block{padding:88px 0;border-top:1px solid var(--rule)}
 .area dd{color:var(--slate);max-width:58ch}
 @media (max-width:640px){.area{grid-template-columns:1fr;gap:6px}}
 
+/* Video */
+.demo-video{margin-top:56px}
+.demo-video h3{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;margin-bottom:6px}
+.demo-video p{color:var(--slate);margin-bottom:18px;max-width:60ch}
+.demo-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--rule);background:var(--ink);box-shadow:0 18px 40px rgba(9,47,87,.10)}
+
 /* Tools */
 .toolshelf{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
 .tool-feature{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;background:var(--ink);color:var(--paper);border-radius:22px;padding:32px;text-decoration:none;position:relative;overflow:hidden}
@@ -222,6 +228,15 @@ footer ul{list-style:none;display:grid;gap:6px}
           <b>More on the way</b>
           New tools for medical and dental teams are in development. They'll appear here as they launch.
         </div>
+      </div>
+      <div class="demo-video">
+        <h3>See DentFlow Pro in action</h3>
+        <p>A 79-second tour of how DentFlow Pro connects the front desk, assistants, doctors and patients.</p>
+        <video controls preload="metadata" playsinline poster="/assets/video/dentflow-pro-overview-poster.jpg">
+          <source src="/assets/video/dentflow-pro-overview.mp4" type="video/mp4">
+          <track kind="captions" src="/assets/video/dentflow-pro-overview.en.vtt" srclang="en" label="English">
+          <a href="/assets/video/dentflow-pro-overview.mp4">Watch the DentFlow Pro video</a>
+        </video>
       </div>
     </div>
   </section>
