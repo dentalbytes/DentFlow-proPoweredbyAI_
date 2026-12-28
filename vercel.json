@@ -26,6 +26,10 @@
       "destination": "/es/index.html"
     },
     {
+      "source": "/es/dentflow",
+      "destination": "/dentflow/index.html"
+    },
+    {
       "source": "/es/dashboard",
       "destination": "/dashboard/index.html"
     },

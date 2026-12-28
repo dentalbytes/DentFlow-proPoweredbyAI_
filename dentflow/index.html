@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>DentFlow Pro</title>
+<link rel="alternate" hreflang="en" href="https://dent-flow-pro-poweredby-ai.vercel.app/dentflow">
+<link rel="alternate" hreflang="es" href="https://dent-flow-pro-poweredby-ai.vercel.app/es/dentflow">
+<link rel="alternate" hreflang="x-default" href="https://dent-flow-pro-poweredby-ai.vercel.app/dentflow">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -426,26 +429,26 @@ table.simple a{color:var(--primary);text-decoration:none}table.simple a:hover{te
   <div class="login-card">
     <div class="login-logo">🦷</div>
     <div class="login-title">DentFlow Pro</div>
-    <div class="login-sub" id="loginSubTitle">Dental Office Management System</div>
-    <div class="demo-note" role="note"><b>Demo version.</b> Please don't enter real patient information. Everything you type stays in this browser only.<span lang="es"><b>Versión de demostración.</b> No ingrese información real de pacientes. Todo lo que escriba se guarda solo en este navegador.</span><span><a href="/privacy" style="color:inherit">Privacy policy</a></span></div>
-    <div style="text-align:center;margin:-14px 0 18px;font-size:12px"><a href="/" style="color:var(--primary);text-decoration:none">Back to Upaya</a></div>
-    <input class="login-input" id="loginUser" type="text" placeholder="Username" autocomplete="username">
-    <input class="login-input" id="loginPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
-    <button class="login-btn" onclick="doLogin()">Sign In / Iniciar Sesión</button>
+    <div class="login-sub" id="loginSubTitle" data-l="sub">Dental Office Management System</div>
+    <div class="demo-note" role="note"><b>Demo version.</b> Please don't enter real patient information. Everything you type stays in this browser only.<span lang="es"><b>Versión de demostración.</b> No ingrese información real de pacientes. Todo lo que escriba se guarda solo en este navegador.</span><span><a href="/privacy" data-l="privacy" style="color:inherit">Privacy policy</a></span></div>
+    <div style="text-align:center;margin:-14px 0 18px;font-size:12px"><a href="/" data-l="back" style="color:var(--primary);text-decoration:none">Back to Upaya</a> · <a href="/es/dentflow" data-l="other" onclick="setLang(lang==='es'?'en':'es');return false" style="color:var(--primary);text-decoration:none">Español</a></div>
+    <input class="login-input" id="loginUser" data-l="user" type="text" placeholder="Username" autocomplete="username">
+    <input class="login-input" id="loginPass" data-l="pass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" data-l="signIn" onclick="doLogin()">Sign In</button>
     <div class="login-error" id="loginError"></div>
     <div class="demo-creds">
-      <div class="demo-creds-title">Demo Accounts</div>
+      <div class="demo-creds-title" data-l="creds">Demo Accounts</div>
       <div class="cred-row"><span class="cred-user">admin / admin123</span><span class="cred-role">Admin</span></div>
-      <div class="cred-row"><span class="cred-user">dr.martinez / pass1</span><span class="cred-role">Doctor</span></div>
-      <div class="cred-row"><span class="cred-user">dr.rivera / pass3</span><span class="cred-role">Specialist</span></div>
-      <div class="cred-row"><span class="cred-user">receptionist / recep1</span><span class="cred-role">Reception</span></div>
-      <div class="cred-row"><span class="cred-user">assistant1 / asst1</span><span class="cred-role">Assistant</span></div>
+      <div class="cred-row"><span class="cred-user">dr.martinez / pass1</span><span class="cred-role" data-l="rDoc">Doctor</span></div>
+      <div class="cred-row"><span class="cred-user">dr.rivera / pass3</span><span class="cred-role" data-l="rSpec">Specialist</span></div>
+      <div class="cred-row"><span class="cred-user">receptionist / recep1</span><span class="cred-role" data-l="rRec">Reception</span></div>
+      <div class="cred-row"><span class="cred-user">assistant1 / asst1</span><span class="cred-role" data-l="rAsst">Assistant</span></div>
     </div>
     <div class="quick-login-row">
       <button class="quick-login-btn" onclick="quickLogin('admin','admin123')">Admin</button>
       <button class="quick-login-btn" onclick="quickLogin('dr.martinez','pass1')">Dr. Martinez</button>
-      <button class="quick-login-btn" onclick="quickLogin('receptionist','recep1')">Reception</button>
-      <button class="quick-login-btn" onclick="quickLogin('assistant1','asst1')">Assistant</button>
+      <button class="quick-login-btn" data-l="rRec" onclick="quickLogin('receptionist','recep1')">Reception</button>
+      <button class="quick-login-btn" data-l="rAsst" onclick="quickLogin('assistant1','asst1')">Assistant</button>
     </div>
   </div>
 </div>
@@ -971,13 +974,22 @@ es:{
   inProgress:'En Progreso',logout:'Cerrar Sesión',
   tDoc:'Doctor',tBill:'Facturación',tRem:'Recordatorios',
 }};
-let lang='en';
+// Sign-in screen text. /es/dentflow opens in Spanish.
+const LOGIN_T={
+en:{sub:'Dental Office Management System',privacy:'Privacy policy',back:'Back to Upaya',other:'Español',user:'Username',pass:'Password',signIn:'Sign In',creds:'Demo Accounts',rDoc:'Doctor',rSpec:'Specialist',rRec:'Reception',rAsst:'Assistant',bad:'Invalid credentials. Try again.'},
+es:{sub:'Sistema de gestión para consultorios dentales',privacy:'Política de privacidad',back:'Volver a Upaya',other:'English',user:'Usuario',pass:'Contraseña',signIn:'Iniciar sesión',creds:'Cuentas de prueba',rDoc:'Doctor',rSpec:'Especialista',rRec:'Recepción',rAsst:'Asistente',bad:'Usuario o contraseña incorrectos. Inténtelo de nuevo.'}};
+const LOGIN_HREF={en:{privacy:'/privacy',back:'/',other:'/es/dentflow'},es:{privacy:'/es/privacy',back:'/es',other:'/dentflow'}};
+let lang=/^\/es(\/|$)/.test(location.pathname)?'es':'en';
 function t(k){return T[lang][k]||T.en[k]||k;}
 function setLang(l){
-  lang=l;
+  lang=l;document.documentElement.lang=l;
+  history.replaceState(null,'',l==='es'?'/es/dentflow':'/dentflow');
+  document.querySelectorAll('[data-l]').forEach(el=>{const k=el.dataset.l,v=LOGIN_T[l][k];if(el.tagName==='INPUT'){el.placeholder=v;el.setAttribute('aria-label',v);}else el.textContent=v;if(LOGIN_HREF[l][k])el.setAttribute('href',LOGIN_HREF[l][k]);});
+  document.getElementById('loginError').textContent='';
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===l.toUpperCase()));
   document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(T[lang][k])el.textContent=T[lang][k];});
-  renderAll();
+  if(currentUser)renderAll();
+  if(window.translateScreen)translateScreen();
 }
 
 // ════════════════════════════════════════════════
@@ -1182,7 +1194,7 @@ function doLogin(){
   const u=document.getElementById('loginUser').value.trim();
   const p=document.getElementById('loginPass').value;
   const user=DEMO_USERS.find(x=>x.username===u&&x.password===p);
-  if(!user){document.getElementById('loginError').textContent='Invalid credentials. Try again.';return;}
+  if(!user){document.getElementById('loginError').textContent=LOGIN_T[lang].bad;return;}
   currentUser=user;
   save('currentUser',user);
   showApp();
@@ -2486,6 +2498,7 @@ ciWaitId=WAITING.length+100;
 
 // Check for saved session
 const savedUser=load('currentUser',null);
+if(lang==='es')setLang('es');
 if(savedUser){currentUser=savedUser;showApp();}
 
 updateClock();
@@ -2827,5 +2840,96 @@ function saveVitals(){
     </div>
   </div>
 </div>
+<script>
+// ════════════════════════════════════════════════
+//  SPANISH DISPLAY LAYER
+//  Translates text that has no T{} / tl() entry, on screen only.
+//  Stored data (procedure names, notes, payment methods) stays as saved.
+// ════════════════════════════════════════════════
+(()=>{
+const ES={
+// general
+'Today':'Hoy','Close':'Cerrar','Cancel':'Cancelar','Save':'Guardar','Optional':'Opcional','Actions':'Acciones','Date':'Fecha','DATE':'FECHA','NOTE':'NOTA','STATUS':'ESTADO','EMAIL':'CORREO ELECTRÓNICO','Email':'Correo electrónico','Text':'Texto','User':'Usuario','Office':'Oficina','Front':'Recepción','None':'Ninguno','Other':'Otro','more':'más','est':'est.',
+'Local storage':'Almacenamiento local','Syncing with cloud...':'Sincronizando con la nube...','Local storage (set up Vercel KV for multi-device sync)':'Almacenamiento local (configure Vercel KV para sincronizar varios dispositivos)','Cloud sync active — all devices share data':'Sincronización activa: todos los dispositivos comparten los datos',
+// dashboard, schedule, waiting room, patients
+'Patient Overview Dashboard':'Panel general de pacientes','Records · Vitals · Insurance · Consent · Appointments':'Expedientes · Signos vitales · Seguro · Consentimientos · Citas',
+'View All →':'Ver todo →','All Drs':'Todos','Dismiss':'Descartar','Dismissed':'Descartado','Search patients…':'Buscar pacientes…','DOB':'Nac.','Last':'Última visita','Back to Patients':'Volver a pacientes','Active':'En uso','Ready':'Listo','Appointment Summary':'Resumen de citas','Appointments':'Citas',
+'Upcoming Appointments':'Próximas citas','Visit History & Notes':'Historial de visitas y notas','No notes yet':'Aún no hay notas','+ Add Clinical Note':'+ Agregar nota clínica','No completed procedures recorded':'No hay procedimientos completados',
+'General Dentist':'Odontología general','Oral Surgeon':'Cirugía oral','Orthodontist':'Ortodoncia',
+// forms
+'Operatory 1':'Consultorio 1','Update status':'Actualizar estado','-- Select or type --':'-- Seleccione o escriba --','— Select patient —':'— Seleccione un paciente —','New patient name (walk-in)':'Nombre del paciente nuevo (sin cita)','Book Appointment':'Agendar cita','Appointment Details':'Detalles de la cita',
+'e.g. Crown Prep, Cleaning…':'p. ej., preparación de corona, limpieza…','Treatment notes, observations, follow-up…':'Notas del tratamiento, observaciones, seguimiento…','Full name':'Nombre completo','Insurance provider':'Aseguradora',
+'APPOINTMENT REMINDERS':'RECORDATORIOS DE CITAS','Text message (SMS)':'Mensaje de texto (SMS)','Text + email':'Texto y correo','No reminders':'Sin recordatorios','No reminders (opted out)':'Sin recordatorios (no desea recibirlos)','Contact & Reminders':'Contacto y recordatorios','PHONE (mobile for texts)':'TELÉFONO (móvil para mensajes)','LANGUAGE / IDIOMA':'IDIOMA',
+'Tooth':'Diente','Add entry':'Agregar registro','CONDITION / TREATMENT':'CONDICIÓN / TRATAMIENTO','SURFACES':'SUPERFICIES','Existing / finding':'Existente / hallazgo','Planned treatment':'Tratamiento planificado','Completed today':'Completado hoy','FEE CODE (charged when completed)':'CÓDIGO DE TARIFA (se cobra al completar)','Save to Chart':'Guardar en el odontograma',
+'Add Charge':'Agregar cargo','PROCEDURE':'PROCEDIMIENTO','TOOTH (optional)':'DIENTE (opcional)','AMOUNT ($)':'MONTO ($)','Record Payment':'Registrar pago','METHOD':'MÉTODO','Card':'Tarjeta','Cash':'Efectivo','Check':'Cheque',
+'Create Insurance Claim':'Crear reclamo al seguro','INSURER':'ASEGURADORA','CHARGES ON THIS CLAIM':'CARGOS EN ESTE RECLAMO','EXPECTED INSURANCE PAYMENT ($)':'PAGO ESPERADO DEL SEGURO ($)','Create Claim':'Crear reclamo',
+"Pre-filled with a 100/80/50 estimate (preventive / basic / major). Edit it to match the patient's plan.":'Incluye una estimación 100/80/50 (preventivo / básico / mayor). Ajústela según el plan del paciente.',
+'Insurance Payment Received':'Pago del seguro recibido','AMOUNT PAID BY INSURER ($)':'MONTO PAGADO POR LA ASEGURADORA ($)','Post Payment':'Registrar pago',
+"Whatever the insurer doesn't cover stays on the patient's balance. Use “Adjustment” on the patient's account to write off any contractual difference.":'Lo que el seguro no cubra queda en el saldo del paciente. Use “Ajuste” en la cuenta del paciente para descontar cualquier diferencia contractual.',
+'Reminder Preview':'Vista previa del recordatorio','Send Now':'Enviar ahora','Reminder Settings':'Configuración de recordatorios','Placeholders':'Campos','CLINIC NAME':'NOMBRE DE LA CLÍNICA','CLINIC PHONE':'TELÉFONO DE LA CLÍNICA','TEXT MESSAGE':'MENSAJE DE TEXTO','EMAIL SUBJECT':'ASUNTO DEL CORREO','EMAIL BODY':'CUERPO DEL CORREO','Reset to defaults':'Restablecer valores',
+// messages
+'No ready operatory':'No hay consultorio listo','Select or enter patient name':'Seleccione o escriba el nombre del paciente','Appointment saved':'Cita guardada','Patient marked arrived':'Llegada del paciente registrada','Completed':'Completado','Appointment completed':'Cita completada','Appointment cancelled':'Cita cancelada','Enter procedure or note':'Escriba un procedimiento o una nota','Note saved':'Nota guardada','Name required':'El nombre es obligatorio','Patient added':'Paciente agregado','Consent signed':'Consentimiento firmado','Please enter blood pressure':'Ingrese la presión arterial','Vitals recorded':'Signos vitales registrados',
+// patient overview
+'Total Patients':'Total de pacientes','Avg Age':'Edad promedio','Insured':'Con seguro','Full Consent':'Consentimiento completo','Search patient, insurance…':'Buscar paciente, seguro…','All Patients':'Todos los pacientes','Insured Only':'Solo con seguro','Uninsured':'Sin seguro','Incomplete Consent':'Consentimiento incompleto',
+'Patient':'Paciente','Age':'Edad','Height':'Estatura','Weight':'Peso','Insurance':'Seguro','Attended':'Asistió','Missed':'Canceló','Last BP':'Última P/A','BP':'P/A','Pulse':'Pulso','Temp':'Temp.','O₂ Sat':'Sat. O₂','Consent':'Consentimiento','Vitals':'Signos vitales','All Signed':'Todo firmado','No patients found':'No se encontraron pacientes','Vitals History':'Historial de signos vitales','Consent Agreements':'Consentimientos','+ Record Vitals':'+ Registrar signos vitales','No vitals recorded':'No hay signos vitales registrados','No consent forms on file':'No hay consentimientos registrados','Sign':'Firmar',
+'Record Vitals':'Registrar signos vitales','Blood Pressure (mmHg)':'Presión arterial (mmHg)','Systolic':'Sistólica','Diastolic':'Diastólica','Pulse (bpm)':'Pulso (lpm)','Temperature (°F)':'Temperatura (°F)','O₂ Saturation (%)':'Saturación de O₂ (%)','Weight (lbs)':'Peso (lb)','Save Vitals':'Guardar signos vitales',
+'Anesthesia Consent':'Consentimiento de anestesia','Financial Agreement':'Acuerdo financiero','General Treatment Consent':'Consentimiento general de tratamiento','HIPAA Privacy Notice':'Aviso de privacidad HIPAA','X-Ray Authorization':'Autorización de radiografías',
+// procedures and fees
+'Cleaning / Prophy':'Limpieza / profilaxis','Cleaning':'Limpieza','New Patient Exam':'Examen de paciente nuevo','Exam':'Examen','Crown Prep':'Preparación de corona','Crown Seat':'Colocación de corona','Root Canal':'Endodoncia','Extraction':'Extracción','Extraction Consult':'Consulta de extracción','Braces / Ortho':'Brackets / ortodoncia','Braces Adjustment':'Ajuste de brackets','Braces Check':'Revisión de brackets','Filling':'Obturación','Follow-up':'Seguimiento','Emergency':'Urgencia','Consultation':'Consulta','X-Ray':'Radiografía',
+'Comprehensive exam (new patient)':'Examen completo (paciente nuevo)','Periodic exam':'Examen periódico','Limited exam / follow-up':'Examen limitado / seguimiento','Bitewing X-rays (4 images)':'Radiografías de aleta de mordida (4 imágenes)','Adult cleaning (prophylaxis)':'Limpieza de adulto (profilaxis)','Sealant, per tooth':'Sellador, por diente','Composite filling, 1 surface':'Obturación de resina, 1 superficie','Crown, porcelain/ceramic':'Corona de porcelana/cerámica','Root canal, molar':'Endodoncia, molar','Implant body':'Cuerpo del implante','Extraction, erupted tooth':'Extracción, diente erupcionado','Orthodontic adjustment visit':'Visita de ajuste de ortodoncia','Emergency palliative treatment':'Tratamiento paliativo de urgencia',
+'Charge':'Cargo','Patient payment':'Pago del paciente','Insurance payment':'Pago del seguro',
+// sample clinical notes
+'Full prophy completed. Mild gingivitis, OHI given in Spanish.':'Profilaxis completa. Gingivitis leve; instrucciones de higiene oral dadas en español.','Multi-visit RCT. File sizes 15-60. Irrigated with NaOCl. Obturate next visit.':'Endodoncia en varias visitas. Limas 15-60. Irrigación con NaOCl. Obturar en la próxima visita.','Patient tolerates well. Temp crown placed. Return in 2 weeks.':'El paciente lo tolera bien. Corona temporal colocada. Regresar en 2 semanas.','Phase 2 started. Elastics added upper R. Patient cooperative.':'Fase 2 iniciada. Elásticos agregados arriba a la derecha. Paciente cooperador.','Wire change. Good progress. Next adjustment in 6 weeks.':'Cambio de arco. Buen progreso. Próximo ajuste en 6 semanas.','Large DO lesion':'Lesión DO grande','Prep done, temp placed':'Preparación hecha, temporal colocado','Craze line, monitor':'Línea de fisura, vigilar','Multi-visit; obturate next':'Varias visitas; obturar en la próxima','Impacted, refer for surgery consult':'Impactado, referir a consulta de cirugía'
+};
+const RULES=[
+ [/^(\d+) Appointments?$/,(m,n)=>`${n} ${n==='1'?'cita':'citas'}`],
+ [/^\+(\d+) more$/,'+$1 más'],[/^Tooth #(\d+)$/,'Diente #$1'],[/^(\d+)y$/,'$1 años'],
+ [/^([\d.]+) lbs$/,'$1 lb'],[/^(\d+) bpm$/,'$1 lpm'],
+ [/^(\$[\d.,]+) charged$/,'$1 cargados'],[/^(.+) checked in$/,'$1: llegada registrada'],
+];
+// Try the whole text first, then its parts: "📋 Crown Prep · Dr. X", "DOB: 1985", "Op 3 → Ready".
+const SEPS=[/(\s*·\s*)/,/(\p{Extended_Pictographic}\uFE0F?\s*|[✓✗→←]\s*)/u,/(\s+[—–]\s+)/,/(\s*[():]\s*)/,/(,\s+)/];
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function tr(s,i=0){
+  const core=s.trim();if(!/[A-Za-z]{1}/.test(core))return s;
+  if(own(ES,core))return s.replace(core,()=>ES[core]);
+  for(const[r,to]of RULES)if(r.test(core))return s.replace(core,()=>core.replace(r,to));
+  for(;i<SEPS.length;i++){const p=s.split(SEPS[i]);if(p.length>1){const sep=i;return p.map((x,j)=>j%2?x:tr(x,sep+1)).join('');}}
+  return s;
+}
+const seen=new WeakMap();            // text node → {en, es}
+const ATTRS=['placeholder','title','aria-label'];
+const skip=el=>!el||el.closest('script,style,#loginScreen');
+function text(n){
+  const el=n.parentElement,rec=seen.get(n);
+  if(lang!=='es'){if(rec&&n.data===rec.es)n.data=rec.en;seen.delete(n);return;}
+  if(rec&&n.data===rec.es||skip(el)||el.closest('textarea'))return;
+  const es=tr(n.data);if(es===n.data)return;
+  if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',el.value); // keep the saved value
+  seen.set(n,{en:n.data,es});n.data=es;
+}
+function attrs(el){
+  if(skip(el))return;
+  for(const a of ATTRS){if(!el.hasAttribute(a))continue;
+    const v=el.getAttribute(a),m=seen.get(el)||{},rec=m[a];
+    if(lang!=='es'){if(rec&&v===rec.es)el.setAttribute(a,rec.en);continue;}
+    if(rec&&v===rec.es)continue;
+    const es=tr(v);if(es!==v){m[a]={en:v,es};seen.set(el,m);el.setAttribute(a,es);}
+  }
+}
+function walk(root){
+  if(root.nodeType===3)return text(root);
+  if(root.nodeType!==1)return;
+  attrs(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  while(w.nextNode()){const n=w.currentNode;n.nodeType===3?text(n):attrs(n);}
+}
+window.translateScreen=()=>walk(document.body);
+new MutationObserver(ms=>{if(lang!=='es')return;for(const m of ms){
+  if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else attrs(m.target);}
+}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+translateScreen();
+})();
+</script>
 </body>
 </html>

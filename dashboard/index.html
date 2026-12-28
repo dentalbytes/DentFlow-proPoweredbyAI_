@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--slate);f
       <a class="navlink" href="/#what-we-do" data-home="#what-we-do" data-i="navWhat">What we do</a>
       <a class="navlink" href="/#founder" data-home="#founder" data-i="navFounder">Founder</a>
       <a class="navlink" href="/dashboard" aria-current="page" data-i="navDemo">Dashboard demo</a>
-      <a class="open-app" href="/dentflow" data-i="openApp">Open DentFlow Pro</a>
+      <a class="open-app" href="/dentflow" data-app data-i="openApp">Open DentFlow Pro</a>
     </nav>
   </div>
 </header>
@@ -221,7 +221,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--slate);f
 
   <div class="cta">
     <div><h2 data-i="ctaTitle">Try DentFlow Pro yourself</h2><p data-i="ctaSub">Open the demo, sign in with a sample account, and click around. Nothing to install.</p></div>
-    <a href="/dentflow" data-i="openApp">Open DentFlow Pro</a>
+    <a href="/dentflow" data-app data-i="openApp">Open DentFlow Pro</a>
   </div>
 </main>
 <footer><div class="wrap">© <span id="yr"></span> Upaya HealthTech · <a href="/" data-home="" data-i="home">Home</a> · <span data-i="footSample">All figures on this page are sample data.</span></div></footer>
@@ -438,6 +438,7 @@ function applyText(){
   document.querySelector('meta[name="description"]').content=l.docDesc;
   document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',l[e.dataset.aria]));
   document.querySelectorAll('[data-home]').forEach(e=>e.setAttribute('href',(lang==='es'?'/es':'/')+e.dataset.home));
+  document.querySelectorAll('[data-app]').forEach(e=>e.setAttribute('href',lang==='es'?'/es/dentflow':'/dentflow'));
   document.querySelector('[aria-current="page"]').setAttribute('href',lang==='es'?'/es/dashboard':'/dashboard');
   document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   document.querySelectorAll('[data-i]').forEach(e=>{const v=l[e.dataset.i];if(typeof v==='string')e.innerHTML=v;});
