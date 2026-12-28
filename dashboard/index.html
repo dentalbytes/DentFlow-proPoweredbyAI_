@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DentFlow Pro dashboard demo · Upaya HealthTech</title>
 <meta name="description" content="See what DentFlow Pro shows a dental practice: collections, appointments, treatment rooms, reminders and insurance claims. Sample data from a demo clinic.">
+<link rel="alternate" hreflang="en" href="https://dent-flow-pro-poweredby-ai.vercel.app/dashboard">
+<link rel="alternate" hreflang="es" href="https://dent-flow-pro-poweredby-ai.vercel.app/es/dashboard">
+<link rel="alternate" hreflang="x-default" href="https://dent-flow-pro-poweredby-ai.vercel.app/dashboard">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
@@ -43,7 +46,7 @@ nav a.navlink:hover{background:var(--mist)}
 nav a.navlink[aria-current="page"]{background:var(--mist);color:var(--teal-deep)}
 .open-app{font-weight:700;font-size:.95rem;background:var(--teal);color:var(--paper);border-radius:10px;padding:9px 16px;text-decoration:none}
 .open-app:hover{background:var(--teal-deep)}
-@media (max-width:700px){nav a.navlink{display:none}}
+@media (max-width:860px){nav a.navlink{display:none}}
 
 /* page head */
 .head{padding:40px 0 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -132,13 +135,13 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--slate);f
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Upaya home"><img class="logo" src="/assets/upaya-logo.png" alt="Upaya HealthTech" width="164" height="40"></a>
-    <nav aria-label="Main">
-      <a class="navlink" href="/#what-we-do" data-i="navWhat">What we do</a>
-      <a class="navlink" href="/#founder" data-i="navFounder">Founder</a>
+    <a class="brand" href="/" data-home="" data-aria="homeLbl" aria-label="Upaya home"><img class="logo" src="/assets/upaya-logo.png" alt="Upaya HealthTech" width="164" height="40"></a>
+    <nav data-aria="navLbl" aria-label="Main">
+      <a class="navlink" href="/#what-we-do" data-home="#what-we-do" data-i="navWhat">What we do</a>
+      <a class="navlink" href="/#founder" data-home="#founder" data-i="navFounder">Founder</a>
       <a class="navlink" href="/dashboard" aria-current="page" data-i="navDemo">Dashboard demo</a>
       <a class="open-app" href="/dentflow" data-i="openApp">Open DentFlow Pro</a>
     </nav>
@@ -172,7 +175,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--slate);f
     </div>
   </div>
 
-  <section class="tiles" id="tiles" aria-label="Key numbers"></section>
+  <section class="tiles" id="tiles" data-aria="tilesLbl" aria-label="Key numbers"></section>
 
   <div class="grid">
     <section class="card span-8" aria-labelledby="h-col">
@@ -221,12 +224,14 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--slate);f
     <a href="/dentflow" data-i="openApp">Open DentFlow Pro</a>
   </div>
 </main>
-<footer><div class="wrap">© <span id="yr"></span> Upaya HealthTech · <a href="/" data-i="home">Home</a> · <span data-i="footSample">All figures on this page are sample data.</span></div></footer>
+<footer><div class="wrap">© <span id="yr"></span> Upaya HealthTech · <a href="/" data-home="" data-i="home">Home</a> · <span data-i="footSample">All figures on this page are sample data.</span></div></footer>
 
 <script>
 // ───────── i18n ─────────
 const I18N={
- en:{navWhat:'What we do',navFounder:'Founder',navDemo:'Dashboard demo',openApp:'Open DentFlow Pro',title:'See your practice at a glance',
+ en:{docTitle:'DentFlow Pro dashboard demo · Upaya HealthTech',docDesc:'See what DentFlow Pro shows a dental practice: collections, appointments, treatment rooms, reminders and insurance claims. Sample data from a demo clinic.',
+  skip:'Skip to content',homeLbl:'Upaya home',navLbl:'Main',tilesLbl:'Key numbers',pts:'pts',
+  navWhat:'What we do',navFounder:'Founder',navDemo:'Dashboard demo',openApp:'Open DentFlow Pro',title:'See your practice at a glance',
   intro:'This is the kind of overview DentFlow Pro gives a dental office: money in, patients seen, who is in which chair, and which insurance claims still need attention.',
   sample:'<b>Sample data.</b> Everything on this page comes from a made-up demo clinic. There are no real patients or real results here.',
   clinic:'Demo Family Dental',clinicSub:'4 treatment rooms · 3 providers · sample clinic',range:'Period',language:'Language',
@@ -245,26 +250,28 @@ const I18N={
   procs:{Crown:'Crown',Filling:'Filling',Cleaning:'Cleaning',Exam:'Exam'},
   dr:{'Dr. Martinez':'Dr. Martinez · General','Dr. Patel':'Dr. Patel · Orthodontics','Dr. Wilson':'Dr. Wilson · Endodontics'},
  },
- es:{navWhat:'Qué hacemos',navFounder:'Fundadora',navDemo:'Panel de demostración',openApp:'Abrir DentFlow Pro',title:'Su consultorio de un vistazo',
-  intro:'Este es el resumen que DentFlow Pro le da a un consultorio dental: ingresos, pacientes atendidos, quién está en cada sillón y qué reclamos al seguro requieren atención.',
+ es:{docTitle:'Panel de muestra de DentFlow Pro · Upaya HealthTech',docDesc:'Vea lo que DentFlow Pro le muestra a un consultorio dental: cobros, citas, salas de tratamiento, recordatorios y reclamaciones al seguro. Datos de ejemplo de una clínica de demostración.',
+  skip:'Ir al contenido',homeLbl:'Inicio de Upaya',navLbl:'Principal',tilesLbl:'Cifras clave',pts:'puntos',
+  navWhat:'Qué hacemos',navFounder:'Quiénes somos',navDemo:'Panel de muestra',openApp:'Abrir DentFlow Pro',title:'Su consultorio de un vistazo',
+  intro:'Este es el resumen que DentFlow Pro le da a un consultorio dental: ingresos, pacientes atendidos, quién está en cada sillón y qué reclamaciones al seguro requieren atención.',
   sample:'<b>Datos de ejemplo.</b> Todo en esta página viene de una clínica de demostración inventada. No hay pacientes ni resultados reales.',
   clinic:'Demo Family Dental',clinicSub:'4 salas de tratamiento · 3 dentistas · clínica de ejemplo',range:'Período',language:'Idioma',
   collections:'Cobros por mes',collectionsSub:'Pagos de pacientes y de seguros recibidos',showTable:'Ver tabla',hideTable:'Ver gráfica',
   rightNow:'Ahora mismo',rightNowSub:'Salas de tratamiento, en vivo',waitingRoom:'Sala de espera',waitingN:n=>`${n} pacientes · máx. ${Math.max(4,n*4)} min`,
-  apptTypes:'Citas por tipo',claims:'Reclamos al seguro',patientLang:'Idioma preferido de los pacientes',esShareLbl:'de los pacientes activos prefieren español',
+  apptTypes:'Citas por tipo',claims:'Reclamaciones al seguro',patientLang:'Idioma preferido de los pacientes',esShareLbl:'de los pacientes activos prefieren español',
   english:'Inglés',spanish:'Español',langNote:'Recordatorios, formularios y pantallas cambian al idioma de cada paciente automáticamente.',
   providers:'Visitas por dentista',ctaTitle:'Pruebe DentFlow Pro',ctaSub:'Abra la demostración, entre con una cuenta de ejemplo y explore. No hay que instalar nada.',
   home:'Inicio',footSample:'Todas las cifras de esta página son datos de ejemplo.',
   lastN:n=>`Últimos ${n} meses`,
   t_col:'Cobros',t_pts:'Pacientes atendidos',t_chair:'Uso de sillones',t_rem:'Recordatorios confirmados',t_ins:'Seguro pendiente',
-  vsPrev:'vs. período anterior',claimsOpen:n=>`${n} abiertos`,month:'Mes',amount:'Monto',type:'Tipo',visits:'Visitas',provider:'Dentista',
-  paid:'Pagados',submitted:'En espera del seguro',denied:'Negados, requieren seguimiento',
+  vsPrev:'vs. período anterior',claimsOpen:n=>`${n} abiertas`,month:'Mes',amount:'Monto',type:'Tipo',visits:'Visitas',provider:'Dentista',
+  paid:'Pagadas',submitted:'En espera del seguro',denied:'Rechazadas, requieren seguimiento',
   types:{'Cleaning':'Limpieza','Exam':'Examen','Filling':'Obturación','X-rays':'Radiografías','Crown':'Corona','Root canal':'Endodoncia','Ortho visit':'Ortodoncia','Emergency':'Urgencia','Extraction':'Extracción'},
   st:{procedure:'En tratamiento',consult:'Consulta',cleaning:'En limpieza',ready:'Lista'},
   procs:{Crown:'Corona',Filling:'Obturación',Cleaning:'Limpieza',Exam:'Examen'},
   dr:{'Dr. Martinez':'Dr. Martinez · General','Dr. Patel':'Dr. Patel · Ortodoncia','Dr. Wilson':'Dr. Wilson · Endodoncia'},
  }};
-let lang='en', range=6;
+let lang=/^\/es(\/|$)/.test(location.pathname)?'es':'en', range=6; // /es/dashboard opens in Spanish
 const L=()=>I18N[lang];
 const locale=()=>lang==='es'?'es-US':'en-US';
 const usd=(n,compact)=>new Intl.NumberFormat(locale(),{style:'currency',currency:'USD',maximumFractionDigits:0,notation:compact?'compact':'standard'}).format(n);
@@ -288,7 +295,7 @@ const sum=(a,k)=>a.reduce((s,m)=>s+m[k],0);
 const avg=(a,k)=>sum(a,k)/a.length;
 function delta(c,p,isPct){
   const ch=isPct?(c-p):(c-p)/p;const up=ch>=0;
-  const txt=isPct?`${up?'+':'−'}${Math.abs(Math.round(ch*100))} pts`:`${up?'+':'−'}${pct(Math.abs(ch))}`;
+  const txt=isPct?`${up?'+':'−'}${Math.abs(Math.round(ch*100))} ${L().pts}`:`${up?'+':'−'}${pct(Math.abs(ch))}`;
   return`<span aria-hidden="true">${up?'▲':'▼'}</span> <b>${txt}</b> ${L().vsPrev}`;
 }
 
@@ -427,7 +434,12 @@ function renderLang(){
 // ───────── wiring ─────────
 const shown={col:false,types:false,prov:false};
 function applyText(){
-  const l=L();document.documentElement.lang=lang;
+  const l=L();document.documentElement.lang=lang;document.title=l.docTitle;
+  document.querySelector('meta[name="description"]').content=l.docDesc;
+  document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',l[e.dataset.aria]));
+  document.querySelectorAll('[data-home]').forEach(e=>e.setAttribute('href',(lang==='es'?'/es':'/')+e.dataset.home));
+  document.querySelector('[aria-current="page"]').setAttribute('href',lang==='es'?'/es/dashboard':'/dashboard');
+  document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   document.querySelectorAll('[data-i]').forEach(e=>{const v=l[e.dataset.i];if(typeof v==='string')e.innerHTML=v;});
   document.querySelectorAll('[data-toggle]').forEach(b=>b.textContent=shown[b.dataset.toggle]?l.hideTable:l.showTable);
   document.querySelectorAll('#rangeSeg button').forEach(b=>b.textContent=lang==='es'?`${b.dataset.range} meses`:`${b.dataset.range} mo`);
@@ -436,7 +448,7 @@ function renderAll(){applyText();renderTiles();renderCollections();renderTypes()
 document.getElementById('rangeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=+b.dataset.range;
   document.querySelectorAll('#rangeSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();});
 document.getElementById('langSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;
-  document.querySelectorAll('#langSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();});
+  history.replaceState(null,'',lang==='es'?'/es/dashboard':'/dashboard');renderAll();});
 document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.toggle;shown[k]=!shown[k];
   document.getElementById(k+'Chart').hidden=shown[k];document.getElementById(k+'Table').hidden=!shown[k];applyText();}));
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{renderCollections();renderTypes();renderProviders();},120);});
