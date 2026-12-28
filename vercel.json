@@ -22,6 +22,14 @@
       "destination": "/dashboard/index.html"
     },
     {
+      "source": "/es",
+      "destination": "/es/index.html"
+    },
+    {
+      "source": "/es/privacy",
+      "destination": "/es/privacy/index.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy/index.html"
     },

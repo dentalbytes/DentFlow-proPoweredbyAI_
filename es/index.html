@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upaya HealthTech: software práctico para la atención médica y dental</title>
+<meta name="description" content="Upaya crea software práctico para consultorios médicos y dentales, empezando por DentFlow Pro, un gestor bilingüe para consultorios dentales.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_US">
+<meta property="og:site_name" content="Upaya HealthTech">
+<meta property="og:title" content="DentFlow Pro: software dental que mantiene a todo su equipo en sintonía">
+<meta property="og:description" content="Agenda, sala de espera, consultorios, odontograma, cobros y recordatorios bilingües en una sola pantalla en vivo. De Upaya HealthTech.">
+<meta property="og:url" content="https://dent-flow-pro-poweredby-ai.vercel.app/es">
+<meta property="og:image" content="https://dent-flow-pro-poweredby-ai.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de Upaya HealthTech con una frase en inglés: software dental que mantiene a todo su equipo en sintonía.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://dent-flow-pro-poweredby-ai.vercel.app/">
+<link rel="alternate" hreflang="es" href="https://dent-flow-pro-poweredby-ai.vercel.app/es">
+<link rel="alternate" hreflang="x-default" href="https://dent-flow-pro-poweredby-ai.vercel.app/">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Palette taken from the upāya HealthTech logo */
+  --ink:#092F57;        /* logo navy: headings, body */
+  --paper:#F5FAFA;      /* page */
+  --teal:#087F7E;       /* brand teal (logo teal, deepened so white text passes AA) */
+  --teal-deep:#06615F;
+  --mist:#E2F3F2;       /* quiet fills */
+  --accent:#22C6B5;     /* logo bright teal: macron, rules, highlights */
+  --accent-text:#0A8F8E;/* bright teal dark enough for numerals */
+  --slate:#4A5D73;      /* secondary text */
+  --rule:#CFE2E3;
+  --cross:linear-gradient(135deg,#0876A8,#082D55); /* logo cross */
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:50}
+.skip:focus{left:8px}
+
+/* ── Header ── */
+header{position:sticky;top:0;z-index:20;background:rgba(245,250,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--cross);color:var(--paper);display:grid;place-items:center;font-size:1.1rem;line-height:1}
+nav{display:flex;align-items:center;gap:6px}
+nav a.navlink{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:8px}
+nav a.navlink:hover{background:var(--mist)}
+nav a.lang{color:var(--teal);font-weight:700;font-size:.95rem;padding:8px 10px;border-radius:8px;text-decoration:none}
+nav a.lang:hover{background:var(--mist)}
+.tools-btn{font:inherit;font-weight:700;font-size:.95rem;background:var(--teal);color:var(--paper);border:0;border-radius:10px;padding:9px 16px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tools-btn:hover{background:var(--teal-deep)}
+.tools-btn svg{transition:transform .2s}
+.tools-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tools-menu{position:relative}
+.tools-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(380px,calc(100vw - 32px));background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:0 18px 40px rgba(9,47,87,.14);padding:10px;display:none}
+.tools-panel.open{display:block;animation:drop .18s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tool-link{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.tool-link:hover{background:var(--mist)}
+.tool-icon{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:1.3rem}
+.tool-link b{font-family:var(--display);font-size:1.05rem;display:block}
+.tool-link span{font-size:.9rem;color:var(--slate);line-height:1.4;display:block}
+.tool-soon{padding:10px 12px 6px;font-size:.85rem;color:var(--slate);border-top:1px solid var(--rule);margin-top:6px}
+@media (max-width:860px){nav a.navlink{display:none}}
+
+/* ── Hero ── */
+.hero{padding:72px 0 88px}
+.entry{display:block}
+.eyebrow{font-weight:700;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.headline{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,6.4vw,5.25rem);line-height:1;letter-spacing:-.04em;color:var(--ink);max-width:16ch;font-variation-settings:'opsz' 96}
+.headline span{color:var(--teal);white-space:nowrap}
+.sub{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--slate);max-width:52ch;margin-top:24px}
+.lede{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
+.lede h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.12;letter-spacing:-.02em;max-width:17ch}
+.lede p{max-width:60ch;color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:13px 22px;display:inline-block;border:2px solid var(--teal)}
+.btn.solid{background:var(--teal);color:var(--paper)}.btn.solid:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+.btn.line{color:var(--teal)}.btn.line:hover{background:var(--mist)}
+@media (prefers-reduced-motion:no-preference){
+  .entry>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .entry>.headline{animation-delay:.06s}.entry>.sub{animation-delay:.12s}.entry>.cta-row{animation-delay:.18s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:820px){.lede{grid-template-columns:1fr;gap:32px}.hero{padding:40px 0 64px}.lede{margin-top:40px}}
+
+/* ── Sections ── */
+section.block{padding:88px 0;border-top:1px solid var(--rule)}
+.block h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:16px}
+.block .intro{color:var(--slate);max-width:56ch;margin-bottom:48px;font-size:1.1rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px}
+@media (max-width:820px){.split{grid-template-columns:1fr;gap:16px}section.block{padding:64px 0}}
+
+/* What we do: a definition list, not cards */
+.areas{display:grid;gap:0}
+.area{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.area:first-child{padding-top:0}
+.area dt{font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.25}
+.area dd{color:var(--slate);max-width:58ch}
+@media (max-width:640px){.area{grid-template-columns:1fr;gap:6px}}
+
+/* Video */
+.demo-video{margin-top:56px}
+.demo-video h3{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;margin-bottom:6px}
+.demo-video p{color:var(--slate);margin-bottom:18px;max-width:60ch}
+.demo-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--rule);background:var(--ink);box-shadow:0 18px 40px rgba(9,47,87,.10)}
+
+/* Tools */
+.toolshelf{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.tool-feature{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;background:var(--ink);color:var(--paper);border-radius:22px;padding:32px;text-decoration:none;position:relative;overflow:hidden}
+.tool-feature:hover .open-label{background:var(--accent);color:var(--ink)}
+.tool-feature .tool-icon{width:64px;height:64px;border-radius:18px;background:var(--teal);font-size:2rem}
+.tool-feature h3{font-family:var(--display);font-weight:800;font-size:2rem;letter-spacing:-.02em;line-height:1.05}
+.tool-feature .for{color:#B4CADB;margin:6px 0 18px}
+.tool-feature ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tool-feature li{font-size:.88rem;border:1px solid rgba(245,250,250,.25);border-radius:999px;padding:4px 12px}
+.open-label{display:inline-block;font-weight:700;background:var(--paper);color:var(--ink);border-radius:12px;padding:11px 20px;transition:background .15s}
+.tool-next{border:2px dashed var(--rule);border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:center;color:var(--slate)}
+.tool-next b{font-family:var(--display);color:var(--ink);font-size:1.25rem;display:block;margin-bottom:6px}
+@media (max-width:820px){.toolshelf{grid-template-columns:1fr}.tool-feature{grid-template-columns:1fr;padding:26px}}
+
+/* Founder */
+.founder{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:var(--mist);box-shadow:0 18px 40px rgba(9,47,87,.12)}
+.founder h3{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.025em;line-height:1.08}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.creds span{background:var(--mist);color:var(--teal-deep);font-weight:700;font-size:.9rem;border-radius:8px;padding:5px 12px}
+.founder p{max-width:60ch;margin-bottom:16px}
+.founder blockquote{font-family:var(--display);font-size:1.35rem;line-height:1.35;border-left:3px solid var(--accent);padding-left:20px;margin-top:28px;max-width:44ch}
+@media (max-width:820px){.founder{grid-template-columns:1fr;gap:28px}.portrait{max-width:260px}}
+
+/* Footer */
+footer{background:#fff;color:var(--slate);padding:56px 0 40px;border-top:1px solid var(--rule)}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+.logo-full{display:block;width:280px;max-width:100%;height:auto}
+footer h4{font-family:var(--display);color:var(--ink);font-size:1rem;margin-bottom:10px}
+footer a{color:var(--teal);text-decoration:none}footer a:hover{text-decoration:underline}
+footer ul{list-style:none;display:grid;gap:6px}
+.fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-size:.88rem}
+@media (max-width:820px){.foot{grid-template-columns:1fr}}
+.logo{display:block;height:40px;width:auto}
+@media (max-width:420px){.logo{height:34px}}
+@media (max-width:480px){.bar{padding:0 16px;gap:8px}.logo{height:28px}.tools-btn{white-space:nowrap;padding:9px 11px;font-size:.88rem}nav{gap:2px}nav a.lang{padding:8px 7px;font-size:.88rem}}
+@media (max-width:360px){.logo{height:24px}.tools-btn svg{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Inicio de Upaya"><img class="logo" src="/assets/upaya-logo.png" alt="Upaya HealthTech" width="164" height="40"></a>
+    <nav aria-label="Principal">
+      <a class="navlink" href="#what-we-do">Qué hacemos</a>
+      <a class="navlink" href="#founder">Quiénes somos</a>
+      <a class="navlink" href="/dashboard">Panel de muestra</a>
+      <a class="lang" href="/" hreflang="en" lang="en">English</a>
+      <div class="tools-menu">
+        <button class="tools-btn" id="toolsBtn" aria-expanded="false" aria-controls="toolsPanel">Herramientas
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="tools-panel" id="toolsPanel" role="menu">
+          <a class="tool-link" href="/dentflow" role="menuitem">
+            <span class="tool-icon" aria-hidden="true">🦷</span>
+            <span><b>DentFlow Pro</b><span>Gestione un consultorio dental en español e inglés: agenda, sillones, odontogramas, cobros y recordatorios.</span></span>
+          </a>
+          <a class="tool-link" href="/dashboard" role="menuitem">
+            <span class="tool-icon" aria-hidden="true" style="background:var(--teal)">📊</span>
+            <span><b>Panel de muestra (en inglés)</b><span>Vea cómo se muestran las cifras de un consultorio en DentFlow Pro, con datos de ejemplo.</span></span>
+          </a>
+          <div class="tool-soon">Estamos desarrollando más herramientas para equipos médicos y dentales.</div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="entry">
+        <p class="eyebrow">DentFlow Pro · de Upaya HealthTech</p>
+        <h1 class="headline">Software dental que mantiene a todo su equipo <span>en sintonía.</span></h1>
+        <p class="sub">Agenda, sala de espera, consultorios, odontograma, cobros y recordatorios bilingües en una sola pantalla en vivo para recepción, asistentes y odontólogos.</p>
+        <div class="cta-row">
+          <a class="btn solid" href="#tour">Ver el recorrido de 79 segundos</a>
+          <a class="btn line" href="/dentflow">Probar DentFlow Pro</a>
+        </div>
+      </div>
+
+      <div class="lede">
+        <h2>Software práctico para la atención médica y dental.</h2>
+        <div>
+          <p>Upaya crea software práctico para la atención médica y dental. Empezamos donde ocurre el trabajo: la recepción que atiende llamadas y registra llegadas, el sillón que hay que preparar para el siguiente paciente, el paciente que prefiere leer un recordatorio en español y no en inglés. Nuestras herramientas le quitan tareas repetitivas al equipo, reúnen agenda, expedientes y cobros en un solo lugar, y dan a los profesionales clínicos una visión clara de su día. Cada producto nace de la experiencia clínica y de la informática de la salud, así que se adapta a la forma en que realmente se brinda la atención: menos tiempo en papeleo, más tiempo con los pacientes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="what-we-do">
+    <div class="wrap split">
+      <div>
+        <h2>Qué hacemos</h2>
+      </div>
+      <div>
+        <p class="intro">Diseñamos software con las personas que lo usan a diario: odontólogos, médicos, asistentes y personal de recepción.</p>
+        <dl class="areas">
+          <div class="area"><dt>Operación del consultorio</dt><dd>Agenda, registro de llegada, sala de espera y consultorios en una sola pantalla en vivo, para que todos sepan quién está dónde y qué sigue.</dd></div>
+          <div class="area"><dt>Expedientes clínicos</dt><dd>Registros que siguen la forma de pensar del profesional clínico, desde el odontograma y el plan de tratamiento hasta las notas de la visita y los signos vitales.</dd></div>
+          <div class="area"><dt>Cobros y seguros</dt><dd>Honorarios, pagos y reclamaciones al seguro junto a la atención que los originó, para que los saldos nunca sean un misterio.</dd></div>
+          <div class="area"><dt>Comunicación con pacientes</dt><dd>Recordatorios y mensajes en el idioma de cada paciente, enviados por el medio que prefiera.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="wrap">
+      <h2>Nuestras herramientas</h2>
+      <p class="intro">Abra una herramienta para probarla. Funciona en su navegador, sin instalar nada. También puede <a href="/dashboard">ver el panel de muestra</a> con datos de ejemplo (en inglés).</p>
+      <div class="toolshelf">
+        <a class="tool-feature" href="/dentflow">
+          <span class="tool-icon" aria-hidden="true">🦷</span>
+          <div>
+            <h3>DentFlow Pro</h3>
+            <p class="for">Un gestor bilingüe de consultorios dentales para recepción, asistentes y odontólogos. Para usarlo en español, elija ES después de iniciar sesión.</p>
+            <ul aria-label="Funciones">
+              <li>Agenda en vivo</li><li>Consultorios</li><li>Sala de espera</li><li>Odontograma</li><li>Cobros y seguros</li><li>Recordatorios por SMS y correo</li><li>English / Español</li>
+            </ul>
+            <span class="open-label">Abrir DentFlow Pro</span>
+          </div>
+        </a>
+        <div class="tool-next">
+          <b>Próximamente</b>
+          Estamos desarrollando nuevas herramientas para equipos médicos y dentales. Aparecerán aquí a medida que se lancen.
+        </div>
+      </div>
+      <div class="demo-video" id="tour">
+        <h3>Vea DentFlow Pro en acción</h3>
+        <p>Un recorrido de 79 segundos que muestra cómo DentFlow Pro conecta a recepción, asistentes, odontólogos y pacientes. Audio en inglés con subtítulos en español.</p>
+        <video controls preload="metadata" playsinline poster="/assets/video/dentflow-pro-overview-poster.jpg">
+          <source src="/assets/video/dentflow-pro-overview.mp4" type="video/mp4">
+          <track kind="subtitles" src="/assets/video/dentflow-pro-overview.es.vtt" srclang="es" label="Español" default><track kind="captions" src="/assets/video/dentflow-pro-overview.en.vtt" srclang="en" label="English">
+          <a href="/assets/video/dentflow-pro-overview.mp4">Ver el video de DentFlow Pro</a>
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="founder">
+    <div class="wrap">
+      <h2>Quiénes somos</h2>
+      <div class="founder" style="margin-top:40px">
+        <img class="portrait" src="/assets/founder-smriti-prakash-singh.jpg" width="600" height="750" loading="lazy" decoding="async" alt="Retrato de la Dra. Smriti Prakash Singh, de Upaya HealthTech, con blazer color crema">
+        <div>
+          <h3>Dra. Smriti Prakash Singh</h3>
+          <div class="creds"><span>BDS</span><span>Maestría en Informática de la Salud</span><span>Fundadora</span></div>
+          <p>La Dra. Smriti Prakash Singh es dentista y tiene una maestría en Informática de la Salud. Esa combinación está en el corazón de Upaya: entender cómo es realmente un día clínico y cómo debe circular la información en él.</p>
+          <p>Upaya nació para unir ambos mundos: crear software confiable y rápido de usar para los profesionales clínicos y sus equipos, sin pedirles que cambien su forma de atender a los pacientes.</p>
+          <blockquote>La buena atención depende de buenos sistemas. La herramienta adecuada debe devolverles tiempo a quienes la brindan.</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" aria-label="Upaya HealthTech, volver arriba"><img class="logo-full" src="/assets/upaya-logo-full.png" alt="Upaya HealthTech. Simplifying Healthcare. Empowering Care." width="280" height="100"></a>
+      </div>
+      <div>
+        <h4>Herramientas</h4>
+        <ul><li><a href="/dentflow">DentFlow Pro</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul><li>Correo y redes sociales próximamente</li></ul>
+      </div>
+    </div>
+    <div class="fine">© <span id="yr">2026</span> Upaya HealthTech. Todos los derechos reservados. · <a href="/es/privacy">Política de privacidad</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const btn=document.getElementById('toolsBtn'),panel=document.getElementById('toolsPanel');
+function setMenu(open){btn.setAttribute('aria-expanded',open);panel.classList.toggle('open',open);if(open)panel.querySelector('a').focus();}
+btn.addEventListener('click',e=>{e.stopPropagation();setMenu(btn.getAttribute('aria-expanded')!=='true');});
+document.addEventListener('click',e=>{if(!panel.contains(e.target))setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')){setMenu(false);btn.focus();}});
+const hdr=document.querySelector('header');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>8),{passive:true});
+</script>
+</body>
+</html>
