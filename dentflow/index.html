@@ -37,6 +37,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .cred-row:last-child{border-bottom:none}
 .cred-user{font-weight:700;color:var(--primary);font-family:monospace}
 .cred-role{background:var(--primary-light);color:var(--primary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.demo-note{margin:14px 0 18px;padding:10px 12px;border-radius:10px;background:#FFF7E6;border:1px solid #F2D29A;color:#6B4A12;font-size:12.5px;line-height:1.45;text-align:left}.demo-note span{display:block;margin-top:6px}
 .quick-login-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .quick-login-btn{padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:11px;cursor:pointer;font-weight:600;color:var(--text-muted)}
 .quick-login-btn:hover{border-color:var(--primary);color:var(--primary)}
@@ -426,6 +427,7 @@ table.simple a{color:var(--primary);text-decoration:none}table.simple a:hover{te
     <div class="login-logo">🦷</div>
     <div class="login-title">DentFlow Pro</div>
     <div class="login-sub" id="loginSubTitle">Dental Office Management System</div>
+    <div class="demo-note" role="note"><b>Demo version.</b> Please don't enter real patient information. Everything you type stays in this browser only.<span lang="es"><b>Versión de demostración.</b> No ingrese información real de pacientes. Todo lo que escriba se guarda solo en este navegador.</span></div>
     <div style="text-align:center;margin:-14px 0 18px;font-size:12px"><a href="/" style="color:var(--primary);text-decoration:none">Back to Upaya</a></div>
     <input class="login-input" id="loginUser" type="text" placeholder="Username" autocomplete="username">
     <input class="login-input" id="loginPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
